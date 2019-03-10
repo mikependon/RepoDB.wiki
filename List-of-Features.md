@@ -12,7 +12,7 @@
 * Transaction
 * Type Mapping
 
-#### Asynchronous Operations
+## Asynchronous Operations
 
 DbConnection:	
 	
@@ -37,10 +37,10 @@ DbConnection:
 
 DbRepository:
 
-	using (var connection = new DbRepository<SqlConnection>(@"Server=.;Database=Northwind;Integrated Security=SSPI;").EnsureOpen())
+	using (var repository = new DbRepository<SqlConnection>(@"Server=.;Database=Northwind;Integrated Security=SSPI;"))
 	{
 		// Call the methods
-		var result = connection.QueryAsync<Customer>(c => c.Id == 10045);
+		var result = repository.QueryAsync<Customer>(c => c.Id == 10045);
 		
 		// Do more logics here
 		...
@@ -60,8 +60,7 @@ BaseRepository:
 	
 	public class CustomerRepository : BaseRepository<Customer, SqlConnection>
 	{
-		public CustomerRepository() :
-			base(@"Server=.;Database=Northwind;Integrated Security=SSPI;")
+		public CustomerRepository() : base(@"Server=.;Database=Northwind;Integrated Security=SSPI;")
 		{ }
 	}
 
@@ -83,5 +82,62 @@ BaseRepository:
 			repository.Update(customer);
 		});
 	}
+
+## Caching
+	
+Create a custom cache object.
+
+	public class MyFileCache : ICache
+	{
+		public void Add(string key, object value, bool throwException = true)
+		{
+			// Create a file where is equals to key
+			// Get the bytes of the object
+			// Write the bytes to the file by serialization
+		}
+		
+		public CacheItem Get(string key, bool throwException = true)
+		{
+			// Local the file by key
+			// Deserialize the file and convert to object
+			// Returns a new instance of CacheItem
+		}
+	}
+
+Let us say you have a class named `Global` with `DefaultCache` property.
+	
+	Global.DefaultCache = new MyFileCache();
+	
+Inject it in anywhere of your code.
+
+	using (var connection = new SqlConnection(@"Server=.;Database=Northwind;Integrated Security=SSPI;").EnsureOpen())
+	{
+		// Call the methods passing the cache key
+		var orderTypes = connection.Query<OrderType>(cacheKey: $"ListOfOrderTypes", cache: Global.DefaultCache);
+	}
+	
+Or, inject it a part of your `DbRepository`.
+
+	using (var repository = new DbRepository<SqlConnection>(@"Server=.;Database=Northwind;Integrated Security=SSPI;", Global.DefaultCache))
+	{
+		// Call the methods passing the cache key
+		var orderTypes = connection.Query<OrderType>(cacheKey: $"ListOfOrderTypes", cache: Global.DefaultCache);
+	}
+	
+Or, when creating a custom base repository via `BaseRepository`.
+
+	public class OrderTypeRepository : BaseRepository<OrderType, SqlConnection>
+	{
+		public OrderTypeRepository() : base(@"Server=.;Database=Northwind;Integrated Security=SSPI;", Global.DefaultCache)
+		{ }
+	}
+
+	using (var repository = new OrderTypeRepository())
+	{
+		// Call the methods passing the cache key
+		var orderTypes = repository.Query(cacheKey: $"ListOfOrderTypes", cache: Global.DefaultCache);
+	}
+
+	
 
 
