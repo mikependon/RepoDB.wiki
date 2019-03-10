@@ -60,8 +60,7 @@ BaseRepository:
 	
 	public class CustomerRepository : BaseRepository<Customer, SqlConnection>
 	{
-		public CustomerRepository() :
-			base(@"Server=.;Database=Northwind;Integrated Security=SSPI;")
+		public CustomerRepository() : base(@"Server=.;Database=Northwind;Integrated Security=SSPI;")
 		{ }
 	}
 
@@ -86,7 +85,7 @@ BaseRepository:
 
 ## Caching
 	
-Create a custom cache object.
+A class named `MemoryCache` is available for use. However, you can create a custom cache object like below.
 
 	public class MyFileCache : ICache
 	{
@@ -107,7 +106,7 @@ Create a custom cache object.
 
 Let us say you have a class named `Global` with `DefaultCache` property.
 	
-	Global.DefaultCache = new MyFileCache();
+	Global.DefaultCache = new MyFileCache(); // or new MemoryCache();
 	
 Inject it in anywhere of your code.
 
@@ -129,8 +128,7 @@ Or, when creating a custom base repository via `BaseRepository`.
 
 	public class CustomerRepository : BaseRepository<Customer, SqlConnection>
 	{
-		public CustomerRepository() :
-			base(@"Server=.;Database=Northwind;Integrated Security=SSPI;", Global.DefaultCache)
+		public CustomerRepository() : base(@"Server=.;Database=Northwind;Integrated Security=SSPI;", Global.DefaultCache)
 		{ }
 	}
 
@@ -139,3 +137,4 @@ Or, when creating a custom base repository via `BaseRepository`.
 		// Call the methods passing the cache key
 		var orderTypes = connection.Query<OrderTypes>(c => c.Id == 10045, cacheKey: "KeyToOrderTypes");
 	}
+
