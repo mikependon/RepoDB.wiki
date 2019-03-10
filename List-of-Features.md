@@ -14,6 +14,8 @@
 
 #### Asynchronous Operations
 
+DbConnection:	
+	
 	using (var connection = new SqlConnection(@"Server=.;Database=Northwind;Integrated Security=SSPI;").EnsureOpen())
 	{
 		// Call the methods
@@ -29,10 +31,11 @@
 		customers.ToList().ForEach(customer =>
 		{
 			// Process each customer here
+			connection.Update<Customer>(customer);
 		});
 	}
 
-It is different for both `DbRepository` and `BaseRepository`.
+DbRepository:
 
 	using (var connection = new DbRepository<SqlConnection>(@"Server=.;Database=Northwind;Integrated Security=SSPI;").EnsureOpen())
 	{
@@ -49,6 +52,36 @@ It is different for both `DbRepository` and `BaseRepository`.
 		customers.ToList().ForEach(customer =>
 		{
 			// Process each customer here
+			repository.Update<Customer>(customer);
 		});
 	}
+	
+BaseRepository:
+	
+	public class CustomerRepository : BaseRepository<Customer, SqlConnection>
+	{
+		public CustomerRepository() :
+			base(@"Server=.;Database=Northwind;Integrated Security=SSPI;")
+		{ }
+	}
+
+	using (var repository = new CustomerRepository())
+	{
+		// Call the methods
+		var result = repository.QueryAsync(c => c.Id == 10045);
+		
+		// Do more logics here
+		...
+		
+		// Extract the result here via 'Extract' method
+		var customers = result.Result.Extract();
+		
+		// Process each customer
+		customers.ToList().ForEach(customer =>
+		{
+			// Process each customer here
+			repository.Update(customer);
+		});
+	}
+
 
