@@ -122,7 +122,7 @@ Or, inject it a part of your `DbRepository`.
 	using (var repository = new DbRepository<SqlConnection>(@"Server=.;Database=Northwind;Integrated Security=SSPI;", Global.DefaultCache))
 	{
 		// Call the methods passing the cache key
-		var orderTypes = connection.Query<OrderTypes>(c => c.Id == 10045, cacheKey: "KeyToOrderTypes", cache: Global.DefaultCache);
+		var orderTypes = connection.Query<OrderTypes>(c => c.Id == 10045, cacheKey: "KeyToOrderTypes");
 	}
 	
 Or, when creating a custom base repository via `BaseRepository`.
@@ -137,9 +137,5 @@ Or, when creating a custom base repository via `BaseRepository`.
 	using (var repository = new CustomerRepository())
 	{
 		// Call the methods passing the cache key
-		var orderTypes = connection.Query<OrderTypes>(c => c.Id == 10045, cacheKey: "KeyToOrderTypes", cache: Global.DefaultCache);
+		var orderTypes = connection.Query<OrderTypes>(c => c.Id == 10045, cacheKey: "KeyToOrderTypes");
 	}
-
-	
-
-
