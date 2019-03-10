@@ -60,7 +60,8 @@ BaseRepository:
 	
 	public class CustomerRepository : BaseRepository<Customer, SqlConnection>
 	{
-		public CustomerRepository() : base(@"Server=.;Database=Northwind;Integrated Security=SSPI;")
+		public CustomerRepository() :
+			base(@"Server=.;Database=Northwind;Integrated Security=SSPI;")
 		{ }
 	}
 
@@ -113,7 +114,7 @@ Inject it in anywhere of your code.
 	using (var connection = new SqlConnection(@"Server=.;Database=Northwind;Integrated Security=SSPI;").EnsureOpen())
 	{
 		// Call the methods passing the cache key
-		var orderTypes = connection.Query<OrderType>(cacheKey: $"ListOfOrderTypes", cache: Global.DefaultCache);
+		var orderTypes = connection.Query<OrderTypes>(c => c.Id == 10045, cacheKey: "KeyToOrderTypes", cache: Global.DefaultCache);
 	}
 	
 Or, inject it a part of your `DbRepository`.
@@ -121,21 +122,22 @@ Or, inject it a part of your `DbRepository`.
 	using (var repository = new DbRepository<SqlConnection>(@"Server=.;Database=Northwind;Integrated Security=SSPI;", Global.DefaultCache))
 	{
 		// Call the methods passing the cache key
-		var orderTypes = connection.Query<OrderType>(cacheKey: $"ListOfOrderTypes", cache: Global.DefaultCache);
+		var orderTypes = connection.Query<OrderTypes>(c => c.Id == 10045, cacheKey: "KeyToOrderTypes", cache: Global.DefaultCache);
 	}
 	
 Or, when creating a custom base repository via `BaseRepository`.
 
-	public class OrderTypeRepository : BaseRepository<OrderType, SqlConnection>
+	public class CustomerRepository : BaseRepository<Customer, SqlConnection>
 	{
-		public OrderTypeRepository() : base(@"Server=.;Database=Northwind;Integrated Security=SSPI;", Global.DefaultCache)
+		public CustomerRepository() :
+			base(@"Server=.;Database=Northwind;Integrated Security=SSPI;", Global.DefaultCache)
 		{ }
 	}
 
-	using (var repository = new OrderTypeRepository())
+	using (var repository = new CustomerRepository())
 	{
 		// Call the methods passing the cache key
-		var orderTypes = repository.Query(cacheKey: $"ListOfOrderTypes", cache: Global.DefaultCache);
+		var orderTypes = connection.Query<OrderTypes>(c => c.Id == 10045, cacheKey: "KeyToOrderTypes", cache: Global.DefaultCache);
 	}
 
 	
