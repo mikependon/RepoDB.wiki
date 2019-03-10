@@ -91,15 +91,15 @@ A class named `MemoryCache` is available for use. However, you can create a cust
 	{
 		public void Add(string key, object value, bool throwException = true)
 		{
-			// Create a file where is equals to key
+			// Create a file where the name is equals to key
 			// Get the bytes of the object
-			// Write the bytes to the file by serialization
+			// Write the bytes to the file via file serialization
 		}
 		
 		public CacheItem Get(string key, bool throwException = true)
 		{
-			// Local the file by key
-			// Deserialize the file and convert to object
+			// Locate the file from the directory by key
+			// Deserialize the file and convert it to object
 			// Returns a new instance of CacheItem
 		}
 	}
