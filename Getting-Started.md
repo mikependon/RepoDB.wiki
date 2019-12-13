@@ -130,3 +130,11 @@ public static void Main(string[] args)
 Then press the `F5` key.
 
 You will see a message *A customer record has been inserted*. Press any key to exit.
+
+In your SQL Server, write the script below and press the `F5` key.
+
+```
+SELECT * FROM [dbo].[Customer];
+```
+
+You will see that one `Customer` record has been inserted.
