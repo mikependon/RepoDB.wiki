@@ -10,10 +10,29 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 
 RepoDb is differed in micro-ORM and macro-ORM in many ways. Below are some high-level differences.
 
+#### Features
+
+- The **second-layer cache** has been introduced; can be customized.
+- The **tracing** has been introduced; can be customized.
+- The library is **extensible** to other RDBMS DB Provider.
+- The **dynamic** support is rich.
+- The **batch-operations** were introduced, executed through **packed-statements** and is **ACID**.
+- The **bulk-operations** were introduced reusing the existing ADO.NET implementation.
+- The usage of **expression** is present in most operations (both `basic` and `advance` operations).
+- The **statement builder** can be customized, developers can create its own and override the default one.
+- The **repositories** were introduced; can be leveraged.
+- The **hints** were introduced and can be used in fetched-operations.
+- The **asynchronous** operations are present in all operations.
+- The equivalent **table-based** operations are present for most operations.
+
 #### Usability
-- Easy installation, only takes few seconds.
-- No controlled layer like `DbContext`, those make the developers speed-up the usability.
-- Calls to `Query` and `ExecuteQuery` is only a `dot` away. This refers to how flexible it is switch from `basic` and `advance` operations.
+- **Easy** installation, only takes few seconds.
+- No controlled layer like `DbContext`, those make the developers **speed-up the usage** right after the installation.
+- Calls to `Query` and `ExecuteQuery` method is just a **dot** away.
+  - *This refers to how easy it is to switch from `basic` and `advance` operations.*
+- Repository implementation is **simple** when leveraging the built-in repositories.
+- Can work **without** the models; everything can be **dynamic**.
+- Transmitting the data from between different RDBMS DB Providers is just few lines of codes.
 
 ### Differentiation Diagram
 
