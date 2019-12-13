@@ -27,9 +27,9 @@ RepoDb is differed in micro-ORM and macro-ORM in many ways. Below are some high-
 
 #### Usability
 - **Easy** installation, only takes few seconds.
-- No controlled layer like `DbContext`, those make the developers **speed-up the usage** right after the installation.
-- Calls to `Query` and `ExecuteQuery` method is just a **dot** away.
-  - *This refers to how easy it is to switch from `basic` and `advance` operations.*
+- No controlled layer like *DbContext*, those make the developers **speed-up the usage** right after the installation.
+- Calls to *Query* and *ExecuteQuery* method is just a **dot** away.
+  - *This refers to how easy it is to switch from basic and advance operations.*
 - Repository implementation is **simple** when leveraging the built-in repositories.
 - Can work **without** the models; everything can be **dynamic**.
 - **Transmission** of the data between different RDBMS DB Providers will only take few lines of codes.
