@@ -93,7 +93,11 @@ The installation will only take few seconds to complete.
 
 ## Making a CRUD calls
 
-First, copy the script below and paste it in your `Program.cs`, just right after the `Main` method.
+To make a CRUD calls via RepoDb, kindly follow the steps below.
+
+#### Inserting a record
+
+Copy the script below and paste it in your `Program.cs`, just right after the `Main` method.
 
 ```
 public void DoInsert()
@@ -111,3 +115,18 @@ public void DoInsert()
 	}
 }
 ```
+
+Inside the `Main` method, call the `DoInsert` method we have created above. Simply replace the `Main` method of your `Program.cs` file with the codes below.
+
+```
+public static void Main(string[] args)
+{
+	DoInsert();
+	Console.WriteLine("A customer record has been inserted.");
+	Console.ReadLine();
+}
+```
+
+Then press the `F5` key.
+
+You will see a message *A customer record has been inserted*. Press any key to exit.
