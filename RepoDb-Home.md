@@ -1,11 +1,43 @@
-RepoDb is a hybrid-ORM library for .NET. It provide certain features of both micro-ORMs and macro-ORMs. It helps the developer to simplify the “switchover” of when to use the “basic” and “advance” operations during the development.
+## RepoDb
 
-### Differentiation Diagram
+RepoDb is a hybrid-ORM library for .NET. It provides certain features of both micro-ORMs and macro-ORMs. It helps the developer to simplify the “switchover” of when to use the “basic” and “advance” operations during the development.
+
+All operations were implemented as an extended methods of the `DbConnection` object. Once you hold the opened-state of your `DbConnection` object, then you can do all things you would like to do with your database through those extended methods.
+
+For full library documentation, please click [here](https://repodb.readthedocs.io/en/latest/).
+
+## How it is differed from Micro-ORM and Macro-ORM?
 
 Below is the high-level diagram that shows how RepoDb differs from micro-ORMs and macro-ORMs.
 
+### Differentiation Diagram
+
 TODO: Create a diagram and show it here.
 
-### What is special with RepoDb
+### High-Level Architecture
+
+TODO: Show the HLA
+
+## Why it is fast and efficient?
 
 RepoDb has its own compiler and helper cache-objects that helps itself to become more performant and efficient. Through its own compiler, RepoDb is able to transform the actual raw data into a C# class object (vice versa) in a very fast manner. Through its helper cache-objects, RepoDb is able to reuse all "already-executed" and "already-extracted" contexts and objects that helps itself manage the consumption of the computer memory.
+
+TODO: Show the diagram that do compilation and caching of the execution context
+
+### Batch-operations (not Bulk-operations)
+
+RepoDb has introduce the batch-operations which in many ways understood by most developers as normal single operations. Batch operation is the process in between the layer of your application and your database where all operations are executed (or passed) in a batch. Meaning, multiple operations are executed at once. Through this feature, the developers can control and optimize the way how the application transmit the data all over the network.
+
+TODO: Show the low-batch for low-network and high-batch for high-network
+
+**Note**: RepoDb is also supporting the **Bulk** operations in separate implementation.
+
+### Preparation
+
+All push executions in RepoDb are being prepared prior the actual execution. Preparation is the process in which your client application gives signal to your database engine to understand the pre-submitted SQL Statements (query) and its own properties and pre-cache it in the database layer itself. In the case of SQL Server, it is the actual execution plan we are aiming to be created. By having this, further execution on the same SQL Statements (with different parameter values) is very optimal.
+
+**Note**: Push executions are Insert, InsertAll, Merge, MergeAll, Update and UpdateAll.
+
+## Start Learning
+
+- Getting Started
