@@ -3,10 +3,10 @@
 We are glad that you would like to learn RepoDb. In this page, you will learn the following.
 
 - Installation of *RepoDb* in your solution.
-- Understanding the *Primary*, *Identity* and *Map* attributes.
 - Making a *CRUD* calls.
 - The *Async* methods.
 - Calling an operation via *TableName*.
+- Understanding the *Primary*, *Identity* and *Map* attributes.
 
 ## Before we begin
 
