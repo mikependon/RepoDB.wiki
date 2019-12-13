@@ -1,5 +1,3 @@
-## What is RepoDb
-
 RepoDb is a hybrid-ORM library for .NET. It provide certain features of both micro-ORMs and macro-ORMs. It helps the developer to simplify the “switchover” of when to use the “basic” and “advance” operations during the development.
 
 ### Differentiation Diagram
