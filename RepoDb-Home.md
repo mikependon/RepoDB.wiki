@@ -18,7 +18,7 @@ RepoDb is differed in micro-ORM and macro-ORM in many ways. Below are some high-
 - The **dynamic** support is rich.
 - The **batch-operations** were introduced, executed through **packed-statements** and is **ACID**.
 - The **bulk-operations** were introduced reusing the existing ADO.NET implementation.
-- The usage of **expression** is present in most operations (both `basic` and `advance` operations).
+- The usage of **expression** is present in most operations (both *basic* and *advance* operations).
 - The **statement builder** can be customized, developers can create its own and override the default one.
 - The **repositories** were introduced; can be leveraged.
 - The **hints** were introduced and can be used in fetched-operations.
