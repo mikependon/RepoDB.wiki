@@ -12,6 +12,11 @@ We are glad that you would like to learn RepoDb. In this page, you will learn th
 
 In this tutorial, the programming language we will be using is C# and the database provider we will be using is SQL Server. Please have at least Visual Studio 2017 and SQL Server 2016 installed in your machine.
 
+#### Pre-requisites
+
+- You have a SQL Server database created already.
+- You have a C# Solution created already.
+
 Please follow the steps below before proceeding to the next section.
 
 #### Creating a sample database table
