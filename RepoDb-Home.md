@@ -32,7 +32,7 @@ RepoDb is differed in micro-ORM and macro-ORM in many ways. Below are some high-
   - *This refers to how easy it is to switch from `basic` and `advance` operations.*
 - Repository implementation is **simple** when leveraging the built-in repositories.
 - Can work **without** the models; everything can be **dynamic**.
-- Transmitting the data from between different RDBMS DB Providers is just few lines of codes.
+- **Transmission** of the data between different RDBMS DB Providers will only take few lines of codes.
 
 ### Differentiation Diagram
 
