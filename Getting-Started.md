@@ -14,7 +14,7 @@ In this tutorial, the programming language we will be using is C# and the databa
 
 Please follow the steps below before proceeding to the next section.
 
-#### Create a database
+### Create a database
 
 - Open the SQL Server Management Studio.
 - Click `File` > `Connect Object Explorer...` menu.
@@ -29,7 +29,7 @@ Please follow the steps below before proceeding to the next section.
   - Owner = `<default>`
 - Click the `OK` button.
 
-#### Create a table
+### Create a table
 
 - In the `Object Explorer`, under `Databases` section, right-click the `Inventory` database and click the `New Query` context-menu.
 - In the query window, copy the script below.
@@ -50,7 +50,7 @@ ON [PRIMARY];
 
 The SQL script above creates a table named `[Customer]` under the schema of `[dbo]`. The field `[Id]` is being set as the **primary** field and is also an **identity**.
 
-#### Create a C# Project
+### Create a C# Project
 
 - Open the Microsoft Visual Studio.
 - Click `File` > `New` > `Project...`.
@@ -61,7 +61,7 @@ The SQL script above creates a table named `[Customer]` under the schema of `[db
   - Create directory for solution = `checked`
 - Click the `OK` button.
 
-#### Create a C# class object
+### Create a C# class object
 
 - In the `Solution Explorer`, right-click the project `InventoryProject` and click the `Add` > `New Item...` context-menu.
 - Enter the following values:
@@ -95,7 +95,7 @@ The installation will only take few seconds to complete.
 
 To make a CRUD calls via RepoDb, kindly follow the steps below.
 
-#### Inserting a record
+### Inserting a record
 
 Copy the script below and paste it in your `Program.cs`, just right after the `Main` method.
 
