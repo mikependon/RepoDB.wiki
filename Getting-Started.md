@@ -1,4 +1,4 @@
-## Getting Started
+## Introduction
 
 We are glad that you would like to learn RepoDb. In this page, you will learn the following.
 
