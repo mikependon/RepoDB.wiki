@@ -50,7 +50,7 @@ TODO: Show the diagram that do compilation and caching of the execution context
 
 ### Preparation
 
-All push executions in RepoDb are being prepared prior the actual execution. Preparation is the process in which your client application gives signal to your database engine to understand the pre-submitted SQL Statements (query) and its own properties and pre-cache it in the database layer itself. In the case of SQL Server, it is the actual execution plan we are aiming to be created. By having this, further execution on the same SQL Statements (with different parameter values) is very optimal.
+All push executions in RepoDb are being prepared prior the actual execution. Preparation is the process in which your client application gives signal to your database engine to understand the pre-submitted `SQL Statements` and its `Parameters`, then cache it in the database layer itself. In the case of SQL Server, it is the actual execution plan we are aiming to be created. By having this, further execution on the same SQL Statements (with different parameter values) is very optimal.
 
 **Note**: Push executions are Insert, InsertAll, Merge, MergeAll, Update and UpdateAll.
 
