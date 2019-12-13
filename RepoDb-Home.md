@@ -8,7 +8,12 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 
 ## How it is differed from Micro-ORM and Macro-ORM?
 
-Below is the high-level diagram that shows how RepoDb differs from micro-ORMs and macro-ORMs.
+RepoDb is differed in micro-ORM and macro-ORM in many ways. Below are some high-level differences.
+
+#### Usability
+- Easy installation, only takes few seconds.
+- No controlled layer like `DbContext`, those make the developers speed-up the usability.
+- Calls to `Query` and `ExecuteQuery` is only a `dot` away. This refers to how flexible it is switch from `basic` and `advance` operations.
 
 ### Differentiation Diagram
 
@@ -26,7 +31,7 @@ TODO: Show the diagram that do compilation and caching of the execution context
 
 ### Batch-operations (not Bulk-operations)
 
-RepoDb has introduce the batch-operations which in many ways understood by most developers as normal single operations. Batch operation is the process in between the layer of your application and your database where all operations are executed (or passed) in a batch. Meaning, multiple operations are executed at once. Through this feature, the developers can control and optimize the way how the application transmit the data all over the network.
+RepoDb has introduce the batch-operations which in many ways understood by most developers as normal single operations. Batch operation is the process in between the layer of your application and your database where all operations are executed (or passed) in a batch. Meaning, multiple operations are executed at once. The execution is ACID as it is being implied by implicit transaction (if not present). Through this feature, the developers can control and optimize the way how the application transmit the data all over the network.
 
 TODO: Show the low-batch for low-network and high-batch for high-network
 
