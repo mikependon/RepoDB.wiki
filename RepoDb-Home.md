@@ -6,7 +6,7 @@ All operations were implemented as an extended methods of the **DbConnection** o
 
 For full library documentation, please click [here](https://repodb.readthedocs.io/en/latest/).
 
-## How it is differed from Micro-ORM and Macro-ORM?
+## How is it differed from Micro-ORM and Macro-ORM?
 
 RepoDb is differed from micro-ORM and macro-ORM in many ways. Below are some high-level differences.
 
