@@ -14,13 +14,25 @@ In this tutorial, the programming language we will be using is C# and the databa
 
 Please follow the steps below before proceeding to the next section.
 
-#### Pre-requisites
+#### Create a database
 
-- You have a SQL Server database created already.
-- You have a C# Solution created already.
+- Open the SQL Server Management Studio.
+- Click `File` > `Connect Object Explorer...` menu.
+- Enter the following values:
+  - Server name = `.` 
+  - Authentication = `Windows Authentication`
+- Click the `Connect` button.
+- In the `Object Explorer`, expand the top node entry.
+- Right-click in the `Databases` and click the `New Database...` context-menu.
+- Enter the following values:
+  - Database name = `Inventory`.
+  - Owner = `<default>`
+- Click the `OK` button.
 
-#### Creating a sample database table
+#### Create a table
 
+- In the `Object Explorer`, under `Databases` section, right-click the `Inventory` database and click the `New Query` context-menu.
+- In the query window, copy the script below.
 ```
 CREATE TABLE [dbo].[Customer]
 (
@@ -33,11 +45,30 @@ CREATE TABLE [dbo].[Customer]
 )
 ON [PRIMARY];
 ```
+- Press the `F5` key.
+- In the `Object Explorer`, the table named `Customer` must be available under `Databases` > `Inventory` > `Tables`.
 
 The SQL script above creates a table named `[Customer]` under the schema of `[dbo]`. The field `[Id]` is being set as the **primary** field and is also an **identity**.
 
-#### Creating a corresponding C# class object
+#### Create a C# Project
 
+- Open the Microsoft Visual Studio.
+- Click `File` > `New` > `Project...`.
+- Enter the following values:
+  - Project = `Console App (.NET Core)`
+  - Name = `InventoryProject`
+  - Location = `<Do not change the default>`
+  - Create directory for solution = `checked`
+- Click the `OK` button.
+
+#### Create a C# class object
+
+- In the `Solution Explorer`, right-click the project `InventoryProject` and click the `Add` > `New Item...` context-menu.
+- Enter the following values:
+  - Type = `Class`
+  - Name = `Customer`
+- Click the `Add` button.
+- The new file named `Customer.cs` will be created. Replace the class implementation with the script below.
 ```
 public class Customer
 {
@@ -48,6 +79,7 @@ public class Customer
 	public string ModifiedBy { get; set; }
 }
 ```
+- Press `Ctrl+S` keys to save the changes.
 
 ## Installation
 
