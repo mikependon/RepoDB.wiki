@@ -90,3 +90,24 @@ Install-Package RepoDb
 ```
 
 The installation will only take few seconds to complete.
+
+## Making a CRUD calls
+
+First, copy the script below and paste it in your `Program.cs`, just right after the `Main` method.
+
+```
+public void DoInsert()
+{
+	using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
+	{
+		var customer = new Customer
+		{
+			Name = "John Doe",
+			Address = "New York",
+			DateInsertedUtc = DateTime.UtcNow,
+			ModifiedBy = "Me"
+		};
+		connection.Insert(customer);
+	}
+}
+```
