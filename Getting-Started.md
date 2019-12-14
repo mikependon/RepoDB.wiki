@@ -98,7 +98,7 @@ To make a CRUD calls via RepoDb, kindly follow the steps below.
 
 ### Inserting a record
 
-Copy the script below and paste it in your `Program.cs`, just right after the `Main` method.
+To insert a data in the database, you have to use the `Insert` operation. You can copy the sample script below and paste it in your `Program.cs`, just right after the `Main` method.
 
 ```
 public void DoInsert()
@@ -142,7 +142,7 @@ You will see that a single `Customer` record has been inserted. The field values
 
 ### Querying a record
 
-In continuation, you can copy the script below and paste it in your `Program.cs`, just right after the `DoInsert()` method.
+In continuation, the `Query` operation is used to query a record from the database. You can copy the sample script below and paste it in your `Program.cs`, just right after the `DoInsert()` method.
 
 ```
 public void DoQuery()
@@ -150,7 +150,7 @@ public void DoQuery()
 	using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
 	{
 		var customer = connection.QueryAll<Customer>().First();
-                Console.WriteLine($"{customer.Name} ({customer.Address})");
+		Console.WriteLine($"{customer.Name} ({customer.Address})");
 	}
 }
 ```
@@ -169,4 +169,19 @@ Then press the `F5` key.
 
 You will see a message *John Doe (New York)*. The message you seen here is the actual data we queried from the database.
 
+You can as well query a record from the database by passing an `Expression`. See sample code below.
+
+```
+using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
+{
+	var customer = connection.Query<Customer>(e => e.Name = "John Doe").First();
+	Console.WriteLine($"{customer.Name} ({customer.Address})");
+}
+```
+
+The output of the script above is the same as prior sample.
+
 Press any key to exit!
+
+### Updating a record
+
