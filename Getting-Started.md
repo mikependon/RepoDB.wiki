@@ -6,7 +6,7 @@ We are glad that you would like to learn RepoDb. In this page, you will learn th
 - [Making a *CRUD* calls](https://github.com/mikependon/RepoDb/wiki/Getting-Started#making-a-crud-calls).
 - [Executing a *Raw-SQL*](https://github.com/mikependon/RepoDb/wiki/Getting-Started#executing-a-raw-sql).
 - [Calling a *Stored Procedure*](https://github.com/mikependon/RepoDb/wiki/Getting-Started#calling-a-stored-procedure).
-- *Table-Based* calls.
+- [*Table-Based* calls](https://github.com/mikependon/RepoDb/wiki/Getting-Started#table-based-calls).
 
 ## Before we begin
 
@@ -301,7 +301,7 @@ See the [raw-SQL](https://repodb.readthedocs.io/en/latest/pages/rawsql.html) doc
 
 ## Calling a Stored Procedure
 
-The logic of calling a stored procedure is somewhat similar on the codes sample mentioned at the [*Executing a Raw-SQL*](https://github.com/mikependon/RepoDb/wiki/Getting-Started#executing-a-raw-sql) section. The only different is that, you have to pass the name of the stored procedure and set the *commandType* argument to *CommandType.StoredProcedure*.
+The logic of calling a stored procedure is somewhat similar on the codes sample mentioned at the [*Executing a Raw-SQL*](https://github.com/mikependon/RepoDb/wiki/Getting-Started#executing-a-raw-sql) section. The only difference is, you have to pass the name of the stored procedure and set the *commandType* argument to *CommandType.StoredProcedure*.
 
 Assuming you have this stored procedure below.
 
@@ -325,7 +325,7 @@ using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrate
 }
 ```
 
-Assuming that the mentioned stored procedure above is expecting a parameter named `CustomerId` of type `INT`. To pass a parameter in the stored procedure, you can use the script below.
+Assuming that the mentioned stored procedure above is expecting a parameter named *CustomerId* of type *INT*. To pass a parameter in the stored procedure, you can use the script below.
 
 ```
 using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
@@ -333,3 +333,50 @@ using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrate
 	var customers = connection.ExecuteQuery<Customer>("[dbo].[sp_get_customers]", new { CustomerId = 10045 }, commandType: CommandType.StoredProcedure);
 }
 ```
+
+## Table-Based calls
+
+Most operations of RepoDb has it own equivalent table-based calls. This allow the developers to make a dynamic calls directly in the database.
+
+Below is a code the query all *Customer* data from the database.
+
+```
+using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
+{
+	var customers = connection.Query("Customer");
+}
+```
+
+Notice that there is no *model* being passed. The return type is *dynamic* (of *ExpandoObject*).
+
+You can also filter the data by passing a dynamic parameter like below.
+
+```
+using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
+{
+	var customers = connection.Query("Customer", new { Id = 10045 });
+}
+```
+
+The code above will return the *Customer* record where the value of *Id* field is equals to *10045*.
+
+In the event of inserting a record, you can actually make a targetted column insertion like below.
+
+```
+using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
+{
+	var id = connection.Insert("Customer", new { Name = "James Doe" });
+}
+```
+
+The same logic also applied if you are *merging* or *updating* a record.
+
+**Note**: As generalized in C# language, by using *dynamics* is proven much slower than *explicit-types*.
+
+To read more about the operations, kindly visit our library documentation at [ReadTheDocs](https://repodb.readthedocs.io/en/latest/pages/connection.html).
+
+-------
+
+**Voila! You have completed the basics of RepoDb.**
+
+You can now proceed in [Implementing a Repository (via DbConnection, DbRepository and BaseRepository)]() tutorial.
