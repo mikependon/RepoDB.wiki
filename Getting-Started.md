@@ -4,7 +4,7 @@ We are glad that you would like to learn RepoDb. In this page, you will learn th
 
 - [Installation of *RepoDb*](https://github.com/mikependon/RepoDb/wiki/Getting-Started#installation).
 - [Making a *CRUD* calls](https://github.com/mikependon/RepoDb/wiki/Getting-Started#making-a-crud-calls).
-- Executing a *Raw-SQLs*.
+- [Executing a *Raw-SQLs*](https://github.com/mikependon/RepoDb/wiki/Getting-Started#executing-a-raw-sqls).
 - Calling a *Stored Procedure*.
 - *Async* methods.
 - *Table-Based* calls.
@@ -259,9 +259,9 @@ SELECT * FROM [dbo].[Customer];
 
 You will notice that there will be no records shown.
 
-## Executing a Raw-SQL
+## Executing a Raw-SQLs
 
-To execute a raw-SQL, you can use any of the operations below.
+To execute a raw-SQL, you can use any of the operations below. Each operation has its own purpose, mainly inheritted from ADO.Net.
 
 - [ExecuteQuery](https://repodb.readthedocs.io/en/latest/pages/connection.html#executequery)
 - [ExecuteNonQuery](https://repodb.readthedocs.io/en/latest/pages/connection.html#executenonquery)
@@ -270,4 +270,26 @@ To execute a raw-SQL, you can use any of the operations below.
 - [ExecuteQueryMultiple](https://repodb.readthedocs.io/en/latest/pages/connection.html#executequerymultiple)
 
 In this tutorial, we will for now limit on the `ExecuteQuery` operation.
+
+Assuming you have multiple records of `Customer` in the database. The query below will return all the `Customer` records from the database.
+
+```
+using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
+{
+	var customers = connection.ExecuteQuery<Customer>("SELECT * FROM [dbo].[Customer];");
+}
+```
+
+You can pass any value via dynamic, dictionary or object-based parameters.
+
+```
+using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
+{
+	var customers = connection.ExecuteQuery<Customer>("SELECT * FROM [dbo].[Customer] WHERE [Id] = @Id;", new { Id = 1 });
+}
+```
+
+See the [raw-SQL](https://repodb.readthedocs.io/en/latest/pages/rawsql.html) documentation to read more about passing the parameters.
+
+
 
