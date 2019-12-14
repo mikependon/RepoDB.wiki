@@ -2,8 +2,8 @@
 
 We are glad that you would like to learn RepoDb. In this page, you will learn the following.
 
-- Installation of *RepoDb*.
-- Making a *CRUD* calls.
+- [Installation of *RepoDb*](https://github.com/mikependon/RepoDb/wiki/Getting-Started#installation).
+- [Making a *CRUD* calls](https://github.com/mikependon/RepoDb/wiki/Getting-Started#making-a-crud-calls).
 - Executing a *Raw-SQLs*.
 - Calling a *Stored Procedure*.
 - *Async* methods.
@@ -258,3 +258,16 @@ SELECT * FROM [dbo].[Customer];
 ```
 
 You will notice that there will be no records shown.
+
+## Executing a Raw-SQL
+
+To execute a raw-SQL, you can use any of the operations below.
+
+- [ExecuteQuery](https://repodb.readthedocs.io/en/latest/pages/connection.html#executequery)
+- [ExecuteNonQuery](https://repodb.readthedocs.io/en/latest/pages/connection.html#executenonquery)
+- [ExecuteReader](https://repodb.readthedocs.io/en/latest/pages/connection.html#executereader)
+- [ExecuteScalar](https://repodb.readthedocs.io/en/latest/pages/connection.html#executescalar)
+- [ExecuteQueryMultiple](https://repodb.readthedocs.io/en/latest/pages/connection.html#executequerymultiple)
+
+In this tutorial, we will for now limit on the `ExecuteQuery` operation.
+
