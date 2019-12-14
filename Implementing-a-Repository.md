@@ -239,11 +239,11 @@ We suggest that you place a breakpoint at the *Main()* method and press the `F11
 
 ## Inheritting the BaseRepository
 
-The *BaseRepository* is an embedded class within *RepoDb* library that would allow the developers to implement a custom repository that would target specific *DataEntity* (or *Table*) in the database.
+The *BaseRepository* is an embedded class within *RepoDb* library that would allow the developers to implement a custom repository that is targetting a specific *DataEntity* object (or *Table* in the database).
 
 The implementation of *BaseRepository* requires a *Model* and a *DbConnection* object. This must be contracted during the inherittance.
 
-Since the *BaseRepository* is an entity-level repository, then we need to create a new *Repository* class that is entity-dedicated for our project.
+Since the *BaseRepository* is an entity-level repository, then we need to create a new *Repository* class that is entity-dedicated for our model *Customer*.
 
 To implement an entity-dedicated *Repository*, please follow the steps below.
 
