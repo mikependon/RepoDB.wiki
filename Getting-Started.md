@@ -379,4 +379,4 @@ To read more about the operations, kindly visit our library documentation at [Re
 
 **Voila! You have completed the basics of RepoDb.**
 
-You can now proceed in [Implementing a Repository (via DbConnection, DbRepository and BaseRepository)]() tutorial.
+You can now proceed in [Implementing a Repository (via DbConnection, DbRepository and BaseRepository)](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository) tutorial.
