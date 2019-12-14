@@ -130,7 +130,7 @@ public static void Main(string[] args)
 
 Then press the `F5` key.
 
-You will see a message *A customer record has been inserted*. Press any key to exit.
+You will see a message *A customer record has been inserted*. Press any key to exit!
 
 In your Microsoft SQL Server Management Studio, write the script below in the query window and press the `F5` key.
 
@@ -142,7 +142,7 @@ You will see that a single `Customer` record has been inserted. The field values
 
 ### Querying a record
 
-In continuation of `Insert`, you can copy the script below and paste it in your `Program.cs`, just right after the `DoInsert()` method.
+In continuation, you can copy the script below and paste it in your `Program.cs`, just right after the `DoInsert()` method.
 
 ```
 public void DoQuery()
@@ -167,4 +167,6 @@ public static void Main(string[] args)
 
 Then press the `F5` key.
 
-You will see a message *John Doe (New York)*. Press any key to exit. The message you seen here is the actual data we queried from the database.
+You will see a message *John Doe (New York)*. The message you seen here is the actual data we queried from the database.
+
+Press any key to exit!
