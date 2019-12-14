@@ -35,7 +35,6 @@ To implement a common *Repository*, please follow the steps below.
   - Name = `InventoryRepository`
 - Click the `Add` button.
 - The new file named `InventoryRepository.cs` will be created. Replace the class implementation with the script below.
-
 ```
 public class InventoryRepository
 {
@@ -140,7 +139,7 @@ public void DoInsert()
 		DateModifiedUtc = DateTime.UtcNow,
 		ModifiedBy = "Me"
 	};
-	inventoryRepository.Insert(customer);
+	inventoryRepository.Insert<Customer>(customer);
 	Console.WriteLine("A customer record has been inserted.");
 }
 ```
@@ -163,7 +162,7 @@ public void DoUpdate()
 	var customer = inventoryRepository.Query<Customer>(1);
 	customer.Name = "James Doe";
 	customer.DateModifiedUtc = DateTime.UtcNow;
-	inventoryRepository.Update(customer);
+	inventoryRepository.Update<Customer>(customer);
 	Console.WriteLine("A customer record has been updated.");
 }
 ```
@@ -171,7 +170,7 @@ public void DoUpdate()
 And for the *DoDelete* method, replace the implementation with the code snippets below.
 
 ```
-public void DoUpdate()
+public void DoDelete()
 {
 	inventoryRepository.Delete<Customer>(1);
 	Console.WriteLine("A customer record has been deleted.");
@@ -226,6 +225,7 @@ public class InventoryRepository : DbRepository<SqlConnection>
 ```
 
 - Remove the *ConnectionString* property in the *InventoryRepository* class as this property is already present in the *DbRepository* class.
+- Remove all the implemented methods named *Insert*, *Update*, *Delete* and *Query*.
 
 **Voila~** We are done refactoring!
 
@@ -238,6 +238,103 @@ Press the `F5` key to run and test the solution.
 We suggest that you place a breakpoint at the *Main()* method and press the `F11` key (same in the recent section) to see and follow the actual code executions.
 
 ## Inheritting the BaseRepository
+
+The *BaseRepository* is an embedded class within *RepoDb* library that would allow the developers to implement a custom repository that would target specific *DataEntity* (or *Table*) in the database.
+
+The implementation of *BaseRepository* requires a *Model* and a *DbConnection* object. This must be contracted during the inherittance.
+
+Since the *BaseRepository* is an entity-level repository, then we need to create a new *Repository* class that is entity-dedicated for our project.
+
+To implement an entity-dedicated *Repository*, please follow the steps below.
+
+- Right-click the `Repositories` folder and click the `Add` > `New Item...` context-menu.
+- Enter the following values:
+  - Type = `Class`
+  - Name = `CustomerRepository`
+- Click the `Add` button.
+- The new file named `CustomerRepository.cs` will be created. Replace the class implementation with the script below.
+```
+public class CustomerRepository : BaseRepository<Customer, SqlConnection>
+{
+	public CustomerRepository()
+		: base("Server=.;Database=Inventory;Integrated Security=SSPI")
+	{ }
+}
+```
+- Press `Ctrl+S` keys to save the changes.
+
+At to this point, the *Program.cs* is using the *InventoryRepository* class. We can optimize the *Program.cs* to utilize this newly created repository named *CustomerRepository*.
+
+Let us target modifying the implementations of the following methods:
+- [DoInsert](https://github.com/mikependon/RepoDb/wiki/Getting-Started#inserting-a-record)
+- [DoQuery](https://github.com/mikependon/RepoDb/wiki/Getting-Started#querying-a-record)
+- [DoUpdate](https://github.com/mikependon/RepoDb/wiki/Getting-Started#updating-a-record)
+- [DoDelete](https://github.com/mikependon/RepoDb/wiki/Getting-Started#deleting-a-record)
+
+But before doing that, let us implement a variable that will hold an instance of *CustomerRepository* class inside the *Program.cs* file. Please copy the code snippet below and paste it in your *Program.cs* file just right after the *inventoryRepository* declaration.
+
+```
+private static readonly CustomerRepository customerRepository = new CustomerRepository();
+```
+
+Then, let us modify the methods one-by-one.
+
+For *DoInsert()* method, replace the implementation with the code snippets below.
+
+```
+public void DoInsert()
+{
+	var customer = new Customer
+	{
+		Name = "John Doe",
+		Address = "New York",
+		DateInsertedUtc = DateTime.UtcNow,
+		DateModifiedUtc = DateTime.UtcNow,
+		ModifiedBy = "Me"
+	};
+	customerRepository.Insert(customer);
+	Console.WriteLine("A customer record has been inserted.");
+}
+```
+
+For *DoQuery()* method, replace the implementation with the code snippets below.
+
+```
+public void DoQuery()
+{
+	var customer = customerRepository.Query(1).FirstOrDefault();
+	Console.WriteLine($"{customer.Name} ({customer.Address})");
+}
+```
+
+For *DoUpdate()* method, replace the implementation with the code snippets below.
+
+```
+public void DoUpdate()
+{
+	var customer = customerRepository.Query(1).FirstOrDefault();
+	customer.Name = "James Doe";
+	customer.DateModifiedUtc = DateTime.UtcNow;
+	customerRepository.Update(customer);
+	Console.WriteLine("A customer record has been updated.");
+}
+```
+
+For *DoDelete()* method, replace the implementation with the code snippets below.
+
+```
+public void DoDelete()
+{
+	customerRepository.Delete(1);
+	Console.WriteLine("A customer record has been deleted.");
+}
+```
+
+You will notice that we have removed all the *GenericType* passing when calling the operation. This is because the *CustomerRepository* is dedicated to only *Customer* entity. All calls are directed to the *[dbo].[Customer]* table.
+
+Press the `F5` key to run and test the solution.
+
+Same as previous section, we suggest that you place a breakpoint at the *Main()* method and press the `F11` key to see and follow the actual code executions.
 
 -------
 
