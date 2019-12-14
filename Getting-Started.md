@@ -2,11 +2,13 @@
 
 We are glad that you would like to learn RepoDb. In this page, you will learn the following.
 
-- Installation of *RepoDb* in your solution.
+- Installation of *RepoDb*.
 - Making a *CRUD* calls.
-- The *Async* methods.
-- Calling an operation via *TableName*.
-- Understanding the *Primary*, *Identity* and *Map* attributes.
+- Executing a *Raw-SQLs*.
+- Calling a *Stored Procedure*.
+- *Async* methods.
+- *Table-Based* calls.
+- Querying the *Parent-Child* data.
 
 ## Before we begin
 
@@ -100,6 +102,50 @@ Copy the script below and paste it in your `Program.cs`, just right after the `M
 
 ```
 public void DoInsert()
+{
+	using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
+	{
+		var customer = new Customer
+		{
+			Name = "John Doe",
+			Address = "New York",
+			DateInsertedUtc = DateTime.UtcNow,
+			ModifiedBy = "Me"
+		};
+		connection.Insert(customer);
+	}
+}
+```
+
+Inside the `Main` method, call the `DoInsert` method we have created above. Simply replace the `Main` method of your `Program.cs` file with the codes below.
+
+```
+public static void Main(string[] args)
+{
+	DoInsert();
+	Console.WriteLine("A customer record has been inserted.");
+	Console.ReadLine();
+}
+```
+
+Then press the `F5` key.
+
+You will see a message *A customer record has been inserted*. Press any key to exit.
+
+In your Microsoft SQL Server Management Studio, write the script below in the query window and press the `F5` key.
+
+```
+SELECT * FROM [dbo].[Customer];
+```
+
+You will see that a single `Customer` record has been inserted. The field values are corresponding the `Customer` class-properties values you specified at the `DoInsert()` method.
+
+### Querying a record
+
+In continuation of `Insert`, you can copy the script below and paste it in your `Program.cs`, just right after the `DoInsert()` method.
+
+```
+public void DoQuery()
 {
 	using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
 	{
