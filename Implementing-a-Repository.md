@@ -19,6 +19,10 @@ In this tutorial, the programming language we will be using is C# and the databa
 
 *Repository* is a software design pattern and practice in which it is being implemented as an additional layer between your application and your database. Through repository, you are managing how the data is being manipulated from/to the database.
 
+In this class, we usually add the basic database operations/methods like *Insert*, *Delete* and *Update*. In some cases, we also place the advance and reporting operations/methods like *GetTotalOrdersByMonth* or *RecalculateCustomerOrdersByDateRange* here.
+
+Then, the codes in your application is using the *Repository* object instead of directly accessing the database. Those allow the developers to follow the correct *chain-of calls* and *reusability* when it comes to data-accessibility.
+
 ## Creating a generalized Repository
 
 ## Inheritting the DbRepository
