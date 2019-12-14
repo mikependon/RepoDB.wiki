@@ -15,6 +15,10 @@ In this tutorial, the programming language we will be using is C# and the databa
 
 **Note**: The *database*, *table*, *project* and *model* we will be using is the same as what we have created at the [Getting Started](https://github.com/mikependon/RepoDb/wiki/Getting-Started) page. 
 
+## What is Repository?
+
+*Repository* is a software design pattern and practice in which it is being implemented as an additional layer between your application and your database. Through repository, you are managing how the data is being manipulated from/to the database.
+
 ## Creating a generalized Repository
 
 ## Inheritting the DbRepository
