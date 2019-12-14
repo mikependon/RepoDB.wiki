@@ -98,7 +98,7 @@ To make a CRUD calls via RepoDb, kindly follow the steps below.
 
 ### Inserting a record
 
-Please copy the provided sample script below and paste it in your `Program.cs`, just right after the `Main()` method.
+To insert a record, please use the [Insert](https://repodb.readthedocs.io/en/latest/pages/connection.html#insert) operation. Please copy the provided sample script below and paste it in your `Program.cs`, just right after the `Main()` method.
 
 ```
 public void DoInsert()
@@ -142,7 +142,7 @@ You will see that a single `Customer` record has been inserted. The field values
 
 ### Querying a record
 
-You can copy the provided sample script below and paste it in your `Program.cs`, just right after the `DoInsert()` method.
+To query a record, please use the [Query](https://repodb.readthedocs.io/en/latest/pages/connection.html#query) operation. Please copy the provided sample script below and paste it in your `Program.cs`, just right after the `DoInsert()` method.
 
 ```
 public void DoQuery()
@@ -181,11 +181,9 @@ using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrate
 
 The output of the script above is the same as prior sample.
 
-Press any key to exit!
-
 ### Updating a record
 
-Please copy the provided scripts below and paste it in your `Program.cs`, just right after the `DoQuery()` method.
+To update a record, please use the [Update](https://repodb.readthedocs.io/en/latest/pages/connection.html#update) operation. Please copy the provided scripts below and paste it in your `Program.cs`, just right after the `DoQuery()` method.
 
 ```
 public void DoUpdate()
@@ -222,3 +220,41 @@ SELECT * FROM [dbo].[Customer];
 
 You will see that the existing `Customer` named `John Doe` has been renamed to `James Doe`.
 
+
+### Deleting a record
+
+To delete a record, please use the [Delete](https://repodb.readthedocs.io/en/latest/pages/connection.html#delete) operation. Please copy the provided scripts below and paste it in your `Program.cs`, just right after the `DoUpdate()` method.
+
+```
+public void DoDelete()
+{
+	using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
+	{
+		var customer = connection.QueryAll<Customer>().First();
+		connection.Delete(customer);
+		Console.WriteLine("A customer record has been deleted.");
+	}
+}
+```
+
+Inside the `Main()` method, call the `DoDelete()` method we have created above. Simply replace the `Main()` method of your `Program.cs` file with the codes below.
+
+```
+public static void Main(string[] args)
+{
+	DoDelete();
+	Console.ReadLine();
+}
+```
+
+Then press the `F5` key.
+
+A message *A customer record has been deleted.* will appear in the console. This indicates that the existing record from the database has been deleted.
+
+In your Microsoft SQL Server Management Studio, write the script below in the query window and press the `F5` key.
+
+```
+SELECT * FROM [dbo].[Customer];
+```
+
+You will notice that there will be no records shown.
