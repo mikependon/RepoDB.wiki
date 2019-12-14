@@ -98,7 +98,7 @@ To make a CRUD calls via RepoDb, kindly follow the steps below.
 
 ### Inserting a record
 
-To insert a data in the database, you have to use the `Insert` operation. You can copy the sample script below and paste it in your `Program.cs`, just right after the `Main` method.
+Please copy the provided sample script below and paste it in your `Program.cs`, just right after the `Main()` method.
 
 ```
 public void DoInsert()
@@ -113,17 +113,17 @@ public void DoInsert()
 			ModifiedBy = "Me"
 		};
 		connection.Insert(customer);
+		Console.WriteLine("A customer record has been inserted.");
 	}
 }
 ```
 
-Inside the `Main` method, call the `DoInsert` method we have created above. Simply replace the `Main` method of your `Program.cs` file with the codes below.
+Inside the `Main()` method, call the `DoInsert()` method we have created above. Simply replace the `Main()` method of your `Program.cs` file with the codes below.
 
 ```
 public static void Main(string[] args)
 {
 	DoInsert();
-	Console.WriteLine("A customer record has been inserted.");
 	Console.ReadLine();
 }
 ```
@@ -142,7 +142,7 @@ You will see that a single `Customer` record has been inserted. The field values
 
 ### Querying a record
 
-In continuation, the `Query` operation is used to query a record from the database. You can copy the sample script below and paste it in your `Program.cs`, just right after the `DoInsert()` method.
+You can copy the provided sample script below and paste it in your `Program.cs`, just right after the `DoInsert()` method.
 
 ```
 public void DoQuery()
@@ -155,7 +155,7 @@ public void DoQuery()
 }
 ```
 
-Inside the `Main` method, call the `DoQuery()` method we have created above. Simply replace the `Main` method of your `Program.cs` file with the codes below.
+Inside the `Main()` method, call the `DoQuery()` method we have created above. Simply replace the `Main()` method of your `Program.cs` file with the codes below.
 
 ```
 public static void Main(string[] args)
@@ -184,4 +184,41 @@ The output of the script above is the same as prior sample.
 Press any key to exit!
 
 ### Updating a record
+
+Please copy the provided scripts below and paste it in your `Program.cs`, just right after the `DoQuery()` method.
+
+```
+public void DoUpdate()
+{
+	using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
+	{
+		var customer = connection.Query<Customer>(e => e.Name = "John Doe").First();
+		customer.Name = "James Doe";
+		connection.Update(customer);
+		Console.WriteLine("A customer record has been updated.");
+	}
+}
+```
+
+Inside the `Main()` method, call the `DoUpdate()` method we have created above. Simply replace the `Main()` method of your `Program.cs` file with the codes below.
+
+```
+public static void Main(string[] args)
+{
+	DoUpdate();
+	Console.ReadLine();
+}
+```
+
+Then press the `F5` key.
+
+A message *A customer record has been updated.* will appear in the console. This indicates that the existing record from the database has been updated with the new values we provided inside the *DoUpdate()* method.
+
+In your Microsoft SQL Server Management Studio, write the script below in the query window and press the `F5` key.
+
+```
+SELECT * FROM [dbo].[Customer];
+```
+
+You will see that the existing `Customer` named `John Doe` has been renamed to `James Doe`.
 
