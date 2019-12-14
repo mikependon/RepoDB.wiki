@@ -7,8 +7,8 @@ Before you proceed with this tutorial we suggest that you first visit our [Getti
 In this page, you will learn the following.
 
 - [Creating a database-level Repository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository#creating-a-database-level-repository).
-- [Implementation with DbRepository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository#implementation-with-dbrepository).
-- [Implementation with BaseRepository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository#implementation-with-baserepository).
+- [Inheritting the DbRepository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository#inheritting-the-dbrepository).
+- [Inheritting the BaseRepository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository#inheritting-the-baserepository).
 
 In this tutorial, the programming language we will be using is C# and the database provider we will be using is SQL Server. Please have at least Visual Studio 2017 and SQL Server 2016 installed in your machine.
 
@@ -58,11 +58,12 @@ Let us add the basic *CRUD* operations on our repository. Let us start by adding
 Inside the *InventoryRepository* class, add the code snippets below just below the *ConnectionString* property.
 
 ```
-public long Add(Customer customer)
+public long Insert<T>(T instance)
+	where T : class
 {
 	using (var connection = new SqlConnection(ConnectionString).EnsureOpen())
 	{
-		return connection.Insert<Customer, long>(customer);
+		return connection.Insert<T, long>(instance);
 	}
 }
 ```
@@ -70,11 +71,12 @@ public long Add(Customer customer)
 Then, add the following code snippets below to support the *Query* operation.
 
 ```
-public Customer Get(long customerId)
+public Customer Query<T>(object id)
+	where T : class
 {
 	using (var connection = new SqlConnection(ConnectionString).EnsureOpen())
 	{
-		return connection.Query<Customer>(customerId).FirstOrDefault();
+		return connection.Query<T>(id).FirstOrDefault();
 	}
 }
 ```
@@ -82,12 +84,12 @@ public Customer Get(long customerId)
 And then, add the following code snippets below for *Update* operation.
 
 ```
-public int Update(Customer customer)
+public int Update<T>(T instance)
+	where T : class
 {
 	using (var connection = new SqlConnection(ConnectionString).EnsureOpen())
 	{
-		customer.DateModifiedUtc = DateTime.UtcNow;
-		return connection.Update<Customer>(customer);
+		return connection.Update<T>(instance);
 	}
 }
 ```
@@ -95,11 +97,12 @@ public int Update(Customer customer)
 Finally, add the following code snippets below to support the *Delete* operation.
 
 ```
-public int Remove(long customerId)
+public int Delete<T>(long id)
+	where T : class
 {
 	using (var connection = new SqlConnection(ConnectionString).EnsureOpen())
 	{
-		return connection.Delete<Customer>(customerId);
+		return connection.Delete<T>(id);
 	}
 }
 ```
@@ -137,7 +140,7 @@ public void DoInsert()
 		DateModifiedUtc = DateTime.UtcNow,
 		ModifiedBy = "Me"
 	};
-	inventoryRepository.Add(customer);
+	inventoryRepository.Insert(customer);
 	Console.WriteLine("A customer record has been inserted.");
 }
 ```
@@ -147,7 +150,7 @@ For the *DoQuery* method, replace the implementation with the code snippets belo
 ```
 public void DoQuery()
 {
-	var customer = inventoryRepository.Get<Customer>(1);
+	var customer = inventoryRepository.Query<Customer>(1);
 	Console.WriteLine($"{customer.Name} ({customer.Address})");
 }
 ```
@@ -157,7 +160,7 @@ For the *DoUpdate* method, replace the implementation with the code snippets bel
 ```
 public void DoUpdate()
 {
-	var customer = inventoryRepository.Get<Customer>(1);
+	var customer = inventoryRepository.Query<Customer>(1);
 	customer.Name = "James Doe";
 	customer.DateModifiedUtc = DateTime.UtcNow;
 	inventoryRepository.Update(customer);
@@ -170,12 +173,12 @@ And for the *DoDelete* method, replace the implementation with the code snippets
 ```
 public void DoUpdate()
 {
-	inventoryRepository.Remove(1);
+	inventoryRepository.Delete<Customer>(1);
 	Console.WriteLine("A customer record has been deleted.");
 }
 ```
 
-**Note**: I put the value *1* as corresponds to the value of the *[Id]* column of the *Customer* entity from the database. You can change this based on your database identity locally.
+**Note**: I put the value of *1* as the value of *[Id]* column of the *Customer* entity. You can change this value based on your local database record identity value.
 
 We are almost settled on reusing our *InventoryRepository* class within our *Program.cs* file. To test the functionalities, please copy the code snippets below and replace the *Main()* method of your *Program.cs* file.
 
@@ -203,9 +206,38 @@ You will see that the following messages appeared at the *Console*.
 
 This signifies that all operations were succeeded.
 
-## Implementation with DbRepository
+## Inheritting the DbRepository
 
-## Implementation with BaseRepository
+The *DbRepository* is an embedded class within *RepoDb* library that would allow the developers to inherit the implementation of the common-repository pattern. Practically, the way how we implemented the *InventoryRepository* is somewhat similar to *DbRepository*, however, it does not contain all the rich methods we have in the library.
+
+In this section, we will refactor the *InventoryRepository* to utilize the *DbRepository* class.
+
+Please follow the steps below to achieve this.
+
+- Modify the *InventoryRepository* class declaration with the code snippets below.
+
+```
+public class InventoryRepository : DbRepository<SqlConnection>
+{
+	public InventoryRepository()
+		: base("Server=.;Database=Inventory;Integrated Security=SSPI")
+	{ }
+}
+```
+
+- Remove the *ConnectionString* property in the *InventoryRepository* class as this property is already present in the *DbRepository* class.
+
+**Voila~** We are done refactoring!
+
+We do not need to change anything in the *Program.cs* file. The same code-lines will still run as same as before.
+
+**Note**: The *DbRepository* class is capable of managing the *ConnectionPersistency* which could enable the application to only use *Single* connection all throughout the lifetime of the repository. Furthermore, by inheritting this class, the derived class has all inheritted the rich operations of *RepoDb* library.
+
+Press the `F5` key to run and test the solution.
+
+We suggest that you place a breakpoint at the *Main()* method and press the `F11` key (same in the recent section) to see and follow the actual code executions.
+
+## Inheritting the BaseRepository
 
 -------
 
