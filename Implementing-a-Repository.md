@@ -25,6 +25,30 @@ Then, the codes in your application is using the *Repository* object instead of 
 
 ## Creating a generalized Repository
 
+To implement a generalized *Repository*, please follow the steps below.
+
+- In the `Solution Explorer`, right-click the `Solution` and click the `Add` > `New Solution Folder` and name it to `Repositories`.
+- Right-click the `Repositories` folder and click the `Add` > `New Item...` context-menu.
+- Enter the following values:
+  - Type = `Class`
+  - Name = `InventoryRepository`
+- Click the `Add` button.
+- The new file named `InventoryRepository.cs` will be created. Replace the class implementation with the script below.
+
+```
+public class InventoryRepository
+{
+	public InventoryRepository(string connectionString)
+	{
+		ConnectionString = connectionString;
+	}
+
+	public string ConnectionString { get; set; }
+}
+```
+
+- Press `Ctrl+S` keys to save the changes.
+
 ## Inheritting the DbRepository
 
 ## Inheritting the BaseRepository
