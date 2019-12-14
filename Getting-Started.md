@@ -155,25 +155,16 @@ public void DoQuery()
 }
 ```
 
-Inside the `Main` method, call the `DoInsert` method we have created above. Simply replace the `Main` method of your `Program.cs` file with the codes below.
+Inside the `Main` method, call the `DoQuery()` method we have created above. Simply replace the `Main` method of your `Program.cs` file with the codes below.
 
 ```
 public static void Main(string[] args)
 {
-	DoInsert();
-	Console.WriteLine("A customer record has been inserted.");
+	DoQuery();
 	Console.ReadLine();
 }
 ```
 
 Then press the `F5` key.
 
-You will see a message *A customer record has been inserted*. Press any key to exit.
-
-In your Microsoft SQL Server Management Studio, write the script below in the query window and press the `F5` key.
-
-```
-SELECT * FROM [dbo].[Customer];
-```
-
-You will see that a single `Customer` record has been inserted. The field values are corresponding the `Customer` class-properties values you specified at the **DoInsert()** method.
+You will see a message *John Doe (New York)*. Press any key to exit. The message you seen here is the actual data we queried from the database.
