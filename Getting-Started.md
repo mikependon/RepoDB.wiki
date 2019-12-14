@@ -4,11 +4,9 @@ We are glad that you would like to learn RepoDb. In this page, you will learn th
 
 - [Installation of *RepoDb*](https://github.com/mikependon/RepoDb/wiki/Getting-Started#installation).
 - [Making a *CRUD* calls](https://github.com/mikependon/RepoDb/wiki/Getting-Started#making-a-crud-calls).
-- [Executing a *Raw-SQLs*](https://github.com/mikependon/RepoDb/wiki/Getting-Started#executing-a-raw-sqls).
-- Calling a *Stored Procedure*.
-- *Async* methods.
+- [Executing a *Raw-SQL*](https://github.com/mikependon/RepoDb/wiki/Getting-Started#executing-a-raw-sql).
+- [Calling a *Stored Procedure*](https://github.com/mikependon/RepoDb/wiki/Getting-Started#calling-a-stored-procedure).
 - *Table-Based* calls.
-- Querying the *Parent-Child* data.
 
 ## Before we begin
 
@@ -259,7 +257,7 @@ SELECT * FROM [dbo].[Customer];
 
 You will notice that there will be no records shown.
 
-## Executing a Raw-SQLs
+## Executing a Raw-SQL
 
 To execute a raw-SQL, you can use any of the operations below. Each operation has its own purpose, mainly inheritted from ADO.Net.
 
@@ -269,7 +267,7 @@ To execute a raw-SQL, you can use any of the operations below. Each operation ha
 - [ExecuteScalar](https://repodb.readthedocs.io/en/latest/pages/connection.html#executescalar)
 - [ExecuteQueryMultiple](https://repodb.readthedocs.io/en/latest/pages/connection.html#executequerymultiple)
 
-In this tutorial, we will for now limit on the `ExecuteQuery` operation.
+In this tutorial, we will only limit on `ExecuteQuery` operation.
 
 Assuming you have multiple records of `Customer` in the database. The query below will return all the `Customer` records from the database.
 
@@ -280,16 +278,58 @@ using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrate
 }
 ```
 
-You can pass any value via dynamic, dictionary or object-based parameters.
+You can pass any value via *dynamic*, *IDictionary<string, object>*, *ExpandoObject* or object-based (ie: *QueryField* and *QueryGroup*) parameters.
 
 ```
 using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
 {
-	var customers = connection.ExecuteQuery<Customer>("SELECT * FROM [dbo].[Customer] WHERE [Id] = @Id;", new { Id = 1 });
+	var customers = connection.ExecuteQuery<Customer>("SELECT * FROM [dbo].[Customer] WHERE [Id] = @Id;", new { Id = 10045});
+}
+```
+
+You can as well pass an array of values as your parameter. See below.
+
+```
+using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
+{
+	var keys = new [] { 10045, 11910, 14500, ... };
+	var customers = connection.ExecuteQuery<Customer>("SELECT * FROM [dbo].[Customer] WHERE [Id] IN (@Keys);", new { Keys = keys });
 }
 ```
 
 See the [raw-SQL](https://repodb.readthedocs.io/en/latest/pages/rawsql.html) documentation to read more about passing the parameters.
 
+## Calling a Stored Procedure
 
+The logic of calling a stored procedure is somewhat similar on the codes sample mentioned at the [*Executing a Raw-SQL*](https://github.com/mikependon/RepoDb/wiki/Getting-Started#executing-a-raw-sql) section. The only different is that, you have to pass the name of the stored procedure and set the *commandType* argument to *CommandType.StoredProcedure*.
 
+Assuming you have this stored procedure below.
+
+```
+DROP PROCEDURE IF EXISTS [dbo].[sp_get_customers];
+GO
+
+CREATE PROCEDURE [dbo].[sp_get_customers]
+AS
+BEGIN
+	SELECT * FROM [dbo].[Customer] WITH (NOLOCK);
+END
+```
+
+To call that stored procedure, simply use the script below.
+
+```
+using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
+{
+	var customers = connection.ExecuteQuery<Customer>("[dbo].[sp_get_customers]", commandType: CommandType.StoredProcedure);
+}
+```
+
+Assuming that the mentioned stored procedure above is expecting a parameter named `CustomerId` of type `INT`. To pass a parameter in the stored procedure, you can use the script below.
+
+```
+using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
+{
+	var customers = connection.ExecuteQuery<Customer>("[dbo].[sp_get_customers]", new { CustomerId = 10045 }, commandType: CommandType.StoredProcedure);
+}
+```
