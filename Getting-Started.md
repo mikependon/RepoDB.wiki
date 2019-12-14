@@ -149,14 +149,8 @@ public void DoQuery()
 {
 	using (var connection = new SqlConnection("Server=.;Database=Inventory;Integrated Security=SSPI").EnsureOpen())
 	{
-		var customer = new Customer
-		{
-			Name = "John Doe",
-			Address = "New York",
-			DateInsertedUtc = DateTime.UtcNow,
-			ModifiedBy = "Me"
-		};
-		connection.Insert(customer);
+		var customer = connection.QueryAll<Customer>().First();
+                Console.WriteLine($"{customer.Name} ({customer.Address})");
 	}
 }
 ```
