@@ -16,7 +16,7 @@ Please follow the steps below before proceeding to the next section.
 
 ### Create a database
 
-- Open the SQL Server Management Studio.
+- Open the Microsoft SQL Server Management Studio.
 - Click `File` > `Connect Object Explorer...` menu.
 - Enter the following values:
   - Server name = `.` 
@@ -45,10 +45,9 @@ CREATE TABLE [dbo].[Customer]
 )
 ON [PRIMARY];
 ```
+**Note**: The SQL script above creates a table named `[Customer]` under the schema of `[dbo]`. The field `[Id]` is being set as the **primary** field and is also an **identity**.
 - Press the `F5` key.
-- In the `Object Explorer`, the table named `Customer` must be available under `Databases` > `Inventory` > `Tables`.
-
-The SQL script above creates a table named `[Customer]` under the schema of `[dbo]`. The field `[Id]` is being set as the **primary** field and is also an **identity**.
+- In the `Object Explorer`, the table named `Customer` is now available under `Databases` > `Inventory` > `Tables`.
 
 ### Create a C# Project
 
@@ -131,10 +130,10 @@ Then press the `F5` key.
 
 You will see a message *A customer record has been inserted*. Press any key to exit.
 
-In your SQL Server Management Studio, write the script below in the query window and press the `F5` key.
+In your Microsoft SQL Server Management Studio, write the script below in the query window and press the `F5` key.
 
 ```
 SELECT * FROM [dbo].[Customer];
 ```
 
-You will see that one `Customer` record has been inserted.
+You will see that a single `Customer` record has been inserted. The field values are corresponding the `Customer` class-properties values you specified at the **DoInsert()** method.
