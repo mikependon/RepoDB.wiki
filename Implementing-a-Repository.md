@@ -340,4 +340,4 @@ Same as previous section, we suggest that you place a breakpoint at the *Main()*
 
 **Voila! You have completed this tutorial.**
 
-You can now proceed in [Making the Repositories Dependency-Injectable](https://github.com/mikependon/RepoDb/wiki/making-the-repositories-dependeny-injectable) tutorial.
+You can now proceed in [Making the Repositories Dependency-Injectable](https://github.com/mikependon/RepoDb/wiki/Making-the-Repositories-Dependency-Injectable) tutorial.
