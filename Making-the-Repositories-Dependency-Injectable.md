@@ -183,3 +183,77 @@ The engine will register the `CustomerRepository` object (as implemented by `ICu
 **Note**: We can as well add it as `Singleton` via `AddSingleton` method of `IServiceCollection` if we wish to have our `Repository` in a singleton mood.
 
 ## Calling the Repository operations from the Controller
+
+In this section, the ultimate goal is to call the *CustomerRepository* operation inside a *Controller* method.
+
+To attain this, we need to do the following steps below.
+
+### Create a Controller
+
+- Right-click the `Controllers` folder and click the `Add` > `New Item...` context-menu.
+- Enter the following values:
+  - Type = `Class`
+  - Name = `CustomerController`
+- Click the `Add` button.
+- The new file named `CustomerController.cs` will be created. Replace the class implementation with the script below.
+```
+[Route("api/[controller]")]
+[ApiController]
+public class CustomerController
+{
+}
+```
+- Press `Ctrl+S` keys to save the changes.
+
+### Injecting the Repository
+
+- Double-click the `CustomerController.cs` file.
+- Add a variable that will hold the instance of `CustomerRepository`.
+```
+private CustomerRepository customerRepository;
+```
+- Add a constructor that accepts the *ICustomerRepository* interface.
+```
+public CustomerController(ICustomerRepository repository)
+{
+	customerRepository = repository;
+}
+```
+- Press `Ctrl+S` keys to save the changes.
+
+### Create a Get Method
+
+The *Get()* method is the one who will call the *CustomerRepository* operation. Please copy the provided code snippets below and paste it inside *CustomerController* class just right after the *Constructor*.
+
+```
+[HttpGet("{id}")]
+public ActionResult<Customer> Get(long id)
+{
+    return customerRepository.Get(id);
+}
+```
+
+You will notice that we have called the `Get(long id)` operation of the *CustomerRepository* class inside the `Get()` method we have created.
+
+**Note**: You will also notice that when you to *dot-notation* in the *customerRepository* variable, you get so many methods/operations. This is because the instance of *CustomerRepository* has inherritted all the rich features of *RepoDb* via *BaseRepository<TEntity, TDbConnection>* base class.
+
+### Testing the Controller
+
+At this point, our solution is now ready for testing. Build the solution by simply pressing the `Alt + B + R` keys.
+
+Once the build is complete, press the `F5` key to start.
+
+In the browser, type type `http://localhost:<port>/api/customer/1`. You will notice that the result is being displayed in the browser as *JSON* file.
+
+#### How to find a port?
+
+- Right-click on the project `InventoryAPI` and click the `Properties`.
+- Click the `Debug` tab.
+- Under `Web Server Settings`, you will see the `App URL` field that contains the port.
+
+--------
+
+
+
+
+
