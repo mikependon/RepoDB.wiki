@@ -243,7 +243,9 @@ At this point, our solution is now ready for testing. Build the solution by simp
 
 Once the build is complete, press the `F5` key to start.
 
-In the browser, type type `http://localhost:<port>/api/customer/1`. You will notice that the result is being displayed in the browser as *JSON* file.
+In the browser, type the URL `http://localhost:<port>/api/customer/10045`. Where the value *10045* is equals to the *Customer* id you have in the database.
+
+You will notice that the result is being displayed in the browser as *JSON* file.
 
 #### How to find a port?
 
@@ -251,9 +253,18 @@ In the browser, type type `http://localhost:<port>/api/customer/1`. You will not
 - Click the `Debug` tab.
 - Under `Web Server Settings`, you will see the `App URL` field that contains the port.
 
+**Voila! You have completed this tutorial.**
+
 --------
 
-
-
-
-
+**Other topics you might be interested:**
+- [Bulk-Operations vs Batch-Operations](https://github.com/mikependon/RepoDb/wiki/Batch-Operations-vs-Bulk-Operations)
+- [Multiple Resultsets via QueryMultiple and ExecuteQueryMultiple](https://github.com/mikependon/RepoDb/wiki/Multiple-Resultsets-via-QueryMultiple-and-ExecuteQueryMultiple)
+- [Working with Transactions](https://github.com/mikependon/RepoDb/wiki/Working-with-Transactions)
+- [Expression Trees](https://github.com/mikependon/RepoDb/wiki/Expression-Trees)
+- [Advance Field and Type Mapping Implementations](https://github.com/mikependon/RepoDb/wiki/Advance-Field-and-Type-Mapping-Implementation)
+- [Customizing a Cache](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache)
+- [Implementing a Trace](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Trace)
+- [The importance of Connection Persistency](https://github.com/mikependon/RepoDb/wiki/The-importance-of-Connection-Persistency)
+- [Working with Enumerations](https://github.com/mikependon/RepoDb/wiki/Working-with-Enumerations)
+- [Extending the supports for specific DB Provider](https://github.com/mikependon/RepoDb/wiki/Extending-the-supports-for-specific-DB-Provider)
