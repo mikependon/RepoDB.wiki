@@ -126,7 +126,7 @@ public class CustomerRepository : BaseRepository<Customer, SqlConnection>, ICust
 
 The 4 methods we have created at *ICustomerRepository* interface must be implemented.
 
-For `Add()` method, copy the code snippets below and paste it inside the *CustomerRepository* class just right after the constructor.
+For `Add()` method, copy the code snippets below and paste it inside the *CustomerRepository* class just right after the *Constructor*.
 
 ```
 public long Add(Customer customer)
@@ -164,7 +164,7 @@ public int Remove(long id)
 
 By this time, our *CustomerRepository* class has now implemented all necessary contracts of *ICustomerRepository* interface.
 
-Though in .NET Core, we can inject the actual class itself, but we preferred to use an interface instead. We have created the *ICustomerRepository* interface as we are going to use it as the actual injectable object, not the class.
+Though in .NET Core, we can inject the actual class itself, but we preferred to use an interface. We had created the *ICustomerRepository* interface to be the injectable object, not the class.
 
 ## Injecting a Repository in .NET Core REST API Project
 
@@ -180,7 +180,7 @@ services.AddTransient<CustomerRepository, ICustomerRepository>();
 
 The engine will register the `CustomerRepository` object (as implemented by `ICustomerRepository` interface) into the services collection. Once the registration is complete, it signifies that our *CustomerRepository* class is now ready to be used for injection.
 
-**Note**: We can as well add it as `Singleton` via `AddSingleton` method of `IServiceCollection` if we wish to have our `Repository` in a singleton mood.
+**Note**: We can as well add it as `Singleton` via `AddSingleton` method of `IServiceCollection` if we wish to have our `Repository` in a singleton mode.
 
 ## Calling the Repository operations from the Controller
 
