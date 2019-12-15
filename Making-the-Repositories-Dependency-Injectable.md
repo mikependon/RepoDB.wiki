@@ -235,7 +235,7 @@ public ActionResult<Customer> Get(long id)
 
 You will notice that we have called the `Get(long id)` operation of the *CustomerRepository* class inside the `Get()` method we have created.
 
-**Note**: You will also notice that when you to *dot-notation* in the *customerRepository* variable, you get so many methods/operations. This is because the instance of *CustomerRepository* has inherritted all the rich features of *RepoDb* via *BaseRepository<TEntity, TDbConnection>* base class.
+**Note**: You will also notice that when you do *dot-notation* in the *customerRepository* variable, you get so many methods/operations. This is because the instance of *CustomerRepository* has inherritted all the rich features of *RepoDb* via *BaseRepository<TEntity, TDbConnection>* base class.
 
 ### Testing the Controller
 
@@ -243,7 +243,7 @@ At this point, our solution is now ready for testing. Build the solution by simp
 
 Once the build is complete, press the `F5` key to start.
 
-In the browser, type the URL `http://localhost:<port>/api/customer/10045`. Where the value *10045* is equals to the *Customer* id you have in the database.
+In the browser, type the URL `http://localhost:<port>/api/customer/10045`. Where the value *10045* is equals to the *CustomerId* you have in the database.
 
 You will notice that the result is being displayed in the browser as *JSON* file.
 
