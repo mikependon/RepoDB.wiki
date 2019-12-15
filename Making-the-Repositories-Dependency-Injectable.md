@@ -6,9 +6,9 @@ Before you proceed with this tutorial we suggest that you first visit our [Imple
 
 In this page, you will learn the following.
 
-- [Implement a Repository with its own Interface Definition]()
-- [Injecting a Repository in .NET Core REST API Project]().
-- [Calling the Repository operations from the Controller]().
+- [Implement a Repository with its own Interface Definition](https://github.com/mikependon/RepoDb/wiki/Making-the-Repositories-Dependency-Injectable#implement-a-repository-with-its-own-interface-definition).
+- [Injecting a Repository in .NET Core REST API Project](https://github.com/mikependon/RepoDb/wiki/Making-the-Repositories-Dependency-Injectable#injecting-a-repository-in-net-core-rest-api-project).
+- [Calling the Repository operations from the Controller](https://github.com/mikependon/RepoDb/wiki/Making-the-Repositories-Dependency-Injectable#calling-the-repository-operations-from-the-controller).
 
 ## Before we begin
 
@@ -39,6 +39,16 @@ Please follow the steps below before proceeding to the next section.
   - Configure for HTTPS = `checked`
   - Authentication = `No Authentication`
 - Click the `OK` button.
+
+### Install the RepoDb Library
+
+Copy and paste the script below in the `Package Manager Console` and press the `Enter` key.
+
+```
+Install-Package RepoDb
+```
+
+The installation will only take few seconds to complete.
   
 ### Create a Model Class
 
@@ -103,6 +113,73 @@ public interface ICustomerRepository
 
 ## Implement a Repository with its own Interface Definition
 
+In this section, we will implement the *ICustomerRepository* we created above into the *CustomerRepository* class. To do this, simply change the *CustomerRepository* class declaration as follows.
+
+```
+public class CustomerRepository : BaseRepository<Customer, SqlConnection>, ICustomerRepository
+{
+	public CustomerRepository()
+		: base("Server=.;Database=Inventory;Integrated Security=SSPI")
+	{ }
+}
+```
+
+The 4 methods we have created at *ICustomerRepository* interface must be implemented.
+
+For `Add()` method, copy the code snippets below and paste it inside the *CustomerRepository* class just right after the constructor.
+
+```
+public long Add(Customer customer)
+{
+	return Insert<long>(customer);
+}
+```
+
+For `Get()` method, copy the code snippets below and paste it inside the *CustomerRepository* class just right after the `Add()` method.
+
+```
+public Customer Get(long id)
+{
+	return Query(id).FirstOrDefault();
+}
+```
+
+For `Modify()` method, copy the code snippets below and paste it inside the *CustomerRepository* class just right after the `Get()` method.
+
+```
+public int Modify(Customer customer)
+{
+	return Update(customer);
+}
+```
+
+For `Remove()` method, copy the code snippets below and paste it inside the *CustomerRepository* class just right after the `Modify()` method.
+
+```
+public int Remove(long id)
+{
+	return Delete(id);
+}
+```
+
+By this time, our *CustomerRepository* class has now implemented all necessary contracts of *ICustomerRepository* interface.
+
+Though in .NET Core, we can inject the actual class itself, but we preferred to use an interface instead. We have created the *ICustomerRepository* interface as we are going to use it as the actual injectable object, not the class.
+
 ## Injecting a Repository in .NET Core REST API Project
+
+In this section, we will register the *CustomerRepository* as part of the injectable component of our *C# REST API*. To do this, please follow the steps below.
+
+- In your `Solution Explorer`, double-click the `Startup.cs` file.
+- Navigate inside `ConfigureServices` method and paste the code below before the method end.
+```
+services.AddTransient<CustomerRepository, ICustomerRepository>();
+```
+- Resolve the missing namespaces by placing the mouse inside the *CustomerRepository* and press `Ctrl+Space` > `Enter`.
+- Press `Ctrl+S` keys to save the changes.
+
+The engine will register the `CustomerRepository` object (as implemented by `ICustomerRepository` interface) into the services collection. Once the registration is complete, it signifies that our *CustomerRepository* class is now ready to be used for injection.
+
+**Note**: We can as well add it as `Singleton` via `AddSingleton` method of `IServiceCollection` if we wish to have our `Repository` in a singleton mood.
 
 ## Calling the Repository operations from the Controller
