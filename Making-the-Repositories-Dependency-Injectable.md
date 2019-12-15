@@ -247,7 +247,7 @@ In the browser, type the URL `http://localhost:<port>/api/customer/10045`. Where
 
 You will notice that the result is being displayed in the browser as *JSON* file.
 
-#### How to find a port?
+#### How to find the URL port?
 
 - Right-click on the project `InventoryAPI` and click the `Properties`.
 - Click the `Debug` tab.
