@@ -320,3 +320,90 @@ SELECT * FROM [dbo].[Customer];
 You will see that a single `Customer` record has been inserted.
 
 ## Transaction for Multiple Operation Calls
+
+In this section, we will give you the recommended way on how to call *multiple operations* while using the *Transaction* object.
+
+Let us say you have the following *Data Entities* below:
+
+- *Customer*
+- *Product* 
+- *Order*
+- *OrderItem*
+
+And you have created the corresponding *Repositories* below:
+
+- *CustomerRepository*
+- *ProductRepository*
+- *OrderRepository*
+- *OrderItemRepository*
+
+Then, your goal is to ensure that whatever *Order* the customer has been made is *ACID*. Below are the scenario.
+
+- A *Customer* has opened the *Buy Product* section and has checked multiple *Product* for checkout.
+- An *Order* is placed once the *Customer* has clicked the *Checkout* button.
+- If any of the pre-calculation has failed, then the *Customer* orders must be rolled-back, otherwise it will be sent to *Ordering* section.
+
+The solution to this is to use the *Transaction* in 4 activities. Code below will wrapped different repositories into a *Single* transaction.
+
+```
+var customerRepository = new CustomerRepository();
+var productRepository = new ProductRepository();
+var orderRepository = new OrderRepository();
+var orderItemRepository = new OrderItemRepository();
+
+using (var transaction = repository.CreateConnection().BeginTransaction())
+{
+	try
+	{
+		// Get the customer (Ex: 10045)
+		var customerId = (long)customerRepository.Query<Customer>(10045, hints: SqlServerTableHints.NoLock, transaction: transaction);
+
+		// Get the products (Ex: 122, 281)
+		var products = productRepository.Query<Product>(e => e.Id = 122 || e.Id == 281);
+
+		// Pre-calculation of the order
+		var total = products.Sum(e => e.Price);
+
+		// Add the new order
+		var order = new Order
+		{
+			CustomerId = customerId,
+			DateOrderdUtc = DateTime.UtcNow,
+			Total = total
+		};
+
+		// Add the order
+		var orderId = orderRepository.Insert<Order, long>(order, transaction);
+
+		// Add all the items
+		var orderItems= products.Select(e => new OrderItem
+		{
+			OrderId = orderId,
+			ProductId = e.Id,
+			DateInsertedUtc = DateTime.UtcNow
+		});
+
+		// Place all items
+		orderItemRepository.InsertAll<OrderItem>(orderItems, transaction);
+		
+		// Validate the order after (throw exceptions if failing)
+		EnsureCustomerOrder(customer, order);
+
+		// Commit the transaction
+		transaction.Commit();
+	}
+	cath
+	{
+		// Rollback the transaction
+		transaction.Rollback();
+	}
+}
+
+customerRepository.Dispose();
+productRepository.Dispose();
+orderRepository.Dispose();
+```
+
+Notice that all operations are wrapped with *Transaction* object. In the case of failure in the *EnsureCustomerOrder()* calls, then all operations above will be rolled back.
+
+**Voila! You have completed this tutorial.**
