@@ -351,7 +351,7 @@ var productRepository = new ProductRepository();
 var orderRepository = new OrderRepository();
 var orderItemRepository = new OrderItemRepository();
 
-using (var transaction = repository.CreateConnection().BeginTransaction())
+using (var transaction = customerRepository.CreateConnection().BeginTransaction())
 {
 	try
 	{
@@ -376,7 +376,7 @@ using (var transaction = repository.CreateConnection().BeginTransaction())
 		var orderId = orderRepository.Insert<Order, long>(order, transaction);
 
 		// Add all the items
-		var orderItems= products.Select(e => new OrderItem
+		var orderItems = products.Select(e => new OrderItem
 		{
 			OrderId = orderId,
 			ProductId = e.Id,
