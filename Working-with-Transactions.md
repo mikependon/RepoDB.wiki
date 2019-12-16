@@ -6,6 +6,7 @@ In this page you will learn the following:
 
 - [Wrapping the DbConnection object into Transaction](https://github.com/mikependon/RepoDb/wiki/Working-with-Transactions#Wrapping-the-DbConnection-object-into-Transaction).
 - [Using the Transaction object in the Repository](https://github.com/mikependon/RepoDb/wiki/Working-with-Transactions#Using-the-Transaction-object-in-the-Repository).
+- [Transaction for Multiple Operation Calls](https://github.com/mikependon/RepoDb/wiki/Working-with-Transactions#Transaction-for-Multiple-Operation-Calls).
 
 In this tutorial, the programming language we will be using is C# and the database provider we will be using is SQL Server. Please have at least Visual Studio 2017 and SQL Server 2016 installed in your machine.
 
@@ -192,7 +193,7 @@ If you are working with multiple relationships (ie: *Order*, *OrderDetail* with 
 
 #### Committing the Transaction
 
-Now, let us go back to your *C# Code* and add the `transaction.Commit()` calls just before the `Console.WriteLine()`. Simply replace the implementation of `DoTransaction()` method with the one below.
+Now, let us go back to your *C# Project*. Inside the `DoTransaction` method, add the `transaction.Commit()` calls just before the `Console.WriteLine()`. Please see the code snippets below.
 
 ```
 using (var transaction = connection.BeginTransaction())
@@ -224,3 +225,98 @@ SELECT * FROM [dbo].[Customer];
 ```
 
 You will see that a single `Customer` record has been inserted.
+
+## Using the Transaction object in the Repository
+
+All operations in *RepoDb* accepts the *DbTransaction* argument. This means that if you passed an instance of *DbTransaction* object in the specific operation, then the execution of that operation will be wrapped inside the *Transaction* object you had passed on. See example code below.
+
+```
+using (var repository = new WhateverRepository())
+{
+	using (var transaction = repository.CreateConnection().BeginTransaction())
+	{
+		var entity = new Entity
+		{
+			...
+		};
+		repository.Insert<Entity>(entity, transaction);
+	}
+}
+```
+
+Notice in the code above, a *Transaction* object has been created via *repository.CreateConnection()* method. If the *Repository* is using the *ConnectionPersistency.Instance*, then the same instance of *DbConnection* is being reused. Otherwise, a new *DbConnection* object instance will be created.
+
+Before we start, let us create the necessary objects needed.
+
+### Create a Repository Class
+
+- In the `Solution Explorer`, right-click the project `InventoryAPI` and click the `Add` > `New Solution Folder` and name it to `Repositories`.
+- Right-click the `Repositories` folder and click the `Add` > `New Item...` context-menu.
+- Enter the following values:
+  - Type = `Class`
+  - Name = `CustomerRepository`
+- Click the `Add` button.
+- The new file named `CustomerRepository.cs` will be created. Replace the class implementation with the script below.
+```
+public class CustomerRepository : DbRepository<Customer, SqlConnection>
+{
+	public CustomerRepository()
+		: base("Server=.;Database=Inventory;Integrated Security=SSPI", ConnectionPersistency.Instance)
+	{ }
+}
+```
+- Press `Ctrl+S` keys to save the changes.
+
+The repository we had created above is very simple and is dedicated to only *Customer* entity in our database.
+
+**Note**: We already have inheritted all the rich features of *RepoDb* as we have already inheritted the *BaseRepository* object. See all the operations [here](https://repodb.readthedocs.io/en/latest/pages/connection.html).
+
+In your *Program.cs* file, add the following codes just right after the *DoTransaction()* method.
+
+```
+public static void DoRepositoryTransaction()
+{
+	using (var repository = new CustomerRepository())
+	{
+		using (var transaction = repository.CreateConnection().BeginTransaction())
+		{
+			var customer = new
+			{
+				Name = "John Doe",
+				Address = "New York",
+				DateInsertedUtc = DateTime.UtcNow,
+				DateModifiedUtc = DateTime.UtcNow,
+				ModifiedBy = "ClientApplication"
+			};
+			repository.Insert(customer, transaction);
+			Console.WriteLine("A record has been inserted via Transaction.");
+		}
+	}
+}
+```
+
+Replace the implementation of your `Main()` method with the codes provided below.
+
+```
+public static void Main(string[] args)
+{
+	DoRepositoryTransaction();
+	Console.ReadLine();
+}
+```
+
+Build the solution by pressing the `Alt + R + B` and then press `F5` to run.
+
+A message `A record has been inserted via Transaction.` is shown in the `Console`. This indicates that the record has been saved to the database.
+
+Again, let us check the database.
+
+In your Microsoft SQL Server Management Studio, write the script below in the query window and press the `F5` key.
+
+```
+SELECT * FROM [dbo].[Customer];
+```
+
+You will see that a single `Customer` record has been inserted.
+
+## Transaction for Multiple Operation Calls
