@@ -12,15 +12,15 @@ In this page, you will learn the following.
 
 ## Before we begin
 
-In this tutorial, the programming language we will be using is C# and the database provider we will be using is SQL Server. Please have at least Visual Studio 2017 and SQL Server 2016 installed in your machine.
+The programming language we will be using is *C#* and the database provider we will be using is *SQL Server*. Please have at least *Visual Studio 2017* and *SQL Server 2016* installed in your machine.
 
-We will only creating a simple *.NET Core REST API* and have the *Repository* object get injected and being called at the *Controllers*.
+Also, we will only targetting creating a simple *.NET Core REST API* and have the *Repository* object get injected and being called at the *Controllers*.
 
 Please follow the steps below before proceeding to the next section.
 
 ### Setup the database and table
 
-- Create a database by following the [create a database](https://github.com/mikependon/RepoDb/wiki/Getting-Started#create-a-database) section of [Getting Started](https://github.com/mikependon/RepoDb/wiki/Getting-Started) page.
+- Create a database by following the [create a table](https://github.com/mikependon/RepoDb/wiki/Getting-Started#create-a-database) section of [Getting Started](https://github.com/mikependon/RepoDb/wiki/Getting-Started) page.
 - Create a table by following the [create a table](https://github.com/mikependon/RepoDb/wiki/Getting-Started#create-a-table) section of [Getting Started](https://github.com/mikependon/RepoDb/wiki/Getting-Started) page.
 
 ### Create a C# .NET Core REST API Project
@@ -126,7 +126,7 @@ public class CustomerRepository : BaseRepository<Customer, SqlConnection>, ICust
 
 The 4 methods we have created at *ICustomerRepository* interface must be implemented.
 
-For `Add()` method, copy the code snippets below and paste it inside the *CustomerRepository* class just right after the *Constructor*.
+For `Add()` method, copy the code snippets below and paste it inside the *CustomerRepository* class just right after the constructor.
 
 ```
 public long Add(Customer customer)
@@ -164,7 +164,7 @@ public int Remove(long id)
 
 By this time, our *CustomerRepository* class has now implemented all necessary contracts of *ICustomerRepository* interface.
 
-Though in .NET Core, we can inject the actual class itself, but we preferred to use an interface. We had created the *ICustomerRepository* interface to be the injectable object, not the class.
+Though in .NET Core, we can inject the actual class itself, but we preferred to use an interface instead. We have created the *ICustomerRepository* interface as we are going to use it as the actual injectable object, not the class.
 
 ## Injecting a Repository in .NET Core REST API Project
 
@@ -180,7 +180,7 @@ services.AddTransient<CustomerRepository, ICustomerRepository>();
 
 The engine will register the `CustomerRepository` object (as implemented by `ICustomerRepository` interface) into the services collection. Once the registration is complete, it signifies that our *CustomerRepository* class is now ready to be used for injection.
 
-**Note**: We can as well add it as `Singleton` via `AddSingleton` method of `IServiceCollection` if we wish to have our `Repository` in a singleton mode.
+**Note**: We can as well add it as `Singleton` via `AddSingleton` method of `IServiceCollection` if we wish to have our `Repository` in a singleton mood.
 
 ## Calling the Repository operations from the Controller
 
@@ -235,7 +235,7 @@ public ActionResult<Customer> Get(long id)
 
 You will notice that we have called the `Get(long id)` operation of the *CustomerRepository* class inside the `Get()` method we have created.
 
-**Note**: You will also notice that when you do *dot-notation* in the *customerRepository* variable, you get so many methods/operations. This is because the instance of *CustomerRepository* has inherritted all the rich features of *RepoDb* via *BaseRepository<TEntity, TDbConnection>* base class.
+**Note**: You will also notice that when you to *dot-notation* in the *customerRepository* variable, you get so many methods/operations. This is because the instance of *CustomerRepository* has inherritted all the rich features of *RepoDb* via *BaseRepository<TEntity, TDbConnection>* base class.
 
 ### Testing the Controller
 
@@ -243,11 +243,11 @@ At this point, our solution is now ready for testing. Build the solution by simp
 
 Once the build is complete, press the `F5` key to start.
 
-In the browser, type the URL `http://localhost:<port>/api/customer/10045`. Where the value *10045* is equals to the *CustomerId* you have in the database.
+In the browser, type the URL `http://localhost:<port>/api/customer/10045`. Where the value *10045* is equals to the *Customer* id you have in the database.
 
 You will notice that the result is being displayed in the browser as *JSON* file.
 
-#### How to find the URL port?
+#### How to find a port?
 
 - Right-click on the project `InventoryAPI` and click the `Properties`.
 - Click the `Debug` tab.
