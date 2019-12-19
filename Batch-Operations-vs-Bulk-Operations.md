@@ -108,11 +108,11 @@ When you call any of the *Push* batch operations (ie: *InsertAll*, *UpdateAll* o
 
 **Caching the SQL statement** - the *SQL* statements are being generated and cached automatically by the library. The generated *SQL* statement is a multiple packed-statements that varies on the number of *batch-size* you passed in the *batchSize* argument. Let us say, you passed 30, then the number of packed-statements are 30.
 
-**Cache the execution context** - this the feature that helps *RepoDb* reused the existing execution context that has already been executed in the database. The execution context contains the *SQL Statements*, *Parameters*, *Preparations* and even the *Compiled IL or Expressions*. By having this, *RepoDb* does not need to extract same operation every time there is an identity calls, those leads to become more high-performant and efficient.
+**Cache the execution context** - this the feature that helps *RepoDb* reused the existing execution context that has already been executed in the database. The execution context contains the *SQL Statements*, *Parameters*, *Preparations* and even the *Compiled IL or Expressions*. By having this, *RepoDb* does not need to extract same operation every time there is an identical calls, those leads to become more high-performant and efficient.
 
 **Add an implicit transaction** - a new *Transaction* object is being assigned to the *Execution* if the caller does not passed any explicit transaction.
 
-**Add a preparation** - before executing the *DbCommand* object, the `Prepare()` method is being called to pre-define the execution against the database. In the case of *SQL Server*, create an *Execution-Plan* in advance.
+**Preparation** - before executing the *DbCommand* object, the `Prepare()` method is being called to pre-define the execution against the database. In the case of *SQL Server*, create an *Execution-Plan* in advance.
 
 **Execute in one big chunk** - the generated *packed statements* is being executed at once against database. Though in reality, RepoDb is also batching due to the fact that *ADO.NET* is limited only to *2100 parameters*. Also, through this batches, the caller is able to define the *best* batch number based on the situation and scenario (ie: *Number of Columns*, *Network*, etc).
 
