@@ -103,6 +103,48 @@ You will learn more in the [what happened behind the scene](https://github.com/m
 
 ## Bulk operation concepts
 
+The *bulk operations* on the other hand is the process to load the data from your *Client* application into the destination database. This process ignores some constraints, data-types and even the audits when loading the data, those give you the maximum performance.
+
+In the case of *RepoDb*, it also uses the *SqlBulkCopy* class of *ADO.NET*. This means that it has inheritted all the functionalities of that class. However, the library also allow you to *BulkInsert* the array of the *data entity* objects in which this feature is very *unique* to this library.
+
+### Bulk executions
+
+Below are some sample codes for your reference on how to do *bulk insert* via *RepoDb*.
+
+Let us say you would like to copy all the data from one database to another database.
+
+In our sample code below, we both have the *[dbo].[Customer]* table exists in both databases.
+
+```
+using (var sourceConnection = new SqlConnection(SourceConnectionString))
+{
+	using (var reader = sourceConnection.ExecuteReader("SELECT * FROM [dbo].[Customer];"))
+	{
+		using (var destinationConnection = new SqlConnection(DestinationConnectionString))
+		{
+			connection.BulkInsert<Customer>(reader);
+		}
+	}
+}
+```
+
+**Note**: You can also do the process in different RDBMS DB Providers (ie: *SqLite* to *SqlServer* or *MySql* to *SqlServer*).
+
+You can also do *bulk insert* if you have the array of the *data entity* objects. This feature is *unique* to *RepoDb*.
+
+```
+using (var sourceConnection = new SqlConnection(SourceConnectionString))
+{
+	var customers = sourceConnection.Query<Customer>(e => e.State == State.Valid);
+	using (var destinationConnection = new SqlConnection(DestinationConnectionString))
+	{
+		connection.BulkInsert<Customer>(customers);
+	}
+}
+```
+
+To read more about this concepts, you can refer to Microsoft [documentation](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/sql/bulk-copy-operations-in-sql-server).
+
 ## Behind the scene of batch operations
 
 When you call any of the *Push* batch operations (ie: *InsertAll*, *UpdateAll* or *MergeAll*), then the following activities are happening behind the scene.
