@@ -153,6 +153,64 @@ public void Clear()
 }
 ```
 
+### Contains Method Implementation
+
+In this method, we will return *True* if the *Key* has exists as file. See the implementation below.
+
+```csharp
+public bool Contains(string key)
+{
+	var filename = GetFileName(item.Key);
+	return File.Exists(filename);
+}
+```
+
+### Get Method Implementation
+
+In this method, we will return the actual *CacheItem* object as a deserialized object from the file. See the implementation below.
+
+```csharp
+public CacheItem Get(string key,
+	bool throwException = true)
+{
+	var filename = GetFileName(item.Key);
+	if (!File.Exists(filename))
+	{
+		if (throwException)
+		{
+			throw new IOException($"The '{filename}' has already exists.");
+		}
+		return null;
+	}
+	var content = File.ReadAllText(filename);
+	var item = JsonConvert.DeserializeObject<CacheItem>(content);
+	return item;
+}
+```
+
+### GetMethod Implementation
+
+In this method, we will delete the actual file if present by *Key*. See the implementation below.
+
+```csharp
+public void Remove(string key,
+	bool throwException = true)
+{
+	var filename = GetFileName(item.Key);
+	if (!File.Exists(filename))
+	{
+		if (throwException)
+		{
+			throw new IOException($"The '{filename}' has already exists.");
+		}
+		return null;
+	}
+	File.Delete(filename);
+}
+```
+
+At to this point, the class *FileCache* is now in shape to be used as a *Cache* object.
+
 ## Injecting a custom cache in the Repository
 
 --------
