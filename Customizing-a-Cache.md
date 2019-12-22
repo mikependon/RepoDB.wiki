@@ -80,17 +80,17 @@ void Remove(string key,
 
 ### Method Definitions
 
-- Add - adds a cache item value.
-- Clear - clears the collection of the cache.
-- Contains - checks whether the key is present in the collection.
-- Get - gets an object from the cache collection.
-- Remove - removes the item from the cache collection.
+- *Add* - adds a cache item value.
+- *Clear* - clears the collection of the cache.
+- *Contains* - checks whether the key is present in the collection.
+- *Get* - gets an object from the cache collection.
+- *Remove* - removes the item from the cache collection.
 
 ## Implementing the cache operations
 
 As mentioned in the previous section definitions, each method defined must be implemented.
 
-#### Pre-requisites
+### Pre-requisites
 
 The following library and namespaces must be used.
 - [System.IO](https://www.nuget.org/packages/System.IO/)
@@ -287,9 +287,9 @@ public class FileCache
 		get { return GetInstance(); }
 	}
 	
-	private static void GetInstance()
+	private static FileCache GetInstance()
 	{
-		if (_fileCache = null)
+		if (_fileCache == null)
 		{
 			lock (_syncLock)
 			{
