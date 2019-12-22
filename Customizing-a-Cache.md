@@ -2,9 +2,9 @@
 
 In this page, you will learn the following.
 
-- [Creating a custom cache object]()
-- [Understanding the cache operations]()
-- [Injecting a custom cache in the Repository]()
+- [Creating a custom cache object](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#Creating-a-custom-cache-object)
+- [Implementing the cache operations](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#Implementing-the-cache-operations)
+- [Injecting a custom cache in the Repository](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#Injecting-a-custom-cache-in-the-Repository)
 
 ## Before we begin
 
@@ -46,9 +46,11 @@ public class FileCache : ICache
 {
 	public FileCache()
 	{
+		Extension = "repodbcache";
 		Location = $"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}\\LocalCache\\"
 	}
 
+	public string Extension { get; }
 	public string Location { get; }
 }
 ```
@@ -73,7 +75,7 @@ void Remove(string key,
 	bool throwException = true);
 ```
 
-**Definitions**:
+### Method Definitions
 
 - Add - adds a cache item value.
 - Clear - clears the collection of the cache.
@@ -81,7 +83,50 @@ void Remove(string key,
 - Get - gets an object from the cache collection.
 - Remove - removes the item from the cache collection.
 
-###
+## Implementing the cache operations
+
+As mentioned in the previous section definitions, each method defined must be implemented.
+
+#### Pre-requisites
+
+The following library and namespaces must be used.
+- [System.IO](https://www.nuget.org/packages/System.IO/)
+- [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json/)
+
+This method must be implemented as a helper-method. Please copy the code snippets below and paste it just after the *Location* property.
+
+```
+private string GetFileName(stirng key)
+{
+	return $"{Location}\\{key}.{Extension}";
+}
+```
+
+### Add Method Implementation
+
+In this method, the object must be serialized as a *JSON* object and must be saved as the content of the file. See the implementation below.
+
+```csharp
+public void Add(string key,
+	object value,
+	int expiration = Constant.DefaultCacheItemExpirationInMinutes,
+	bool throwException = true)
+{
+	var filename = GetFileName(key);
+	if (File.Exists(filename))
+	{
+		if (throwException)
+		{
+			throw new IOException($"The '{filename}' has already exists.");
+		}
+		return;
+	}
+	var content = JsonConvert.SerializeObject(value);
+	File.WriteAllText(filename, content);
+}
+```
+
+## Injecting a custom cache in the Repository
 
 --------
 
