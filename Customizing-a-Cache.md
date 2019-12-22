@@ -27,11 +27,11 @@ In *RepoDb*, by default, the *Cache* is implemented as a storage in computer mem
 
 ## Creating a custom cache object
 
-To create a custom *Cache* object, you must inherit from the interface *ICache*. This interface is the contract within the library to mark your class to become a *Cache* object.
+To create a custom *Cache* object, you must inherit from the *ICache* interface. This interface is the contract within the library to mark your class as *Cache* object.
 
-After implementing the *ICache* interface, then you have to do the necessary method implementations for your to be able to manipulate your own caches.
+After implementing the *ICache* interface, you have to implementation the required methods for you to be able to manipulate your own caches.
 
-Let say our target is to create a *FileCache*. In the regards, below are mostly the requirements:
+Let say our target is to create a *FileCache* object that will do cache in the file system. Mostly, below are the requirements:
 
 - *Filename* - the key of the cache.
 - *Extension* - the type of cache.
