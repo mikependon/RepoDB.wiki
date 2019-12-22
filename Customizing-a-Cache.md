@@ -95,7 +95,7 @@ The following library and namespaces must be used.
 
 This method must be implemented as a helper-method. Please copy the code snippets below and paste it just after the *Location* property.
 
-```
+```csharp
 private string GetFileName(stirng key)
 {
 	return $"{Location}\\{key}.{Extension}";
