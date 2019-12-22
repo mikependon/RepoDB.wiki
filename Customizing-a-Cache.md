@@ -112,7 +112,19 @@ public void Add(string key,
 	int expiration = Constant.DefaultCacheItemExpirationInMinutes,
 	bool throwException = true)
 {
-	var filename = GetFileName(key);
+	var item = new CacheItem
+	(
+		key,
+		value,
+		expiration
+	);
+	Add(item, throwException);
+}
+
+public void Add(CacheItem item,
+	bool throwException = true)
+{
+	var filename = GetFileName(item.Key);
 	if (File.Exists(filename))
 	{
 		if (throwException)
@@ -121,8 +133,23 @@ public void Add(string key,
 		}
 		return;
 	}
-	var content = JsonConvert.SerializeObject(value);
+	var content = JsonConvert.SerializeObject(item);
 	File.WriteAllText(filename, content);
+}
+```
+
+### Clear Method Implementation
+
+In this method, we will clear all the files in the cache location. See the implementation below.
+
+```csharp
+public void Clear()
+{
+	var files = Directory.GetFiles(Location);
+	foreach (var file in files)
+	{
+		File.Delete(file);
+	}
 }
 ```
 
