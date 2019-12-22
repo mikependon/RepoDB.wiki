@@ -2,10 +2,10 @@
 
 In this page, you will learn the following.
 
-- [Creating a custom cache object](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#Creating-a-custom-cache-object)
-- [Implementing the cache operations](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#Implementing-the-cache-operations)
-- [Injecting a customized cache object](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#Injecting-a-customized-cache-object)
-- [Why always use a singleton cache object?](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#Why-always-use-a-singleton-cache-object)
+- [Creating a custom cache object](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#creating-a-custom-cache-object)
+- [Implementing the cache operations](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#implementing-the-cache-operations)
+- [Injecting a customized cache object](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#injecting-a-customized-cache-object)
+- [Why always use a singleton cache object?](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#why-always-use-a-singleton-cache-object)
 
 ## Before we begin
 
@@ -22,6 +22,8 @@ In general terms, a *Cache* is a component that stores an object (or its states)
 Usually, it is implemented as a *2nd-layer* data storage to provide fast accessibility to the requestor of the data. It is by design to prevent frequent access to the underlying data-store, thus helps provide maximum performance to the software.
 
 In *RepoDb*, by default, the *Cache* is implemented as a storage in computer memory. By nature, it is simply a *dictionary* object that holds the *Key* that represents as the pointer to the actual *Data* in the cache storage. It is persisting the data in the cache storage for *180 minutes*. But, the user can manually set the time of the persistency.
+
+**Note**: The objects that are not frequently changing but is mostly in used in the application are the candidate for caching.
 
 ## Creating a custom cache object
 
@@ -266,7 +268,71 @@ So, every time you create a new instance of *InventoryRepository* class, then yo
 
 However, the ideal implementation is to use the first option so you can also make your *Cache* object *dependency-injectable*.
 
-### Why a Singleton cache object?
+### Why always use a singleton cache object?
+
+A *Cache* is equivalent to a *Local Temporary Storage* that would help you minimizes the round trips from the database.
+
+By making it *Singleton*, you are holding a single pointer of the *Cache* object and is reusing the same instance in many ways. Those making sure that every time there is a *database activity* that requires a cache operation, only *single* instance is catering the requests and have the full control of the cache items.
+
+By adding a static *Instance* property of the same object, then you can control how the instance is being created. See sample code below.
+
+```csharp
+public class FileCache
+{
+	private static FileCache _fileCache = null;
+	private static object _syncLock = new object();
+	
+	public static FileCache Instance
+	{
+		get { return GetInstance(); }
+	}
+	
+	private static void GetInstance()
+	{
+		if (_fileCache = null)
+		{
+			lock (_syncLock)
+			{
+				_fileCache = new FileCache();
+			}
+		}
+		return _fileCache;
+	}
+}
+```
+
+Then pass it every time you call the *Query* method like below.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	connection.Query<Customer>(e => e.Id == 10045, cacheKey: $"Customer{10045}", FileCache.Instance);
+}
+```
+
+Or, when creating an instance of *Repository* like below.
+
+```csharp
+public class InventoryRepository : DbRepository<SqlConnection>
+{
+	public InventoryRepository(string connectionString)
+		: base(connectionString, FileCache.Instance)
+	{
+	}
+}
+```
+
+### Thread Safeness
+
+The cache thread-safeness varies on the cache-store.
+
+- *Database is thread-safe.*
+- *File system is not thread-safe.*
+- *Memory is not thread-safe.*
+
+The latter 2 can be thread-safe if implemented in a different way (with thread-safeness handles).
+
+Mostly, an exception will be thrown if the operation is called in parallel.
 
 --------
 
