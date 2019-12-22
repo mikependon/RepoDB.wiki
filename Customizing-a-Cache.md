@@ -102,7 +102,9 @@ private string GetFileName(stirng key)
 }
 ```
 
-### Add Method Implementation
+Then, the following methods below must be implemented right after each other.
+
+### Add
 
 In this method, the object must be serialized as a *JSON* object and must be saved as the content of the file. See the implementation below.
 
@@ -129,7 +131,7 @@ public void Add(CacheItem item,
 	{
 		if (throwException)
 		{
-			throw new IOException($"The '{filename}' has already exists.");
+			throw new IOException($"The '{filename}' is already exists.");
 		}
 		return;
 	}
@@ -138,7 +140,7 @@ public void Add(CacheItem item,
 }
 ```
 
-### Clear Method Implementation
+### Clear
 
 In this method, we will clear all the files in the cache location. See the implementation below.
 
@@ -153,7 +155,7 @@ public void Clear()
 }
 ```
 
-### Contains Method Implementation
+### Contains
 
 In this method, we will return *True* if the *Key* has exists as file. See the implementation below.
 
@@ -165,7 +167,7 @@ public bool Contains(string key)
 }
 ```
 
-### Get Method Implementation
+### Get
 
 In this method, we will return the actual *CacheItem* object as a deserialized object from the file. See the implementation below.
 
@@ -178,7 +180,7 @@ public CacheItem Get(string key,
 	{
 		if (throwException)
 		{
-			throw new IOException($"The '{filename}' has already exists.");
+			throw new IOException($"The '{filename}' is not found.");
 		}
 		return null;
 	}
@@ -188,7 +190,7 @@ public CacheItem Get(string key,
 }
 ```
 
-### GetMethod Implementation
+### Remove
 
 In this method, we will delete the actual file if present by *Key*. See the implementation below.
 
@@ -201,7 +203,7 @@ public void Remove(string key,
 	{
 		if (throwException)
 		{
-			throw new IOException($"The '{filename}' has already exists.");
+			throw new IOException($"The '{filename}' is not found.");
 		}
 		return null;
 	}
