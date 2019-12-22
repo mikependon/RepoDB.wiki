@@ -4,7 +4,8 @@ In this page, you will learn the following.
 
 - [Creating a custom cache object](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#Creating-a-custom-cache-object)
 - [Implementing the cache operations](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#Implementing-the-cache-operations)
-- [Injecting a custom cache in the Repository](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#Injecting-a-custom-cache-in-the-Repository)
+- [Injecting a customized cache object](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#Injecting-a-customized-cache-object)
+- [Why always use a singleton cache object?](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#Why-always-use-a-singleton-cache-object)
 
 ## Before we begin
 
@@ -213,7 +214,59 @@ public void Remove(string key,
 
 At to this point, the class *FileCache* is now in shape to be used as a *Cache* object.
 
-## Injecting a custom cache in the Repository
+## Injecting a customized cache object
+
+In this section, we will teach you how to inject your customized *Cache* object when calling the *Query* operation or when creating a *Repository* object.
+
+### Injecting to a Query operation
+
+The *DbConnection* extended method named *Query<TEntity>* is accepting an argument *ICache*. If the arguments *Key* and *ICache* are both present, the operation *Query<TEntity>* will then check whether the value of the *key* is present on the defined *Cache* object.
+
+If the value is present, then the value of the cache is returned. However, if the value is not present, then the value from the database will be added as a new cache and will be returned.
+
+Below is the snippets on how to pass the actual cache object during the call.
+
+```csharp
+var cache = new FileCache();
+using (var connection = new SqlConnection(ConnectionString))
+{
+	connection.Query<Customer>(e => e.Id == 10045, cacheKey: $"Customer{10045}", cache);
+}
+```
+
+### Injecting to a Repository
+
+Both the *BaseRepository* and the *DbRepository* are accepting the *ICache* interface as part of the constructor. When you are creating your repository by inheritting any of the 2 *Repository* object, then you have an opportunity to pass your customized *FileCache* object.
+
+Let us say, you are creating a *Repository* object that is inheritting from the *DbRepository* object. See the code snippets below.
+
+```csharp
+public class InventoryRepository : DbRepository<SqlConnection>
+{
+	public InventoryRepository(string connectionString, ICache cache)
+		: base(connectionString, cache)
+	{
+	}
+}
+```
+
+or, you can even force it like below.
+
+```csharp
+public class InventoryRepository : DbRepository<SqlConnection>
+{
+	public InventoryRepository(string connectionString)
+		: base(connectionString, new FileCache())
+	{
+	}
+}
+```
+
+So, every time you create a new instance of *InventoryRepository* class, then you are also using the *FileCache* cache object.
+
+However, the ideal implementation is to use the first option so you can also make your *Cache* object *dependency-injectable*.
+
+### Why a Singleton cache object?
 
 --------
 
