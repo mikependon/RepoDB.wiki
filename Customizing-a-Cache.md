@@ -30,10 +30,10 @@ After implementing the *ICache* interface, then you have to do the necessary met
 
 Let say our target is to create a *FileCache*. In the regards, below are mostly the requirements:
 
-- Filename - the key of the cache.
-- Extension - the type of cache.
-- Content - the actual object value saved as serialized file.
-- Attributes - the creation or the expiration date.
+- *Filename* - the key of the cache.
+- *Extension* - the type of cache.
+- *Content* - the actual object value saved as serialized file.
+- *Attributes* - the creation or the expiration date.
 
 For the actual implementation, you can follow the steps below.
 
