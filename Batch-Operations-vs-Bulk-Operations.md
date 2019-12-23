@@ -103,9 +103,11 @@ You will learn more in the [what happened behind the scene](https://github.com/m
 
 ## Bulk operation concepts
 
-The *bulk operations* on the other hand is the process to load the data from your *Client* application into the destination database. This process ignores some *constraints*, *data-types* and even the *audits* when loading the data, those give you the maximum performance.
+The *bulk operations* on the other hand is the process of loading the data from your *Client* application into the destination database. This process ignores some *constraints*, *data-types* and even the *audits* when loading the data, those giving you the maximum performance.
 
-In the case of *RepoDb*, it also uses the *SqlBulkCopy* class of *ADO.NET*. This means that it has inheritted all the functionalities of that class. However, the library also allow you to *BulkInsert* the array of the *data entity* objects in which this feature is very *unique* to this library.
+*RepoDb* by default is using the *SqlBulkCopy* class of *ADO.NET* for *bulk-operation*. This means that it has inheritted all the functionalities of that class.
+
+**Note**: The library allow you to *BulkInsert* the array of the *data entity* objects in which this feature is very *unique* to this library.
 
 ### Bulk executions
 
