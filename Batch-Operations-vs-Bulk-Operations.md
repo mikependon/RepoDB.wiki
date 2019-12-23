@@ -40,10 +40,10 @@ using (var connection = new SqlConnection(ConnectionString))
 }
 ```
 
-The following *SQL* script will be executed in the database.
+Then the following *SQL* script will be executed in the database.
 
 ```csharp
-INSERT INTO [Customer] (Name, Address) VALUES (Name, Address);
+INSERT INTO [Customer] (Name, Address) VALUES (@Name, @Address);
 ```
 
 **But, what if you would like to insert multiple records?**
@@ -87,10 +87,10 @@ The library will then create the *packed-statements* that is executable in *one-
 In the case above, the library will create the following *SQL* statements that is batched by *100*.
 
 ```csharp
-INSERT INTO [Customer] (Name, Address) VALUES (Name, Address);
-INSERT INTO [Customer] (Name, Address) VALUES (Name1, Address1);
+INSERT INTO [Customer] (Name, Address) VALUES (@Name, @Address);
+INSERT INTO [Customer] (Name, Address) VALUES (@Name1, @Address1);
 ...
-INSERT INTO [Customer] (Name, Address) VALUES (Name99, Address99);
+INSERT INTO [Customer] (Name, Address) VALUES (@Name99, @Address99);
 ```
 
 The packed-statements above *cached* and is being executed *10* times. Without the batch, the executions will be *1000* times.
