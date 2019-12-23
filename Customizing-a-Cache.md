@@ -11,9 +11,7 @@ In this page, you will learn the following.
 
 The programming language we will be using is *C#*. Please have at least *Visual Studio 2017* installed in your machine.
 
-This topic is a bit advance, so we expect that you have already experienced using the *RepoDb* library.
-
-We also expect that you already have created your own *Project/Solution* for this tutorial.
+This is an *advance* topic, we expect that you already had experienced using the *RepoDb* library. We also expect that you already have created your own *Project/Solution* for this tutorial.
 
 ## What is Cache?
 
