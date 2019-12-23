@@ -95,9 +95,9 @@ INSERT INTO [Customer] (Name, Address) VALUES (@Name99, @Address99);
 
 The packed-statements above *cached* and is being executed *10* times. Without the batch, the executions will be *1000* times.
 
-All parameters will be passed along to its proper *indexes*, depends on the number of *batch-size*. This is way more optimal as it is executing the multiple *SQL* statements in *one-go*.
+All parameters will be passed into its proper *indexes*, depending on the number of batches. This is way more optimal as it is executing the multiple *SQL* statements in *one-go*.
 
-**Note**: The *ADO.NET* maximum parameters is 2100 only. The batch operation will fail if you reach that number (that is intentionally). You can set the batch number by passing the value in the *batchSize* argument.
+**Note**: The *ADO.NET* maximum parameters is 2100. The batch operation will fail if you reach that number and that is an expected behavior. You can set the batch number by passing the value in the *batchSize* argument.
 
 You will learn more in the [what happened behind the scene](https://github.com/mikependon/RepoDb/wiki/Batch-Operations-vs-Bulk-Operations#Behind the scene of batch operations) section.
 
