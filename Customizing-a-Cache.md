@@ -123,7 +123,11 @@ public void Add(string key,
 	);
 	Add(item, throwException);
 }
+```
 
+And the overloaded method.
+
+```csharp
 public void Add(CacheItem item,
 	bool throwException = true)
 {
@@ -163,7 +167,7 @@ In this method, we will return *True* if the *Key* has exists as file. See the i
 ```csharp
 public bool Contains(string key)
 {
-	var filename = GetFileName(item.Key);
+	var filename = GetFileName(key);
 	return File.Exists(filename);
 }
 ```
@@ -176,7 +180,7 @@ In this method, we will return the actual *CacheItem* object as a deserialized o
 public CacheItem Get(string key,
 	bool throwException = true)
 {
-	var filename = GetFileName(item.Key);
+	var filename = GetFileName(key);
 	if (!File.Exists(filename))
 	{
 		if (throwException)
@@ -199,7 +203,7 @@ In this method, we will delete the actual file if present by *Key*. See the impl
 public void Remove(string key,
 	bool throwException = true)
 {
-	var filename = GetFileName(item.Key);
+	var filename = GetFileName(key);
 	if (!File.Exists(filename))
 	{
 		if (throwException)
