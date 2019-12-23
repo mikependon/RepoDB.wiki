@@ -2,11 +2,11 @@
 
 In this page, you will learn the following.
 
-- [Batch operation concepts](https://github.com/mikependon/RepoDb/wiki/Batch-Operations-vs-Bulk-Operations#Batch-operation-concepts)
-- [Bulk operation concepts](https://github.com/mikependon/RepoDb/wiki/Batch-Operations-vs-Bulk-Operations#Bulk-operation-concepts)
-- [Behind the scene of batch operations](https://github.com/mikependon/RepoDb/wiki/Batch-Operations-vs-Bulk-Operations#Behind-the-scene-of-batch-operations)
+- [Batch operation concepts](https://github.com/mikependon/RepoDb/wiki/Batch-Operations-vs-Bulk-Operations#batch-operation-concepts)
+- [Bulk operation concepts](https://github.com/mikependon/RepoDb/wiki/Batch-Operations-vs-Bulk-Operations#bulk-operation-concepts)
+- [Behind the scene of the batch operations](https://github.com/mikependon/RepoDb/wiki/Batch-Operations-vs-Bulk-Operations#behind-the-scene-of-the-batch-operations)
 
-We will give you more insights about the core differences of the *Batch Operations* and *Bulk Operations*. It will help guide you as developer of when to use the proper operations based on your own scenario.
+We will give you more insights about the core differences of the *Batch Operations* and *Bulk Operations*. It will help guide you as a developer of when to use the proper operations based on your own scenario.
 
 ## Before we begin
 
@@ -145,7 +145,7 @@ using (var sourceConnection = new SqlConnection(SourceConnectionString))
 
 To read more about this concepts, you can refer to Microsoft [documentation](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/sql/bulk-copy-operations-in-sql-server).
 
-## Behind the scene of batch operations
+## Behind the scene of the batch operations
 
 When you call any of the *Push* batch operations (ie: *InsertAll*, *UpdateAll* or *MergeAll*), then the following activities are happening behind the scene.
 
