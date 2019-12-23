@@ -99,11 +99,11 @@ All parameters will be passed into its proper *indexes*, depending on the number
 
 **Note**: The *ADO.NET* maximum parameters is 2100. The batch operation will fail if you reach that number and that is an expected behavior. You can set the batch number by passing the value in the *batchSize* argument.
 
-You will learn more in the [what happened behind the scene](https://github.com/mikependon/RepoDb/wiki/Batch-Operations-vs-Bulk-Operations#Behind the scene of batch operations) section.
+You will learn more in the [what happened behind the scene](https://github.com/mikependon/RepoDb/wiki/Batch-Operations-vs-Bulk-Operations#behind-the-scene-of-the-batch-operations) section.
 
 ## Bulk operation concepts
 
-The *bulk operations* on the other hand is the process to load the data from your *Client* application into the destination database. This process ignores some constraints, data-types and even the audits when loading the data, those give you the maximum performance.
+The *bulk operations* on the other hand is the process to load the data from your *Client* application into the destination database. This process ignores some *constraints*, *data-types* and even the *audits* when loading the data, those give you the maximum performance.
 
 In the case of *RepoDb*, it also uses the *SqlBulkCopy* class of *ADO.NET*. This means that it has inheritted all the functionalities of that class. However, the library also allow you to *BulkInsert* the array of the *data entity* objects in which this feature is very *unique* to this library.
 
