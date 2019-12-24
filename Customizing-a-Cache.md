@@ -235,7 +235,7 @@ Below is the snippets on how to pass the actual cache object during the call.
 var cache = new FileCache();
 using (var connection = new SqlConnection(ConnectionString))
 {
-	connection.Query<Customer>(e => e.Id == 10045, cacheKey: $"Customer{10045}", cache);
+	connection.QueryAll<Product>(cacheKey: $"AllProducts", cache);
 }
 ```
 
