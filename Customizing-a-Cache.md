@@ -6,6 +6,7 @@ In this page, you will learn the following.
 - [Implementing the cache operations](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#implementing-the-cache-operations)
 - [Injecting a customized cache object](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#injecting-a-customized-cache-object)
 - [Why always use a singleton cache object?](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#why-always-use-a-singleton-cache-object)
+- [Thread safeness](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache#thread-safeness)
 
 ## Before we begin
 
