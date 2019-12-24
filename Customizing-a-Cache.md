@@ -235,7 +235,7 @@ Below is the snippets on how to pass the actual cache object during the call.
 var cache = new FileCache();
 using (var connection = new SqlConnection(ConnectionString))
 {
-	connection.QueryAll<Product>(cacheKey: $"AllProducts", cache);
+	connection.QueryAll<Product>(cacheKey: "AllProducts", cache);
 }
 ```
 
@@ -309,7 +309,7 @@ Then pass it every time you call the *Query* method like below.
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
 {
-	connection.Query<Customer>(e => e.Id == 10045, cacheKey: $"Customer{10045}", FileCache.Instance);
+	connection.QueryAll<Product>(cacheKey: "AllProducts", FileCache.Instance);
 }
 ```
 
