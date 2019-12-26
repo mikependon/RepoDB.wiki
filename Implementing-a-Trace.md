@@ -204,14 +204,14 @@ using (var repository = new DbRepository(ConnectionString, new InventoryTrace())
 Or, when inheriting the *BaseRepository*.
 
 ```csharp
-public class CustomeRepository : BaseRepository<Customer, SqlConnection>
+public class CustomerRepository : BaseRepository<Customer, SqlConnection>
 {
-	public CustomeRepository()
+	public CustomerRepository()
 		: base(ConnectionString, new InventoryTrace())
 	{ }
 }
 
-using (var repository = new CustomeRepository())
+using (var repository = new CustomerRepository())
 {
 	repository.Insert(new Customer
 	{
