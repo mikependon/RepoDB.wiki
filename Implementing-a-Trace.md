@@ -226,3 +226,7 @@ Once the *InventoryTrace* object has been injected the way it is being injected 
 -------
 
 **Voila! You have completed this tutorial.**
+
+## Related Topics
+
+- [Implementing a Cache](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Cache)
