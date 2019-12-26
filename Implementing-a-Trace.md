@@ -1,6 +1,6 @@
 ## Pre-requisites
 
-Before you proceed with this tutorial, we suggest that you first visit our [Getting Started](https://github.com/mikependon/RepoDb/wiki/Getting-Started) page if you have not read it yet.
+Before you proceed with this tutorial, we suggest that you first visit our [Implementing a Repository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository) page if you have not read it yet.
 
 ## Introduction
 
@@ -67,7 +67,7 @@ Let us say, you are targeting to make a tracing in the *Query* operation to see 
 
 **BeforeQuery** - is executed *before* the actual execution.
 
-```
+```csharp
 public void BeforeQuery(CancellableTraceLog log)
 {
 	...
@@ -76,7 +76,7 @@ public void BeforeQuery(CancellableTraceLog log)
 
 **AfterQuery** - is executed *after* the actual execution.
 
-```
+```csharp
 public void BeforeQuery(TraceLog log)
 {
 	...
@@ -98,7 +98,7 @@ In *RepoDb*, there are 2 *trace-log* objects.
 
 A method `Cancel()` at *TraceLog* class is provided to allow the developers to cancel the execution on-the-fly. Below is the signature.
 
-```
+```csharp
 public void Cancel(bool throwException)
 ```
 
@@ -118,6 +118,72 @@ Below are the properties definitions:
 - *IsThrowException* - gets a value whether an exception will be thrown after the `Cancel()` method was called.
 
 ## Injecting the customized trace object
+
+In this section, you learn how to use your customized *Trace* object when calling the *IDbConnection* operations or when instantiating a *Repository* object.
+
+At to this point, we would expect that you already have created the *InventoryTrace* custom trace class.
+
+### Calling the IDbConnection operations
+
+All "fluent" extended [operations](https://github.com/mikependon/RepoDb#operations) of the *IDbConnection* is accepting an *ITrace* argument.
+
+For example, in the case of *Insert* operation, below is the way on how to inject the *ITrace* object.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var trace = new InventoryTrace();
+	var customer = new Customer
+	{
+		Name = "John Doe",
+		Address = "New York"
+	};
+	connection.Insert<Customer>(customer, trace: trace);
+}
+```
+
+If the kind of code snippets above is prevailing on your solution, every time the *Insert* operation is being called, then the *BeforeInsert* and *AfterInsert* of the *InventoryTrace* class object will be triggered.
+
+> To *debug*, simply open the *InventoryTrace* class and add a breakpoint on the *BeforeInsert* and *AfterInsert* method. This breakpoint will be hit by the debugger when the *Insert* method is called. You can do the same thing with other methods.
+
+During debugging, at *BeforeInsert* method you will see the following values on the important properties of the *CancellableTraceLog*.
+
+#### Statement Property
+
+Below would be the value.
+
+```
+INSERT INTO [Customer] ([Name], [Address]) VALUES (@Name, @Address);
+```
+
+The statement provided on this property can be changed before even the *actual* execution.
+
+#### Value Property
+
+Below would be the content.
+
+- Name = *John Doe*
+- Address = *New York*
+
+The values above can also be changed before the *actual* execution.
+
+#### Cancel Method
+
+On the other hand, this method can be called if you wish to cancel the execution. By setting the *throwException* argument to *True*, then an exception will be thrown.
+
+This method is very useful in *auditing*. See sample below.
+
+```csharp
+public void BeforeInsert(CancellableTraceLog log)
+{
+	if (log.Statement.Contains("Customer") && log.Statement.Contains("Id"))
+	{
+		// throw new InvalidOperationException("Cannot insert a value for the [Id] property.");
+		log.Cancel(true);
+	}
+	...
+}
+```
 
 -------
 
