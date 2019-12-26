@@ -24,7 +24,66 @@ In *RepoDb*, it is an object that does micro tracing-activity when you call any 
 
 ## Creating a custom trace object
 
+To create a customized-trace object, you must implement the *ITrace* interface. This is the contracted interface used by the library in all repositories and extended operations to mark your class as *Trace* object.
+
+- In the `Solution Explorer`, right-click the `Solution` and click the `Add` > `New Solution Folder` and name it to `Traces`.
+- Right-click the `Traces` folder and click the `Add` > `New Item...` context-menu.
+- Enter the following values:
+  - Type = `Class`
+  - Name = `InventoryTrace`
+- Click the `Add` button.
+- The new file named `InventoryTrace.cs` will be created. Replace the class implementation with the script below.
+- Press `Ctrl+S` keys to save the changes.
+
+After implementing the *ITrace* interface, you have to implementation the required methods for you to be able to do micro-manage (or *debug*) the library executions. Please see the code snippets below as your reference implementation.
+
+```csharp
+public class InventoryTrace : ITrace
+{
+	public void BeforeQuery(CancellableTraceLog log)
+	{
+		throw new NotImplementedExcetion();
+	}
+	
+	
+	public void AfterQuery(TraceLog log)
+	{
+		throw new NotImplementedExcetion();
+	}
+	
+	...
+}
+```
+
+**Note**: To auto-create all the necessary methods of the *ITrace* interface, simply click the *ITrace* interface in the code file and press the `Ctrl + Space` keys and the `Enter`.
+
 ## Understanding the trace members
+
+The *Trace* methods are those methods that is being triggered by the library *Before* and *After* the actual operation executions. In each event, the object *TraceLog* is being passed containing all the information of the said execution context.
+
+Let us say, you are targeting to make a tracing in the *Query* operation to see what is the actual *SQL* statements that were used during the fire-up of the execution. Then, in your *Trace* implementation, the following methods are available.
+
+**BeforeQuery** - is executed *before* the actual execution.
+
+```
+public void BeforeQuery(CancellableTraceLog log)
+{
+	...
+}
+```
+
+**AfterQuery** - is executed *after* the actual execution.
+
+```
+public void BeforeQuery(TraceLog log)
+{
+	...
+}
+```
+
+You can set the debugger's *breakpoint* in any of these two methods to see the actual parameters in used during the execution.
+
+On the other hand, the *Trace* properties are those objects that hold the information of the actual execution.
 
 ## Injecting the customized trace object
 
