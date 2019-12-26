@@ -26,11 +26,11 @@ In *RepoDb*, by default, the *Cache* is implemented as a storage in computer mem
 
 ## Creating a custom cache object
 
-First, please note that in *RepoDb* library the *Cache* can be implemented in many ways (ie: *File (Binary)*, *Memory*, *Local Database*, *File (XML/JSON)* or etc).
+First, please note that in *RepoDb* library the *Cache* can be implemented in many ways (ie: *File (Binary)*, *Memory*, *Local Database*, *File (XML/JSON)* or etc). Again, by default, *RepoDb* is using a memory cache through *RepoDb.MemoryCache* object.
 
 To create a custom *Cache* object, you must inherit from the *ICache* interface. This interface is the contract within the library to mark your class as *Cache* object.
 
-After implementing the *ICache* interface, you have to implementation the required methods for you to be able to manipulate your own caches.
+After implementing the *ICache* interface, you have to implement the required methods for you to be able to manipulate your own caches.
 
 Let say our target is to create a *FileCache* object that will do cache in the file system. Mostly, below are the requirements:
 
