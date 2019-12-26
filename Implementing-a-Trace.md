@@ -229,4 +229,4 @@ Once the *InventoryTrace* object has been injected the way it is being injected 
 
 ## Related Topics
 
-- [Implementing a Cache](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Cache)
+- [Customizing a Cache](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache)
