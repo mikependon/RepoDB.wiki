@@ -96,7 +96,7 @@ In *RepoDb*, there are 2 *trace-log* objects.
 
 ### Methods
 
-A method `Cancel()` at *TraceLog* class is provided to allow the developers to cancel the execution on-the-fly. Below is the signature.
+A method `Cancel()` at *CancellableTraceLog* class is provided to allow the developers to cancel the execution on-the-fly. Below is the signature.
 
 ```csharp
 public void Cancel(bool throwException)
