@@ -22,6 +22,8 @@ A *Trace* is an object that is usually used to extract more information on the a
 
 In *RepoDb*, it is an object that does micro tracing-activity when you call any of the operations; provides more insights on the actual execution context.
 
+If you as a developer would like to see the information during *debugging* or would like to override the *behaviour* and *values* of the execution, then consider using the *Trace* object.
+
 ## Creating a custom trace object
 
 To create a customized-trace object, you must implement the *ITrace* interface. This is the contracted interface used by the library in all repositories and extended operations to mark your class as *Trace* object.
@@ -83,7 +85,37 @@ public void BeforeQuery(TraceLog log)
 
 You can set the debugger's *breakpoint* in any of these two methods to see the actual parameters in used during the execution.
 
+**Note**: All *IDbConnection* extended operations within the library has its own corresponding *Before* and *After* operation.
+
+### TraceLog
+
+In *RepoDb*, there are 2 *trace-log* objects.
+
+- *TraceLog* - a tracing log object used in the tracing operations.
+- *CancellableTraceLog* - a cancellable tracing log object used in the tracing operations.
+
+### Methods
+
+A method `Cancel()` at *TraceLog* class is provided to allow the developers to cancel the execution on-the-fly. Below is the signature.
+
+```
+public void Cancel(bool throwException)
+```
+
+By setting the *throwException* argument to *True* would throw an exception during the call to this method. Otherwise, the operation will be silently cancelled.
+
+### Properties
+
 On the other hand, the *Trace* properties are those objects that hold the information of the actual execution.
+
+Below are the properties definitions:
+
+- *Result* - gets the actual result of the actual operation execution.
+- *Parameter* - gets or sets the parameter object used on the actual operation execution.
+- *Statement* - gets or sets the SQL Statement used on the actual operation execution.
+- *ExecutionTime* - gets the actual length of the operation execution.
+- *IsCancelled* - gets a value whether the operation is cancelled.
+- *IsThrowException* - gets a value whether an exception will be thrown after the `Cancel()` method was called.
 
 ## Injecting the customized trace object
 
