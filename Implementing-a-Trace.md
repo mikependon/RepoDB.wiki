@@ -185,6 +185,44 @@ public void BeforeInsert(CancellableTraceLog log)
 }
 ```
 
+### Injecting to a Repository
+
+When you inherited the *BaseRepository* or instantiated the *DbRepository* object, the *ITrace* object can be injected right away. See sample code snippets below.
+
+```csharp
+using (var repository = new DbRepository(ConnectionString, new InventoryTrace()))
+{
+	var customer = new Customer
+	{
+		Name = "John Doe",
+		Address = "New York"
+	};
+	repository.Insert<Customer>(customer);
+}
+```
+
+Or, when inheriting the *BaseRepository*.
+
+```csharp
+public class CustomeRepository : BaseRepository<Customer, SqlConnection>
+{
+	public CustomeRepository()
+		: base(ConnectionString, new InventoryTrace())
+	{ }
+}
+
+using (var repository = new CustomeRepository())
+{
+	repository.Insert(new Customer
+	{
+		Name = "John Doe",
+		Address = "New York"
+	});
+}
+```
+
+Once the *InventoryTrace* object has been injected the way it is being injected above in the *Repository* object, then the instance of that *InventoryTrace* object will be used by that *Repository* every time there is a call in any operation of that *Repository*.
+
 -------
 
 **Voila! You have completed this tutorial.**
