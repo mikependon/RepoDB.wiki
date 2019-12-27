@@ -134,7 +134,7 @@ The mentioned operation is implemented in a way to support querying the database
 - *Filtering* the number of rows
 - Can be *ordered*
 
-> This feature is not an alternative for *JOIN* query. This features completely addressing different scenarios and issues.
+> This feature is not an alternative for *JOIN* query. It is completely addressing different scenarios and issues.
 
 ### QueryMultiple
 
