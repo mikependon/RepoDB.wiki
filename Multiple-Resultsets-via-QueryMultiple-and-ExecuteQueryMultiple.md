@@ -133,15 +133,17 @@ The mentioned operation is implemented in a way to support querying the database
 - With *query-hints*
 - Can be *ordered*
 
+### QueryMultiple
+
 This feature is mostly used to query the *parent-child* relationships. Please see sample code snippets below.
 
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
 {
 	// Query
-	var result = connection.Query<Customer, Order>(
+	var result = connection.QueryMultiple<Customer, Order>(
 		customer => customer.Id == 10045,
-		order => order.CustomerId = 10045);
+		order => order.CustomerId == 10045);
 		
 	// Extract
 	var customer = result.Item1.FirstOrDefault();
@@ -164,7 +166,7 @@ using (var connection = new SqlConnection(ConnectionString))
 	var ids = new [] { 10045, ..., 10112 };
 	
 	// Query
-	var result = connection.Query<Customer, Order>(
+	var result = connection.QueryMultiple<Customer, Order>(
 		customer => ids.Contains(customer.Id),
 		order => ids.Contains(order.CustomerId));
 		
@@ -176,6 +178,67 @@ using (var connection = new SqlConnection(ConnectionString))
 	customers.ForEach(customer => 
 		customer.Orders = orders.Where(
 			order => order.CustomerId == customer.Id).AsList());
+}
+```
+
+In addition, the *QueryMultiple* operation also supports [QueryHints](https://repodb.readthedocs.io/en/latest/pages/hints.html), [Top](https://repodb.readthedocs.io/en/latest/pages/connection.html#querymultiple) and [Ordering](https://repodb.readthedocs.io/en/latest/pages/orderfield.html).
+
+In which the order of the arguments varies on the number of generic-types you passed. Let us say you passed 3 generic types, then there will be 3 *hints<N>*, *top<N>* and *orderBy<N>* arguments (max 7).
+
+### QueryHints
+
+Below is a sample code make a calls on the *QueryMultiple* with *QueryHints*.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	// Query
+	var result = connection.QueryMultiple<Customer, Order>(
+		customer => customer.Id == 10045,
+		order => order.CustomerId == 10045,
+		hints1: SqlServerTableHints.NoLock,
+		hints2: SqlServerTableHints.NoLock);
+		
+	// More codes here
+	...
+}
+```
+
+### Top
+
+Below is a sample code make a calls on the *QueryMultiple* with *Top*.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	// Query
+	var result = connection.QueryMultiple<Customer, Customer>(
+		customer => customer.Address == "New York",
+		customer => customer.Address == "Chicago",
+		top1: 5,
+		top2: 100);
+		
+	// More codes here
+	...
+}
+```
+
+### OrderField
+
+Below is a sample code make a calls on the *QueryMultiple* with *OrderField*.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	// Query
+	var result = connection.QueryMultiple<Customer, Order>(
+		customer => customer.Id == 10045,
+		order => order.CustomerId = 10045,
+		orderBy1: OrderField.Parse(new { CustomerId = Order.Ascending },
+		orderBy2: OrderField.Parse(new { CustomerId = Order.Ascending, OrderDateUtc = Order.Descending });
+		
+	// More codes here
+	...
 }
 ```
 
