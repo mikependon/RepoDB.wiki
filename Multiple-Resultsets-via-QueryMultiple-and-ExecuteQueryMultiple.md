@@ -160,9 +160,9 @@ using (var connection = new SqlConnection(ConnectionString))
 }
 ```
 
-In the sample codes above, the `result` variable will contain the *Tuple* object of type *IEnumerable<Customer>* and *IEnumerable<Order>* (*Tuple<IEnumerable<Customer>, IEnumerable<Order>>*). The mappings will happen based on the *order* of the generic types you passed during the calls to the `QueryMultiple()` operation. In this case, the *Item1* will be of type *IEnumerable<Customer>* and *Item2* will be of type *IEnumerable<Order>*.
+In the sample codes above, the `result` variable will contain the *Tuple* object of type *IEnumerable&lt;Customer&gt;* and *IEnumerable&lt;Order&gt;* (*Tuple&lt;IEnumerable&lt;Customer&gt;, IEnumerable&lt;Order&gt;&gt;*). The mappings will happen based on the *order* of the generic types you passed during the calls to the `QueryMultiple()` operation. In this case, the *Item1* will be of type *IEnumerable&lt;Customer&gt;* and *Item2* will be of type *IEnumerable&lt;Order&gt;*.
 
-Also, let us say you have an *Orders* property in the *Customer* class of type *IEnumerable<Order>*. The most *practical* way to do multiple-relationship queries is through the codes below.
+Also, let us say you have an *Orders* property in the *Customer* class of type *IEnumerable&lt;Order&gt;*. The most *practical* way to do multiple-relationship queries is through the codes below.
 
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
