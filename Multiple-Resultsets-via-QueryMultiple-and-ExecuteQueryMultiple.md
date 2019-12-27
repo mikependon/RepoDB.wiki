@@ -136,7 +136,9 @@ The mentioned operation is implemented in a way to support querying the database
 
 ### QueryMultiple
 
-This feature is mostly used to query the *parent-child* relationships. Please see sample code snippets below.
+This feature is mostly used to query the *parent-child* relationships.
+
+Please see sample code snippets below.
 
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
@@ -156,7 +158,7 @@ using (var connection = new SqlConnection(ConnectionString))
 }
 ```
 
-In the sample codes above, the `result` variable will contain the *Tuple* object of type *Customer* and *Order* (*Tuple<Customer, Order>*). The mappings will happen based on the *order* of the generic types you passed during the calls to the `QueryMultiple()` operation. In this case, the *Item1* will be of type *IEnumerable<Customer>* and *Item2* will be of type *IEnumerable<Order>*.
+In the sample codes above, the `result` variable will contain the *Tuple* object of type *IEnumerable<Customer>* and *IEnumerable<Order>* (*Tuple<IEnumerable<Customer>, IEnumerable<Order>>*). The mappings will happen based on the *order* of the generic types you passed during the calls to the `QueryMultiple()` operation. In this case, the *Item1* will be of type *IEnumerable<Customer>* and *Item2* will be of type *IEnumerable<Order>*.
 
 Also, let us say you have an *Orders* property in the *Customer* class of type *IEnumerable<Order>*. The most *practical* way to do multiple-relationship queries is through the codes below.
 
