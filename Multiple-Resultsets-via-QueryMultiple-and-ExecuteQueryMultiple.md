@@ -2,9 +2,8 @@
 
 In this page, you will learn the following.
 
-- [Querying Multiple Resultsets]()
-- [Executing Multiple SQL Statements]()
-- [Querying parent and child objects]()
+- [Querying Multiple Resultsets](https://github.com/mikependon/RepoDb/wiki/Multiple-Resultsets-via-QueryMultiple-and-ExecuteQueryMultiple#querying-multiple-resultsets)
+- [Executing Multiple SQL Statements](https://github.com/mikependon/RepoDb/wiki/Multiple-Resultsets-via-QueryMultiple-and-ExecuteQueryMultiple#executing-multiple-sql-statements)
 
 ## Before we begin
 
@@ -109,3 +108,75 @@ public class Order
 }
 ```
 - Press `Ctrl+S` keys to save the changes.
+
+## What is Multiple Resultsets?
+
+A *Multiple Resultsets* is a terminology behind the *results* of multiple-queries execution from the database. It helps maximizes the performance of the query as the *multiple SELECT statements* is being issued to the database engine once and being executed in *one-go*.
+
+In *RepoDb*, there are 2 ways of doing this.
+
+- [QueryMultiple<T1, ..., T7>](https://repodb.readthedocs.io/en/latest/pages/connection.html#querymultiple)
+- [ExecuteQueryMultiple](https://repodb.readthedocs.io/en/latest/pages/connection.html#executequerymultiple)
+
+You will further learn the practicality in the next sections.
+
+## Querying Multiple Resultsets
+
+In this section, you will learn on how to query *multiple data entities* via [QueryMultiple](https://repodb.readthedocs.io/en/latest/pages/connection.html#querymultiple) operation.
+
+The mentioned operation is implemented in a way to support querying the database using *multiple-SELECT statements* in *one-go*.
+
+**It has the following implementations and supports:**
+
+- Max to 7 *Tuples*
+- *Linq* expressions
+- With *query-hints*
+- Can be *ordered*
+
+This feature is mostly used to query the *parent-child* relationships. Please see sample code snippets below.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	// Query
+	var result = connection.Query<Customer, Order>(
+		customer => customer.Id == 10045,
+		order => order.CustomerId = 10045);
+		
+	// Extract
+	var customer = result.Item1.FirstOrDefault();
+	var orders = result.Item2.AsList();
+	
+	// Process
+	ProcessCustomer(customer);
+	orders.ForEach(order => ProcessOrder(order));
+}
+```
+
+In the sample codes above, the `result` variable will contain the *Tuple* object of type *Customer* and *Order* (*Tuple<Customer, Order>*). The mappings will happen based on the *order* of the generic types you passed during the calls to the `QueryMultiple()` operation. In this case, the *Item1* will be of type *IEnumerable<Customer>* and *Item2* will be of type *IEnumerable<Order>*.
+
+Also, let us say you have an *Orders* property in the *Customer* class of type *IEnumerable<Order>*. The way to query its multiple relationships is also feasible through the codes below.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	// Target
+	var ids = new [] { 10045, ..., 10112 };
+	
+	// Query
+	var result = connection.Query<Customer, Order>(
+		customer => ids.Contains(customer.Id),
+		order => ids.Contains(order.CustomerId));
+		
+	// Extract
+	var customers = result.Item1.AsList();
+	var orders = result.Item2.AsList();
+	
+	// Mappings
+	customers.ForEach(customer => 
+		customer.Orders = orders.Where(
+			order => order.CustomerId == customer.Id).AsList());
+}
+```
+
+**Note**: This feature is not an alternative for *JOIN* query. This features completely addressing different scenarios and issues.
