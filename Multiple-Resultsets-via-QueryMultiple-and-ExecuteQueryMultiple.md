@@ -165,8 +165,8 @@ In the sample codes above, the `result` variable will contain the *Tuple* object
 Below is the actual SQL Statements that will be executed in the database.
 
 ```
-SELECT [Id], [Name], [Address], ... FROM [Customer] WHERE ([Id] = @Id);
-SELECT [Id], [ProductId], [CustomerId] FROM [Order] WHERE ([CustomerId] = @CustomerId);
+SELECT [Id], [Name], [Address], ..., [ModifiedBy] FROM [Customer] WHERE ([Id] = @Id);
+SELECT [Id], [ProductId], [CustomerId], [Quantity], ..., [ModifiedBy] FROM [Order] WHERE ([CustomerId] = @CustomerId);
 ```
 
 Also, let us say you have an *Orders* property in the *Customer* class of type *IEnumerable&lt;Order&gt;*. The most *practical* way to do multiple-relationship queries is through the codes below.
