@@ -38,7 +38,9 @@ RepoDb is differed from micro-ORM and macro-ORM in many ways. Below are some hig
 
 TODO: Create a diagram and show it here.
 
-### The diagram below shows the actual high-level architecture of RepoDb.
+## High-Level Architecture
+
+The diagram below shows the actual high-level architecture of RepoDb.
 
 <img src="https://raw.githubusercontent.com/mikependon/RepoDb/master/RepoDb.Raw/Images/HLA.PNG" height="480px" />
 
