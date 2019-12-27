@@ -134,6 +134,8 @@ The mentioned operation is implemented in a way to support querying the database
 - *Filtering* the number of rows
 - Can be *ordered*
 
+> This feature is not an alternative for *JOIN* query. This features completely addressing different scenarios and issues.
+
 ### QueryMultiple
 
 This feature is mostly used to query the *parent-child* relationships.
@@ -245,4 +247,10 @@ using (var connection = new SqlConnection(ConnectionString))
 }
 ```
 
-**Note**: This feature is not an alternative for *JOIN* query. This features completely addressing different scenarios and issues.
+## Executing Multiple SQL Statements
+
+More information here.
+
+--------
+
+**Voila! You have completed this tutorial.**
