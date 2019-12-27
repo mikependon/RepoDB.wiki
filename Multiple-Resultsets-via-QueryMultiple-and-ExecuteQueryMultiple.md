@@ -134,6 +134,8 @@ The mentioned operation is implemented in a way to support querying the database
 - *Filtering* the number of rows
 - Can be *ordered*
 
+**Disclaimer**:
+
 > This feature is not an alternative for *JOIN* query. It is completely addressing different scenarios and issues.
 
 ### QueryMultiple
@@ -162,7 +164,7 @@ using (var connection = new SqlConnection(ConnectionString))
 
 In the sample codes above, the `result` variable will contain the *Tuple* object of type *IEnumerable&lt;Customer&gt;* and *IEnumerable&lt;Order&gt;* (*Tuple&lt;IEnumerable&lt;Customer&gt;, IEnumerable&lt;Order&gt;&gt;*). The mappings will happen based on the *order* of the generic types you passed during the calls to the `QueryMultiple()` operation. In this case, the *Item1* will be of type *IEnumerable&lt;Customer&gt;* and *Item2* will be of type *IEnumerable&lt;Order&gt;*.
 
-Below is the actual SQL Statements that will be executed in the database.
+Below are the actual SQL Statements that will be executed in the database.
 
 ```
 SELECT [Id], [Name], [Address], ..., [ModifiedBy] FROM [Customer] WHERE ([Id] = @Id);
