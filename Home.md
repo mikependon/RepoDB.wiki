@@ -34,7 +34,7 @@ RepoDb is differed from micro-ORM and macro-ORM in many ways. Below are some hig
 - Can work **without** the models; everything can be **dynamic**.
 - **Transmission** of the data between different RDBMS DB Providers will only take few lines of codes.
 
-### The diagram below shows how RepoDb differs from other ORM in a high-level perspective.
+The diagram below shows how RepoDb differs from other ORM in a high-level perspective.
 
 TODO: Create a diagram and show it here.
 
