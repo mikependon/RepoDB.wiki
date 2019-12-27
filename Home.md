@@ -10,7 +10,7 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 
 RepoDb is differed from micro-ORM and macro-ORM in many ways. Below are some high-level differences.
 
-#### Features
+### Features
 
 - The **second-layer cache** has been introduced; can be customized.
 - The **tracing** has been introduced; can be customized.
@@ -25,7 +25,7 @@ RepoDb is differed from micro-ORM and macro-ORM in many ways. Below are some hig
 - The **asynchronous** operations are present in all operations.
 - The equivalent **table-based** operations are present for most operations.
 
-#### Usability
+### Usability
 - **Easy** installation, only takes few seconds.
 - No controlled layer like *DbContext*, those make the developers **speed-up the usage** right after the installation.
 - Calls to *Query* and *ExecuteQuery* method is just a **dot** away.
@@ -34,11 +34,11 @@ RepoDb is differed from micro-ORM and macro-ORM in many ways. Below are some hig
 - Can work **without** the models; everything can be **dynamic**.
 - **Transmission** of the data between different RDBMS DB Providers will only take few lines of codes.
 
-#### The diagram below shows how RepoDb differs from other ORM in a high-level perspective.
+### The diagram below shows how RepoDb differs from other ORM in a high-level perspective.
 
 TODO: Create a diagram and show it here.
 
-#### The diagram below shows the actual high-level architecture of RepoDb.
+### The diagram below shows the actual high-level architecture of RepoDb.
 
 <img src="https://raw.githubusercontent.com/mikependon/RepoDb/master/RepoDb.Raw/Images/HLA.PNG" height="480px" />
 
