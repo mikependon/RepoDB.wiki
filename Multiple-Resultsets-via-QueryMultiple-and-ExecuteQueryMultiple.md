@@ -111,7 +111,7 @@ public class Order
 
 ## What is Multiple Resultsets?
 
-A *Multiple Resultsets* is a terminology behind the *results* of multiple-queries execution from the database. It helps maximizes the performance of the query as the *multiple SELECT statements* is being issued to the database engine once and being executed in *one-go*.
+A *Multiple Resultsets* is a terminology behind the *results* of multiple-queries execution from the database. It helps maximizes the performance of the query as the *multiple SELECT statements* are being issued to the database engine once and being executed in *one-go*.
 
 In *RepoDb*, there are 2 ways of doing this.
 
@@ -131,6 +131,7 @@ The mentioned operation is implemented in a way to support querying the database
 - Max to 7 *Tuples*
 - *Linq* expressions
 - With *query-hints*
+- *Filtering* the number of rows
 - Can be *ordered*
 
 ### QueryMultiple
@@ -157,7 +158,7 @@ using (var connection = new SqlConnection(ConnectionString))
 
 In the sample codes above, the `result` variable will contain the *Tuple* object of type *Customer* and *Order* (*Tuple<Customer, Order>*). The mappings will happen based on the *order* of the generic types you passed during the calls to the `QueryMultiple()` operation. In this case, the *Item1* will be of type *IEnumerable<Customer>* and *Item2* will be of type *IEnumerable<Order>*.
 
-Also, let us say you have an *Orders* property in the *Customer* class of type *IEnumerable<Order>*. The way to query its multiple relationships is also feasible through the codes below.
+Also, let us say you have an *Orders* property in the *Customer* class of type *IEnumerable<Order>*. The most *practical* way to do multiple-relationship queries is through the codes below.
 
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
