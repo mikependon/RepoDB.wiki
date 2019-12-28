@@ -158,6 +158,28 @@ SELECT [Id], [Name], ..., [ModifiedBy] FROM [Customer] WHERE ([Id] >= 10045 && [
 
 ## Dynamic Expressions
 
+A *Dynamic Expression* is referring to using a *dynamic* object. With this regards, it is only targeting the [Equal](https://github.com/mikependon/RepoDb/wiki/Expression-Trees#equal-expression) operation.
+
+A sample code snippets below is querying a *Customer* from the database.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var customer = connection.Query<Customer>(new { Id = 10045 });
+}
+```
+
+Or when calling the *Execute* operations.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var customer = connection.ExecuteQuery<Customer>("SELECT * FROM [dbo].[Order] WHERE (CustomerId = @CustomerId);", new { CustomerId = 10045 });
+}
+```
+
+**Note**: Do not use this if you wish to use other operations (not just *Equal*). However, using *dynamic* is much more faster than using *Linq* expression due to the fact that it only uses *Reflection* and not doing any *Parsing* like what we are doing in the *Linq* expressions.
+
 ## QueryObject Expressions
 
 ---------
