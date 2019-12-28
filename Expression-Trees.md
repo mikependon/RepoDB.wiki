@@ -4,7 +4,7 @@ In this page, you will learn the following.
 
 - [Linq Expressions](https://github.com/mikependon/RepoDb/wiki/Expression-Trees#linq-expressions)
 - [Dynamic Expressions](https://github.com/mikependon/RepoDb/wiki/Expression-Trees#dynamic-expressions)
-- [QueryObject Expressions](https://github.com/mikependon/RepoDb/wiki/Expression-Trees#queryobject-expressions)
+- [using QueryObject Expressions](https://github.com/mikependon/RepoDb/wiki/Expression-Trees#queryobject-expressions)
 
 ## Before we begin
 
@@ -180,7 +180,7 @@ using (var connection = new SqlConnection(ConnectionString))
 
 **Note**: Do not use this if you wish to use other operations (not just *Equal*). However, using *dynamic* is much more faster than using *Linq* expression due to the fact that it only uses *Reflection* and not doing any *Parsing* like what we are doing in the *Linq* expressions.
 
-## QueryObject Expressions
+## using QueryObject Expressions
 
 This is the most *optimal* and most *performant* way of using an expression as it does not do any *Linq Expression Parsing* or *Object Properties Reflecting*. What it does is to skip both process and directly proceed with the actual SQL Statements transformation.
 
@@ -220,7 +220,7 @@ SELECT [Id], [Name], ..., [ModifiedBy] FROM [Customer] WHERE ([Id] = 10045);
 - *Like* as (*LIKE*)
 - *NotLike* as (*NOT LIKE*)
 
-### In and NotIn QueryObject
+### In and NotIn using QueryObject
 
 For *In*, you can do it like this.
 
@@ -255,7 +255,7 @@ SELECT [Id], [Name], ..., [ModifiedBy] FROM [Customer] WHERE ([Id] NOT IN (10045
 ```
 
 
-### Between and NotBetween QueryObject
+### Between and NotBetween using QueryObject
 
 For *Between*, you can do it like this.
 
