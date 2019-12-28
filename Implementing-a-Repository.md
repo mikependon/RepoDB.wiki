@@ -2,7 +2,7 @@
 
 In this page, you will learn the following.
 
-- [Creating a database-level Repository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository#creating-a-database-level-repository)
+- [Creating a Database-Level Repository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository#creating-a-database-level-repository)
 - [Inheritting the DbRepository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository#inheritting-the-dbrepository)
 - [Inheritting the BaseRepository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository#inheritting-the-baserepository)
 
@@ -22,7 +22,7 @@ In this class (the *Repository*), we usually add the basic database operations/m
 
 Then, the codes in your application is using the *Repository* object instead of directly accessing the database. Those allow the developers to follow the correct *chain-of calls* and *reusability* when it comes to data-accessibility.
 
-## Creating a database-level Repository
+## Creating a Database-Level Repository
 
 A database-level repository is a *Repository* that can be used for a database specific purposes.
 
