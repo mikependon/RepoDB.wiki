@@ -372,10 +372,145 @@ using (var connection = new SqlConnection(ConnectionString))
 }
 ```
 
+> You do *NOT* need to set the *CommandType* to *StoredProcedure*.
+
 **Note**: You can also execute a stored procedure that does not return any values, or returning a single value that can be extracted through *Scalar* method.
 
 ### Different Types of Parameters
 
+This operation also supports different types of parameters:
+- Dynamics
+- ExpandoObject (as Dynamic)
+- ExpandoObject (as Dictionary&lt;string, object&gt;)
+- Dictionary&lt;string, object&gt;
+- QueryObjects (QueryGroup or QueryField)
+
+### Dynamic Parameters
+
+Below is a sample code to use the *Dynamics* as the parameters.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var commandText = @"SELECT * FROM [dbo].[Customer] WHERE Id = @CustomerId;
+		SELECT * FROM [dbo].[Order] WHERE CustomerId = @CustomerId";
+	var param = new { CustomerId = 10045 };
+
+	using (var result = connection.ExecuteQueryMultiple(commandText, param))
+	{
+		// Extract the first result
+		var customer = result.Extract<Customer>().FirstOrDefault();
+
+		// Extract the second result
+		var orders = result.Extract<Order>();
+	}
+}
+```
+
+### ExpandoObject Parameters
+
+Below is a sample code to use the *ExpandoObject* as the parameters.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var commandText = @"SELECT * FROM [dbo].[Customer] WHERE Id = @CustomerId;
+		SELECT * FROM [dbo].[Order] WHERE CustomerId = @CustomerId";
+	var param = (dynamic)new ExpandoObject();
+
+        // Set each parameter
+        param.CustomerId = 10045;
+
+	using (var result = connection.ExecuteQueryMultiple(commandText, param))
+	{
+		// Extract the first result
+		var customer = result.Extract<Customer>().FirstOrDefault();
+
+		// Extract the second result
+		var orders = result.Extract<Order>();
+	}
+}
+```
+
+### ExpandoObject (as Dictionary) Parameters
+
+Below is a sample code to use the *ExpandoObject* as the parameters.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var commandText = @"SELECT * FROM [dbo].[Customer] WHERE Id = @CustomerId;
+		SELECT * FROM [dbo].[Order] WHERE CustomerId = @CustomerId";
+	var param = new ExpandoObject() as IDictionary<string, object>;
+
+        // Set each parameter
+        param.Add("CustomerId", 10045);
+
+	using (var result = connection.ExecuteQueryMultiple(commandText, param))
+	{
+		// Extract the first result
+		var customer = result.Extract<Customer>().FirstOrDefault();
+
+		// Extract the second result
+		var orders = result.Extract<Order>();
+	}
+}
+```
+
+### Dictionary Parameters
+
+Below is a sample code to use the *ExpandoObject* as the parameters.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var commandText = @"SELECT * FROM [dbo].[Customer] WHERE Id = @CustomerId;
+		SELECT * FROM [dbo].[Order] WHERE CustomerId = @CustomerId";
+	var param = new Dictionary<string, object>
+        {
+                { "CustomerId", 10045 },
+        };
+
+        // Set each parameter
+        param.Add("CustomerId", 10045);
+
+	using (var result = connection.ExecuteQueryMultiple(commandText, param))
+	{
+		// Extract the first result
+		var customer = result.Extract<Customer>().FirstOrDefault();
+
+		// Extract the second result
+		var orders = result.Extract<Order>();
+	}
+}
+```
+
+### QueryGroup or QueryField Parameters
+
+Below is a sample code to use the *QueryObjects* as the parameters.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var commandText = @"SELECT * FROM [dbo].[Customer] WHERE Id = @CustomerId;
+		SELECT * FROM [dbo].[Order] WHERE CustomerId = @CustomerId";
+	var param = new QueryGroup(new QueryField("CustomerId", 10045)),
+
+        // Set each parameter
+        param.Add("CustomerId", 10045);
+
+	using (var result = connection.ExecuteQueryMultiple(commandText, param))
+	{
+		// Extract the first result
+		var customer = result.Extract<Customer>().FirstOrDefault();
+
+		// Extract the second result
+		var orders = result.Extract<Order>();
+	}
+}
+```
+
+You can see more on our [documentation](https://repodb.readthedocs.io/en/latest/pages/rawsql.html#array-values).
 
 --------
 
