@@ -1,4 +1,4 @@
-## Creating an Inventory Database and Project
+## Introduction
 
 The intention of this page is to help you manage the creation of the *Inventory* database and projects.
 
