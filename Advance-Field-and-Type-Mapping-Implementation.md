@@ -2,8 +2,8 @@
 
 In this page, you will learn the following.
 
-- [Field-Level Mapping](https://github.com/mikependon/RepoDb/wiki/Advance-Field-and-Type-Mapping-Implementation#field-level-mapping)
-- [High-Level Mapping](https://github.com/mikependon/RepoDb/wiki/Advance-Field-and-Type-Mapping-Implementation#high-level-mapping)
+- [Field Mapping](https://github.com/mikependon/RepoDb/wiki/Advance-Field-and-Type-Mapping-Implementation#field-mapping)
+- [Type Mapping](https://github.com/mikependon/RepoDb/wiki/Advance-Field-and-Type-Mapping-Implementation#type-mapping)
 - [Enumeration Mapping](https://github.com/mikependon/RepoDb/wiki/Advance-Field-and-Type-Mapping-Implementation#high-level-mapping)
 - [Conversion Type](https://github.com/mikependon/RepoDb/wiki/Advance-Field-and-Type-Mapping-Implementation#conversion-type-auto-mapping)
 
@@ -15,11 +15,13 @@ We also would like you visits the Microsoft [documentation](https://docs.microso
 
 **Note**: This feature is not limited to *SQL Server* RDBMS Data Provider.
 
-## Field-Level Mapping
+## Field Mapping
 
-A *field-level* mapping is the process of forcing *Specific Class Property* of the class to be mapped to a *Specific Database Type*. The mapping can be done through *TypeMap* attribute.
+A *field mapping* is the process of forcing *Specific Class Property* of the class to be mapped to a *Specific Database Type*. The mapping can be done through *TypeMap* attribute.
 
-Let us say you want to force map the *OrderDateUtc* column of *Order* class to *DbType.DateTime2* database type. This can be done through the code snippets below.
+Let us say you want to force map the *OrderDateUtc* property of *Order* class to *DbType.DateTime2* database type.
+
+Then, this can be done through the code snippets below.
 
 ```csharp
 public class Order
@@ -36,11 +38,11 @@ public class Order
 }
 ```
 
-By default, all *System.DateTime* type is mapped to *DbType.DateTime* database type by ADO.Net. The codes above address the field-specific mapping issues.
+By default, all *System.DateTime* type is mapped to *DbType.DateTime* database type by ADO.Net.
 
-This scenario is very useful specially if you are working with *byte* (*blobs* or *spatials*) data types.
+This scenario is very useful if you are working with *byte[]* (*blobs* or *spatials*) data types.
 
-#### What happened behind the scene of field-level mapping?
+#### What happened behind the scene of field mapping?
 
 Before the library executes the actual SQL Statements, it sets the *DbCommand.DbType* property of the *@OrderDateUtc* parameter to *DbType.DateTime2*.
 
@@ -56,9 +58,11 @@ var result = command.ExecuteScalar();
 
 ## High-Level Mapping
 
-A *high-level* mapping is the process of forcing *Specific .NET CLR Type* of the class to be mapped to a *Specific Database Type*. The mapping can be done through *TypeMapper* class.
+A *type mapping* is the process of forcing *Specific .NET CLR Type* to be mapped to a *Specific Database Type*. The mapping can be done through *TypeMapper* class.
 
-Let us say you want to force map all the *System.DateTime* CLR Types to *DbType.DateTime2* database type. This can be done through the code snippets below.
+Let us say you want to force map all the *System.DateTime* CLR Types to *DbType.DateTime2* database type.
+
+Then, this can be done through the code snippets below.
 
 ```csharp
 TypeMapper.Map(typeof(DateTime), DbType.DateTime2);
@@ -66,7 +70,7 @@ TypeMapper.Map(typeof(DateTime), DbType.DateTime2);
 
 You can read more about this on our [documentation](https://repodb.readthedocs.io/en/latest/pages/typemapping.html).
 
-#### What happened behind the scene of high-level mapping?
+#### What happened behind the scene of type mapping?
 
 Before the library executes the actual SQL Statements, it sets the *DbCommand.DbType* property of the all date parameters to *DbType.DateTime2*.
 
