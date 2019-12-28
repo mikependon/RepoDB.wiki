@@ -180,7 +180,7 @@ using (var connection = new SqlConnection(ConnectionString))
 
 **Note**: Do not use this if you wish to use other operations (not just *Equal*). However, using *dynamic* is much more faster than using *Linq* expression due to the fact that it only uses *Reflection* and not doing any *Parsing* like what we are doing in the *Linq* expressions.
 
-## using QueryObject Expressions
+## Using QueryObject Expressions
 
 This is the most *optimal* and most *performant* way of using an expression as it does not do any *Linq Expression Parsing* or *Object Properties Reflecting*. What it does is to skip both process and directly proceed with the actual SQL Statements transformation.
 
@@ -305,7 +305,7 @@ In which it executes this SQL.
 SELECT [Id], [Name], ..., [ModifiedBy] FROM [Customer] WHERE ([Id] BETWEEN 10000 AND 20000));
 ```
 
-**Note**: The maximum number of parameters (or array) is only 2. An exception will be thrown if the provided parameters (or array) is less or more.
+**Note**: The *maximum* number of *parameters* (or *Array*) is *2*. An exception will be thrown if the provided *parameters* (or *Array*) is less or more.
 
 ---------
 
