@@ -1,17 +1,17 @@
 ## Introduction
 
-The intention of this page is to help you manage the creation of the *Inventory* database and projects.
+The intention of this page is to help you manage the creation of the *Inventory* database and *C#* project.
 
 The following objects will be created.
 
-- Inventory Database
-- Customer Table
-- Product Table
-- Order Table
-- C# Inventory Project
-- Customer Class
-- Product Class
-- Order Class
+- An *Inventory* Database
+- A *Customer* Table
+- A *Product* Table
+- An *Order* Table
+- An *Inventory* C# Project
+- A *Customer* Class
+- A *Product* Class
+- An *Order* Class
 
 ## Before we begin
 
@@ -38,6 +38,7 @@ Or, please execute the script below.
 
 ```
 CREATE DATABASE [Inventory];
+GO
 ```
 
 **Note**: Make sure that you have enough permission to create a database.
