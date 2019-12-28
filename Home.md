@@ -33,9 +33,11 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 - Can work *without* the models; everything can be *dynamic*.
 - *Transmission* of the data between different RDBMS DB Providers will only take few lines of codes.
 
+### Differences Diagram
+
 Below is the high-level diagram that shows how *RepoDb* library differs from the other *ORMs*.
 
-TODO: Create a diagram and show it here.
+<img src="https://github.com/mikependon/RepoDb/blob/master/RepoDb.Raw/Images/Differences.PNG" height="420px" />
 
 ## High-Level Architecture
 
