@@ -258,7 +258,124 @@ using (var connection = new SqlConnection(ConnectionString))
 
 ## Executing Multiple SQL Statements
 
-More information here.
+On the other hand, the other way of querying *Multiple Resultsets* is to use the [ExecuteQueryMultiple](https://repodb.readthedocs.io/en/latest/pages/connection.html#executequerymultiple) operation.
+
+This operation is implemented to support a much more dynamic query execution of the multiple-raw-SQL statements in one-go.
+
+You can do the following:
+
+- *Unlimited* number of raw-SQLs
+- Combination of *Normal* and *Stored Procedures* scripts execution
+- Mappings to *C# CLR Types*
+- Accepts different type of *Parameters* (ie: *Dynamic*, *ExpandoObject*, *QueryObjects* and *Dictionaries*)
+
+### Extract
+
+Below is the sample codes on how to query the *Customer* with its corresponding *Orders*. Almost identical to the queries we made at *QueryMultiple* operation above.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var commandText = @"SELECT * FROM [dbo].[Customer] WHERE Id = @CustomerId;
+		SELECT * FROM [dbo].[Order] WHERE CustomerId = @CustomerId;";
+
+	using (var result = connection.ExecuteQueryMultiple(commandText, new { CustomerId = 10045 }))
+	{
+		// Extract the first result
+		var customer = result.Extract<Customer>().FirstOrDefault();
+
+		// Extract the second result
+		var orders = result.Extract<Order>();
+	}
+}
+```
+
+Notice in the code above, the result of the operation is of type *QueryMultipleExtractor* object. It contains 2 important methods.
+
+- Extract - is used to *extract* the query result on any *C# CLR Type*.
+- Scalar - is used to *retrieve* the first-column of the first-row of the query result.
+
+### Scalar
+
+Below is the sample codes on how to use the *Scalar* method.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var commandText = @"SELECT * FROM [dbo].[Customer] WHERE Id = @CustomerId;
+		SELECT COUNT(*) FROM [dbo].[Order] WHERE CustomerId = @CustomerId;
+		SELECT GETUTCDATE() AS CurrentDateTimeUtc;";
+
+	using (var result = connection.ExecuteQueryMultiple(commandText, new { CustomerId = 10045 }))
+	{
+		// Extract the first result
+		var customer = result.Extract<Customer>().FirstOrDefault();
+
+		// Extract the second result
+		var ordersCount = result.Scalar<int>();
+		
+		// Extract the third  result
+		var currentDateTimeUtc = result.Scalar<DateTime>();
+	}
+}
+```
+
+### Execution with StoredProcedures
+
+Below is the sample codes on how to use execute multiple-SQL statements with *Stored Procedures*.
+
+Let us say, you have a stored procedure named *sp_GetCustomerOrderedProducts* that returns the list of *Product* the *Customer* has ordered that varies on the *OrderDates*.
+
+```
+CREATE PROCEDURE [dbo].[sp_GetCustomerOrderedProducts]
+(
+	@CustomerId BIGINT
+	, @OrderDateUtc NVARCHAR(64)
+)
+AS
+BEGIN
+	
+	SELECT P.*
+	FROM [dbo].[Product] P
+	INNER JOIN [dbo].[Order] O ON O.ProductId = P.Id
+	INNER JOIN [dbo].[Customer] C ON C.Id = O.CustomerId
+	WHERE (Id = @CustomerId)
+		AND (O.OrderDateUtc >= FromDate);
+	
+END
+```
+
+Then you can do call is via the scripts below.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var commandText = @"SELECT * FROM [dbo].[Customer] WHERE Id = @CustomerId;
+		SELECT * FROM [dbo].[Order] WHERE CustomerId = @CustomerId AND OrderDateUtc >= @OrderDateUtc;
+		CALL [dbo].[sp_GetCustomerOrderedProducts](@CustomerId, @OrderDateUtc);
+		SELECT GETUTCDATE() AS CurrentDateTimeUtc;";
+
+	using (var result = connection.ExecuteQueryMultiple(commandText, new { CustomerId = 10045, OrderDateUtc = DateTime.UtcNow.AddDays(-7).Date }))
+	{
+		// Extract the first result
+		var customer = result.Extract<Customer>().FirstOrDefault();
+
+		// Extract the second result
+		var orders = result.Extract<Order>();
+		
+		// Extract the third result
+		var products = result.Extract<Product>();
+		
+		// Extract the fourth result
+		var currentDateTimeUtc = result.Scalar<DateTime>();
+	}
+}
+```
+
+**Note**: You can also execute a stored procedure that does not return any values, or returning a single value that can be extracted through *Scalar* method.
+
+### Different Types of Parameters
+
 
 --------
 
