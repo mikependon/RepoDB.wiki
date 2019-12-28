@@ -224,6 +224,14 @@ When you call the *Query* operation, the call will fail due to the fact that the
 
 In *RepoDb*, there is term called *ConversionType* in which it allows the developer to override this behavior.
 
+These behaviours can be applied on the following type conversions:
+
+- *Strings* to *Numbers* (vice versa)
+- *Numbers* to *Decimals* (vice versa)
+- *Guids* to *Strings* (vice versa)
+- *Dates* to *Strings* (vice versa)
+- *Decimals* to *Strings* (vice versa)
+
 ### ConversionType Enum
 
 This is an *enum* that is used to define the conversion logic when converting an instance of *DbDataReader* into a .NET CLR class.
