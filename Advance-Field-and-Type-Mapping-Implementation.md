@@ -216,6 +216,40 @@ TypeMap.Map(typeof(State), DbType.Int32);
 
 ## Conversion Type (Auto Mapping)
 
+A *Conversion Type* is a feature that would automate the *.NET* and *Database* type mapping value conversion. By default, .NET does not do any implicit conversion of most types between the application and database.
+
+To elaborate futher, let us say you have a column *RowGuid NVARCHAR(64)* that holds a *GUID* values. Then, you have a class property named *RowGuid* (of type *System.Guid*).
+
+When you call the *Query* operation, the call will fail due to the fact that the column *RowGuid NVARCHAR(64)* is not covertible to *System.Guid*.
+
+In *RepoDb*, there is term called *ConversionType* in which it allows the developer to override this behavior.
+
+### ConversionType Enum
+
+This is an *enum* that is used to define the conversion logic when converting an instance of *DbDataReader* into a .NET CLR class.
+
+**The following are the values:**
+
+- Default
+
+	The conversion is *strict* and there is *no* additional implied logic during the conversion of *DbDataReader* object into its destination *.NET CLR type*.
+
+- Automatic
+
+	The data type conversion is *not strict*. An additional logic from *System.Convert* object will be used to properly map the *DbDataReader* data type into its destination *.NET CLR type*. The operation will only succeed if the data types are convertible.
+
+By setting the value of the *ConversionType* to *Automatic* will solve the problem mentioned above.
+
+### Setting the ConversionType
+
+To set the value of *ConversionType*, simply set the *TypeMapper* property value as follows.
+
+```csharp
+TypeMapper.ConversionType = ConversionType.Automatic;
+```
+
+**Note**: Using the *Automatic* conversion would affect the performance of the library.
+
 ---------
 
 **Voila! You have completed this tutorial!**
