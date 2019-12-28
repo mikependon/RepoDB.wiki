@@ -136,7 +136,7 @@ In which it executes this SQL.
 SELECT [Id], [Name], ..., [ModifiedBy] FROM [Customer] WHERE ([Id] NOT IN (10045, 11211, ..., 14100 ));
 ```
 
-**Note**: See the difference of (NOT IN) and (NOT (IN)). They are also affecting execution performance based on your own scenario.
+**Note**: See the difference of *NOT IN* and *NOT (IN)*. They are also affecting execution performance based on your own scenario.
 
 ### Between and NotBetween Expression
 
