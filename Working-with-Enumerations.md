@@ -58,10 +58,10 @@ ON [PRIMARY];
 - In the `Solution Explorer`, right-click the `EnumProject` and click the `Add` > `New Folder` and name it to `Enumerations`.
 - Right-click the `Enumerations` folder and click the `Add` > `New Item...` context-menu.
 - Enter the following values:
-  - Type = `Class`
-  - Name = `EnumClass`
+  - Type = `Enum`
+  - Name = `Direction`
 - Click the `Add` button.
-- The new file named `EnumClass.cs` will be created. Replace the class implementation with the script below.
+- The new file named `Direction.cs` will be created. Replace the class implementation with the script below.
 ```csharp
 public enum Direction
 {
@@ -76,8 +76,6 @@ public enum Direction
 ### Create a Class
 
 A database-level repository is a *Repository* that can be used for a database specific purposes.
-
-To implement a common *Repository*, please follow the steps below.
 
 - In the `Solution Explorer`, right-click the `EnumProject` and click the `Add` > `New Folder` and name it to `Models`.
 - Right-click the `Models` folder and click the `Add` > `New Item...` context-menu.
@@ -99,7 +97,9 @@ public class EnumClass
 
 ### Insert with Enumeration
 
-To insert a new record in the database, use the [Insert](https://repodb.readthedocs.io/en/latest/pages/connection.html#insert) operation. See sample code snippets below.
+To insert a new record in the database, use the [Insert](https://repodb.readthedocs.io/en/latest/pages/connection.html#insert) operation.
+
+Please see the sample code snippets below.
 
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
@@ -119,12 +119,17 @@ Now, go to your SQL Server Management Studio and query all the *EnumTable* rows.
 SELECT * FROM [dbo].[EnumTable];
 ```
 
-You will see that the content of the row is following.
+You will see that the content of the row is the following.
 
+- Id = *1*
 - StringDirection = *East*
-- IntDirection = 4
+- IntDirection = *4*
 
 ### Query with Enumeration
+
+To query a record from the database, use the [Query](https://repodb.readthedocs.io/en/latest/pages/connection.html#query) operation.
+
+Please see the sample codes below.
 
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
@@ -134,8 +139,47 @@ using (var connection = new SqlConnection(ConnectionString))
 }
 ```
 
+The library will automatically map the *Enumeration* value based on the actual values from the database. It knows whether the type of the properties (or the fields) is on type *String* or *Int* (or convertible to each other).
+
+**Note**: To give you more insights, the library is using the *Enum.Parse()* method to parse the propery *Enumeration* value.
+
 ## Query Expression
+
+The type of *Enumeration* can be used to be a part of the *Query Expressions*. Either ways (ie: *Dynamics*, *Linq Expressions* or *QueryObjects*) can support it.
+
+Please see sample codes below.
+
+For *Linq Expression*:
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var result = connection.Query<EnumClass>(e => e.StringDirection == Direction.East);
+}
+```
+
+For *Dynamic*:
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var result = connection.Query<EnumClass>(new { StringDirection = Direction.East });
+}
+```
+
+For *QueryObject*:
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var result = connection.Query<EnumClass>(new QueryField("StringDirection", Direction.East));
+}
+```
 
 ## Enumeration Mappings
 
 We recommend that you visit our [Enumeration Mapping](https://github.com/mikependon/RepoDb/wiki/Advance-Field-and-Type-Mapping-Implementation#enumeration-mapping) section.
+
+--------
+
+**Voila! You have completed this tutorial.**
