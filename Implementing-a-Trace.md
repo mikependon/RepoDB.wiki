@@ -1,7 +1,3 @@
-## Pre-requisites
-
-Before you proceed with this tutorial, we suggest that you first visit our [Implementing a Repository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository) page if you have not read it yet.
-
 ## Introduction
 
 In this page, you will learn the following.
@@ -14,7 +10,9 @@ In this page, you will learn the following.
 
 The programming language we will be using is *C#*. Please have at least *Visual Studio 2017* installed in your machine.
 
-This is an *advance* topic, we expect that you already had experienced using the *RepoDb* library. We also expect that you already have created your own *Project/Solution* for this tutorial.
+We suggest that you first visit our [Implementing a Repository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository) page if you have not read it yet.
+
+This is an *advance* topic, we expect that you already had experienced using the *RepoDb* library.
 
 ## What is Trace?
 
@@ -226,6 +224,8 @@ Once the *InventoryTrace* object has been injected the way it is being injected 
 -------
 
 **Voila! You have completed this tutorial.**
+
+-------
 
 ## Related Topics
 
