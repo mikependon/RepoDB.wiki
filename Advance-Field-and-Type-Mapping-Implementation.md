@@ -92,6 +92,26 @@ var result = command.ExecuteScalar();
 
 ## Enumeration Mapping
 
+By default, the *enums* are automatically mapped by ADO.Net based on the type of the destination database field.
+
+Let us say, you have a field named *Direction* of type *NVARCHAR(32)* in the database and you created the *DbParameter* object as follows:
+
+```csharp
+var parameter = command.CreateParameter();
+parameter.Name = "@Direction";
+parameter.Value = Direction.East;
+command.Parameters.Add(parameter);
+command.ExecuteNonQuery();
+```
+
+The value will be saved as *String* of which literal *East*.
+
+However, if the database type of field *Direction* is *INT*, then the value will be saved as *Integer* (ie: 1, 2 or etc).
+
+### Forcing an Enum Type Mapping
+
+
+
 ## Conversion Type (Auto Mapping)
 
 ---------
