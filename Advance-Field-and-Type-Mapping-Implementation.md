@@ -222,9 +222,9 @@ To elaborate futher, let us say you have a column *RowGuid NVARCHAR(64)* that ho
 
 When you call the *Query* operation, the call will fail due to the fact that the column *RowGuid NVARCHAR(64)* is not covertible to *System.Guid*.
 
-In *RepoDb*, there is term called *ConversionType* in which it allows the developer to override this behavior.
+In *RepoDb*, there is a term called *ConversionType* in which it allows the developer to override the mapping behavior of ADO.Net.
 
-These behaviours can be applied on the following type conversions:
+These behaviors can be applied on the following type conversions:
 
 - *Strings* to *Numbers* (vice versa)
 - *Numbers* to *Decimals* (vice versa)
