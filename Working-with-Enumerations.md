@@ -180,6 +180,24 @@ using (var connection = new SqlConnection(ConnectionString))
 
 We recommend that you visit our [Enumeration Mapping](https://github.com/mikependon/RepoDb/wiki/Advance-Field-and-Type-Mapping-Implementation#enumeration-mapping) section.
 
+## Mapping Behaviors
+
+As explained in the previous sections, the mapping of the *Enumeration* varies on the *Type* of both Class Property or Table Field. Or, you can override it through *Field* or *Type* mapping.
+
+However, what will happen if the values that is residing in the database is not mappable to the *Enumeration* type values?
+
+Given with the *Direction* enumeration. The values are *East = 1*, *North = 2*, *South = 2* and *West = 4*.
+
+**Below are the possible unmapped scenarios.**
+- The column is of type (NVARCHAR) and the literal value in the database is not *East*, *North*, *South* or *West*.
+- The column is of type (INT) and the value in the database is not *1*, *2*, *3* or *4*.
+
+**Below are the implications.**
+- During *Query* operation, the operation Query will not find the desired record from the database.
+- During *Query* operation, an exception will be thrown if there are rows returned from the database; the value is not convertible.
+- During *Query* operation and if the type is *Int*, the operation will be succeeded. However, the value of the Class Property is not intact to the *Direction* enumeration.
+- During *Insert*, *Merge* and *Update* operations, the operation will be succeeded and will pass the *Enumeration* value from the *Client*.
+
 --------
 
 **Voila! You have completed this tutorial.**
