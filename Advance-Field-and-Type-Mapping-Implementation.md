@@ -92,7 +92,7 @@ var result = command.ExecuteScalar();
 
 ## Enumeration Mapping
 
-By default, the *enums* are automatically mapped by ADO.Net based on the type of the destination database field.
+By default, if you pass the *Enumeration* instance as the value of the *DbParameter* when saving to the database, the data type is automatically mapped by ADO.Net based on the database type of the destination database field.
 
 Let us say, you have a field named *Direction* of type *NVARCHAR(32)* in the database and you created the *DbParameter* object as follows:
 
@@ -104,13 +104,115 @@ command.Parameters.Add(parameter);
 command.ExecuteNonQuery();
 ```
 
-The value will be saved as *String* of which literal *East*.
+The value will be saved as *String* of which a literal string *East*.
 
 However, if the database type of field *Direction* is *INT*, then the value will be saved as *Integer* (ie: 1, 2 or etc).
 
-### Forcing an Enum Type Mapping
+### Mapping the Enumeration to specific Database Type
 
+RepoDb provides a feature to allow the mappings of the *Enumerations*. You can this both *Field* and *Enum Type* level.
 
+Let us say, you have the following table in the database.
+
+```
+CREATE TABLE [dbo].[Supplier]
+(
+	[Id] BIGINT IDENTITY(1,1) 
+	, [Name] NVARCHAR(128) NOT NULL
+	, [State] NVARCHAR(32) NULL,
+	, [DateInsertedUtc] DATETIME2(5) NOT NULL
+	, [DateModifiedUtc] DATETIME2(5) NOT NULL
+	, [ModifiedBy] NVARCHAR(64) NOT NULL
+	, CONSTRAINT [PK_Supplier] PRIMARY KEY CLUSTERED ([Id] ASC )
+)
+ON [PRIMARY];
+```
+
+And you have the following *Enum* and *Class*.
+
+```csharp
+public enum State
+{
+	NewYork = 1,
+	Chicago = 2,
+	Kansas = 3,
+	California = 4,
+	Washington = 5
+}
+
+public class Supplier
+{
+	public long Id { get; set; }
+	public string Name { get; set; }
+	public State State { get; set; }
+	public DateTime DateInsertedUtc { get; set; }
+	public DateTime DateModifiedUtc { get; set; }
+	public string ModifiedBy { get; set; }
+}
+```
+
+Then you call the *Insert* operation as follows.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var supplier = new Supplier
+	{
+		Name = "Anna Trujillo",
+		State = State.Washington,
+		DateInsertedUtc = DateTime.UtcNow,
+		DateModifiedUtc = DateTime.UtcNow,
+		ModifiedBy = "ClientApp"
+	};
+	var customer = connection.Insert<Supplier>(supplier);
+}
+```
+
+The actual value of the *State* field in the database table will be *Washington*.
+
+### Enum Field Mapping
+
+However, if you specify the *TypeMap* attribute in the *State* property of the *Supplier* class, then you can override this behavior. See sample code snippets below.
+
+```csharp
+public class Supplier
+{
+	public long Id { get; set; }
+	public string Name { get; set; }
+	[TypeMap(DbType.Int32)]
+	public State State { get; set; }
+	public DateTime DateInsertedUtc { get; set; }
+	public DateTime DateModifiedUtc { get; set; }
+	public string ModifiedBy { get; set; }
+}
+```
+
+And by calling the same *Insert* operation below.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var supplier = new Supplier
+	{
+		Name = "Anna Trujillo",
+		State = State.Washington,
+		DateInsertedUtc = DateTime.UtcNow,
+		DateModifiedUtc = DateTime.UtcNow,
+		ModifiedBy = "ClientApp"
+	};
+	var customer = connection.Insert<Supplier>(supplier);
+}
+```
+
+Would save a value of *5* in the database.
+
+### Enum Type Mapping
+
+On the other hand, the *Type Mapping* works exactly the same as in the previous section. The only difference is that you are targeting the specific type of the *Enumeration* as below.
+
+```csharp
+TypeMap.Map(typeof(State), DbType.Int32);
+```
 
 ## Conversion Type (Auto Mapping)
 
