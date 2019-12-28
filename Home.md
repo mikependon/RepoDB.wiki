@@ -37,19 +37,25 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 
 Below is the high-level diagram that shows how *RepoDb* library differs from the other *ORMs*.
 
-<img src="https://github.com/mikependon/RepoDb/blob/master/RepoDb.Raw/Images/Differences.PNG" height="360px" />
+<p align="center">
+	<img src="https://github.com/mikependon/RepoDb/blob/master/RepoDb.Raw/Images/Differences.PNG" height="360px" />
+</p>
 
 ## High-Level Architecture
 
 The diagram below shows the actual high-level architecture of RepoDb.
 
-<img src="https://raw.githubusercontent.com/mikependon/RepoDb/master/RepoDb.Raw/Images/HLA.PNG" height="480px" />
+<p align="center">
+	<img src="https://raw.githubusercontent.com/mikependon/RepoDb/master/RepoDb.Raw/Images/HLA.PNG" height="480px" />
+</p>
 
 ## Why it is fast and efficient?
 
 *RepoDb* has its own *compiler* and helper *cache-objects* that helps itself to become more *performant* and *efficient*. Through its own compiler, it is able to transform the actual raw data into a C# class object (vice versa) in a very *fast* manner. Through its helper cache-objects, it is able to *reuse* all *already-executed* and *already-extracted* contexts and objects that helps itself manage the consumption of the computer memory.
 
-<img src="https://github.com/mikependon/RepoDb/blob/master/RepoDb.Raw/Images/Layers.PNG" height="460px" />
+<p align="center">
+	<img src="https://github.com/mikependon/RepoDb/blob/master/RepoDb.Raw/Images/Layers.PNG" height="460px" />
+</p>
 
 ### Preparation
 
