@@ -4,9 +4,13 @@ In this page, we will explain to you why it is important to use the *ConnectionP
 
 ## What is Connection Persistency?
 
-In practical terms, it refers to the persistency of the database connection which would enable the developers to reuse the connection object until its lifespan is over (or the *Dispose* method has been called).
+Practically, it refers to the persistency of the database connection that has already been opened and used. It enable the developers to reuse the existing opened connection object until the *Close* (or the *Dispose*) method has been manually called.
 
-Usually, we tend to dispose the connection object after we used it. See sample code below.
+**Note**: You can reopen the connection object even it has been closed.
+
+We usually dispose the connection object right after we used it.
+
+Please See sample code below.
 
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
@@ -15,33 +19,35 @@ using (var connection = new SqlConnection(ConnectionString))
 }
 ```
 
-By using the `using` keyword, the connection object is automatically disposed right after the execution.
+**Note**: By using the `using` keyword, the connection object is automatically disposed right after the execution.
 
-In some cases, we tend not to dispose this connection object in order for us to maximize the performance and *behind-the-scene* helping the engine managing the *Connection Pools*.
+In some cases, we tend not to dispose the connection object as we would like to use it for further calls. Mostly, by doing this, our intention is to maximize the performance. But *behind-the-scene*, we are also helping the engine managing the database *connection pool*.
 
-In short, we declare the connection object as follows.
+In short, we declare the connection object to be accessible anywhere in the application.
 
 ```csharp
-var connection = new SqlConnection(ConnectionString))
+private static SqlConnection ActiveConnection = new SqlConnection(ConnectionString))
 ```
 
 And reusing it on any database related activity. Like for *Insert* operation.
 
 ```csharp
-var customers = connection.QueryAll<Customer>();
+var customers = ActiveConnection.QueryAll<Customer>();
 ```
 
 Or *Delete* operation.
 
 ```csharp
-var deletedRows = connection.Delete<Customer>(11911);
+var deletedRows = ActiveConnection.Delete<Customer>(11911);
 ```
 
 And any other calls.
 
+The best way to do this inside *RepoDb* library is to persist everything in a *Singleton Repository* object. You will learn more in the next sections.
+
 ## Repository Connection Persistency
 
-In *RepoDb*, the *ConnectionPersistency* is provided in order for the developer to enable the reusability of the connection object within the *Repository* object.
+In *RepoDb*, the *ConnectionPersistency* is provided in order for the developer to enable the re-usability of the connection object within the *Repository* object.
 
 **Below are the values:**
 - *PerCall* - a new connection is being created on every call of the repository operation.
@@ -49,7 +55,7 @@ In *RepoDb*, the *ConnectionPersistency* is provided in order for the developer 
 
 By default, the *PerCall* value is used.
 
-### Setting the Connection Persistency
+### Setting the ConnectionPersistency
 
 To set the connection persistency, simply pass the value in the constructor of the *Repository*.
 
@@ -75,7 +81,7 @@ public class CustomerRepository : BaseRepository<Customer, SqlConnection>
 }
 ```
 
-By doing this, all calls to the operations of the mentioned *Repositories* would only use a single connection.
+By doing this, all calls to the operations of the mentioned *Repositories* will use a single connection (with the same instance).
 
 **Note**: There is a method named *CreateConnection* that will allow the developer to create a new connection object. If the *ConnectionPersistency* has been set the *Instance*, then the same instance of connection object will be returned. Unless, the *force* argument will bet set to *True*.
 
@@ -89,7 +95,9 @@ For .NET Core service registration, you can do it like below.
 services.AddSingleton<CustomerRepository, ICustomerRepository>();
 ```
 
-For manual management, we prefer you customize your own *DbFactory* to handle it. See sample code snippets below.
+For manual management, we prefer you customize your own *DbFactory* to handle it.
+
+Please see sample code snippets below.
 
 ```csharp
 public static class DbFactory
