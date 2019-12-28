@@ -434,7 +434,7 @@ using (var connection = new SqlConnection(ConnectionString))
 
 ### ExpandoObject (as Dictionary) Parameters
 
-Below is a sample code to use the *ExpandoObject* as the parameters.
+Below is a sample code to use the *ExpandoObject (as Dictionary)* as the parameters.
 
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
@@ -459,7 +459,7 @@ using (var connection = new SqlConnection(ConnectionString))
 
 ### Dictionary Parameters
 
-Below is a sample code to use the *ExpandoObject* as the parameters.
+Below is a sample code to use the *Dictionary* as the parameters.
 
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
