@@ -37,7 +37,7 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 
 Below is the high-level diagram that shows how *RepoDb* library differs from the other *ORMs*.
 
-<img src="https://github.com/mikependon/RepoDb/blob/master/RepoDb.Raw/Images/Differences.PNG" height="420px" />
+<img src="https://github.com/mikependon/RepoDb/blob/master/RepoDb.Raw/Images/Differences.PNG" height="360px" />
 
 ## High-Level Architecture
 
