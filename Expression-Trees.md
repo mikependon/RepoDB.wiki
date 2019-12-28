@@ -182,6 +182,131 @@ using (var connection = new SqlConnection(ConnectionString))
 
 ## QueryObject Expressions
 
+This is the most *optimal* and most *performant* way of using an expression as it does not do any *Linq Expression Parsing* or *Object Properties Reflecting*. What it does is to skip both process and directly proceed with the actual SQL Statements transformation.
+
+As mentioned at the [list of operations](https://github.com/mikependon/RepoDb/wiki/Expression-Trees#list-of-operations) section, all operations are supported.
+
+A sample code below is querying a *Customer* record from the database.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var customer = connection.Query<Customer>(new QueryField("Id", 10045));
+}
+```
+
+Or, with *Operation.Equal* in between.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var customer = connection.Query<Customer>(new QueryField("Id", Operation.Equal, 10045));
+}
+```
+
+In which it executes this SQL.
+
+```
+SELECT [Id], [Name], ..., [ModifiedBy] FROM [Customer] WHERE ([Id] = 10045);
+```
+
+**You can do the same on the following operations.**
+
+- *NotEqual* as (*!=*)
+- *LessThan* as (*<*)
+- *GreaterThan* as (*>*)
+- *LessThanOrEqual* as (*<=*)
+- *GreaterThanOrEqual* as (*>=*)
+- *Like* as (*LIKE*)
+- *NotLike* as (*NOT LIKE*)
+
+### In and NotIn QueryObject
+
+For *In*, you can do it like this.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var ids = new [] { 10045, 11211, ..., 14100 }
+	var customer = connection.Query<Customer>(new QueryField("Id", Operation.In, ids));
+}
+```
+
+In which it executes this SQL.
+
+```
+SELECT [Id], [Name], ..., [ModifiedBy] FROM [Customer] WHERE ([Id] NOT IN (10045, 11211, ..., 14100 ));
+```
+
+And for *NotIn*, you can do it like this.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var ids = new [] { 10045, 11211, ..., 14100 }
+	var customer = connection.Query<Customer>(new QueryField("Id", Operation.NotIn, ids));
+}
+```
+
+In which it executes this SQL.
+
+```
+SELECT [Id], [Name], ..., [ModifiedBy] FROM [Customer] WHERE ([Id] NOT IN (10045, 11211, ..., 14100 ));
+```
+
+
+### Between and NotBetween QueryObject
+
+For *Between*, you can do it like this.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var dates = new [] { DateTime.UtcNow.Date.AddDays(-7), DateTime.UtcNow }
+	var customer = connection.Query<Customer>(new QueryField("DateInsertedUtc", Operation.Between, dates));
+}
+```
+
+In which it executes this SQL.
+
+```
+SELECT [Id], [Name], ..., [ModifiedBy] FROM [Customer] WHERE ([DateInsertedUtc] BETWEEN '2020-01-01 00:00:00.00000' AND '2020-01-07 12:00:00.00000'));
+```
+
+And for *NotBetween*, you can do it like this.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var dates = new [] { DateTime.UtcNow.Date.AddDays(-7), DateTime.UtcNow }
+	var customer = connection.Query<Customer>(new QueryField("DateInsertedUtc", Operation.NotBetween, dates));
+}
+```
+
+In which it executes this SQL.
+
+```
+SELECT [Id], [Name], ..., [ModifiedBy] FROM [Customer] WHERE ([DateInsertedUtc] NOT BETWEEN '2020-01-01 00:00:00.00000' AND '2020-01-07 12:00:00.00000'));
+```
+
+You can also do it with *Numbers*, not just *Dates*.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var idRange = new [] { 10000, 20000 }
+	var customer = connection.Query<Customer>(new QueryField("Id", Operation.Between, idRange));
+}
+```
+
+In which it executes this SQL.
+
+```
+SELECT [Id], [Name], ..., [ModifiedBy] FROM [Customer] WHERE ([Id] BETWEEN 10000 AND 20000));
+```
+
+**Note**: The maximum number of parameters (or array) is only 2. An exception will be thrown if the provided parameters (or array) is less or more.
+
 ---------
 
 **Voila! You have completed this tutorial!**
