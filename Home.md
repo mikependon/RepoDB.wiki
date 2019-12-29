@@ -33,18 +33,21 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 - Can work *without* the models; everything can be *dynamic*.
 - *Transmission* of the data between different RDBMS DB Providers will only take few lines of codes.
 
-## Learnings and other Topics
+## Learnings
 
 - [Getting started](https://github.com/mikependon/RepoDb/wiki/Getting-Started)
 - [Implementing a Repository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository)
-- [Making the Repositories Dependency-Injectable](https://github.com/mikependon/RepoDb/wiki/Making-the-Repositories-Dependency-Injectable)
+- [Working with Transactions](https://github.com/mikependon/RepoDb/wiki/Working-with-Transactions)
+- [Expression Trees](https://github.com/mikependon/RepoDb/wiki/Expression-Trees)
 - [Customizing a Cache](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache)
 - [Implementing a Trace](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Trace)
+
+## Practical Topics
+
+- [Making the Repositories Dependency-Injectable](https://github.com/mikependon/RepoDb/wiki/Making-the-Repositories-Dependency-Injectable)
 - [Extending the supports for specific DB Provider](https://github.com/mikependon/RepoDb/wiki/Extending-the-supports-for-specific-DB-Provider)
 - [Bulk-Operations vs Batch-Operations](https://github.com/mikependon/RepoDb/wiki/Batch-Operations-vs-Bulk-Operations)
 - [Multiple Resultsets via QueryMultiple and ExecuteQueryMultiple](https://github.com/mikependon/RepoDb/wiki/Multiple-Resultsets-via-QueryMultiple-and-ExecuteQueryMultiple)
-- [Working with Transactions](https://github.com/mikependon/RepoDb/wiki/Working-with-Transactions)
-- [Expression Trees](https://github.com/mikependon/RepoDb/wiki/Expression-Trees)
 - [Advance Field and Type Mapping Implementations](https://github.com/mikependon/RepoDb/wiki/Advance-Field-and-Type-Mapping-Implementation)
 - [The importance of Connection Persistency](https://github.com/mikependon/RepoDb/wiki/The-importance-of-Connection-Persistency)
 - [Working with Enumerations](https://github.com/mikependon/RepoDb/wiki/Working-with-Enumerations)
