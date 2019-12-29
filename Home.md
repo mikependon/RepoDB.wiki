@@ -1,6 +1,6 @@
 # RepoDb
 
-**RepoDb** is a *hybrid-ORM* library for .NET. It provides certain features of both micro-ORMs and macro-ORMs. It helps the developer to simplify the “switchover” of when to use the “basic” and “advance” operations during the development.
+***RepoDb*** is a *hybrid-ORM* library for .NET. It provides certain features of both micro-ORMs and macro-ORMs. It helps the developer to simplify the “switchover” of when to use the “basic” and “advance” operations during the development.
 
 All [*operations*](https://github.com/mikependon/RepoDb#operations) were implemented as extended methods of the *IDbConnection* object. Once you hold the opened-state of your database connection object, you can then do all things you would like to do with your database through those extended methods.
 
@@ -8,9 +8,11 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 
 ## How is it differed from Micro-ORM and Macro-ORM?
 
-*RepoDb* library is differed from other *micro-ORMs* and *macro-ORMs* in many ways. Below are some high-level differences.
+*RepoDb* library is differed from other *micro-ORMs* and *macro-ORMs* in many ways.
 
-### Features
+Below are some high-level differences.
+
+### For the Features
 
 - The *second-layer cache* has been introduced; can be customized.
 - The *tracing* has been introduced; can be customized.
@@ -25,7 +27,8 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 - The *asynchronous* operations are present in all operations.
 - The equivalent *table-based* operations are present for most operations.
 
-### Usability
+### For the Usability
+
 - *Easy* installation, only takes few seconds.
 - No controlled layer like *DbContext*, those make the developers *speed-up the usage* right after the installation.
 - Calls to *Query* and *ExecuteQuery* method is just a *dot-notation* away. *This refers to how easy it is to switch from basic and advance operations.*
