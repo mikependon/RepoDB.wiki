@@ -2,7 +2,7 @@
 
 ***RepoDb*** is a *hybrid-ORM* library for .NET. It provides certain features of both micro-ORMs and macro-ORMs. It helps the developer to simplify the “switchover” of when to use the “basic” and “advance” operations during the development.
 
-All [*operations*](https://github.com/mikependon/RepoDb#operations) were implemented as extended methods of the *IDbConnection* object. Once you hold the opened-state of your database connection object, you can then do all things you would like to do with your database through those extended methods.
+All [*operations*](https://github.com/mikependon/RepoDb#operations) were implemented as an extended methods of the *IDbConnection* object. Once you hold the opened-state of your database connection object, you can then do all things you would like to do with your database through those extended methods.
 
 For full library documentation, please click [here](https://repodb.readthedocs.io/en/latest/).
 
