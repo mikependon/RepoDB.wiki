@@ -54,6 +54,25 @@ Below are some of the high-level differences.
 - [The importance of Connection Persistency](https://github.com/mikependon/RepoDb/wiki/The-importance-of-Connection-Persistency)
 - [Working with Enumerations](https://github.com/mikependon/RepoDb/wiki/Working-with-Enumerations)
 
+## Links and Resources
+
+- [GitHub Repository](https://github.com/mikependon/RepoDb)
+
+	- [RepoDb](https://github.com/mikependon/RepoDb/tree/master/RepoDb) - stopped!
+	- [RepoDb.Core](https://github.com/mikependon/RepoDb/tree/master/RepoDb.Core)
+	- [RepoDb.SqLite](https://github.com/mikependon/RepoDb/tree/master/RepoDb.SqLite)
+	- [RepoDb.MySql](https://github.com/mikependon/RepoDb/tree/master/RepoDb.MySql)
+	- [RepoDb.PostgreSql](https://github.com/mikependon/RepoDb/tree/master/RepoDb.PostgreSql)
+
+- [Documentation](https://repodb.readthedocs.io/en/latest/) - mostly API usage.
+
+- [Nuget Package](https://www.nuget.org/packages/RepoDb)
+
+	- [RepoDb](https://www.nuget.org/packages/RepoDb)
+	- [RepoDb.SqLite](https://www.nuget.org/packages/RepoDb.SqLite)
+	- [RepoDb.MySql](https://www.nuget.org/packages/RepoDb.MySql)
+	- [RepoDb.PostgreSql](https://www.nuget.org/packages/RepoDb.PostgreSql)
+
 ## Frequently Asked Questions
 
 #### How is it differed from Dapper?
@@ -75,22 +94,3 @@ Below are some of the high-level differences.
 #### How do we generate the models?
 
 > *RepoDb* does not support models generation. You as a developer would create your own models. However, we are happy if anyone from the community could do this for us and make it as a *standard* tool models generator for *RepoDb*. Please do not hesitate to contact [us](https://repodb.readthedocs.io/en/latest/pages/contact.html) if you are interested.
-
-## Links and Resources
-
-- [GitHub Repository](https://github.com/mikependon/RepoDb)
-
-	- [RepoDb](https://github.com/mikependon/RepoDb/tree/master/RepoDb) - stopped!
-	- [RepoDb.Core](https://github.com/mikependon/RepoDb/tree/master/RepoDb.Core)
-	- [RepoDb.SqLite](https://github.com/mikependon/RepoDb/tree/master/RepoDb.SqLite)
-	- [RepoDb.MySql](https://github.com/mikependon/RepoDb/tree/master/RepoDb.MySql)
-	- [RepoDb.PostgreSql](https://github.com/mikependon/RepoDb/tree/master/RepoDb.PostgreSql)
-
-- [Documentation](https://repodb.readthedocs.io/en/latest/) - mostly API usage.
-
-- [Nuget Package](https://www.nuget.org/packages/RepoDb)
-
-	- [RepoDb](https://www.nuget.org/packages/RepoDb)
-	- [RepoDb.SqLite](https://www.nuget.org/packages/RepoDb.SqLite)
-	- [RepoDb.MySql](https://www.nuget.org/packages/RepoDb.MySql)
-	- [RepoDb.PostgreSql](https://www.nuget.org/packages/RepoDb.PostgreSql)
