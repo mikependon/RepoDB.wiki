@@ -56,25 +56,27 @@ Below are some of the high-level differences.
 
 ## Frequently Asked Questions
 
-- **How is it differed from Dapper?**
+#### How is it differed from Dapper?
 
-	Please visit our [RepoDb vs Dapper](https://github.com/mikependon/RepoDb/blob/master/RepoDb.Docs/RepoDb%20vs%20Dapper.md) page for further details.
+> Please visit our [RepoDb vs Dapper](https://github.com/mikependon/RepoDb/blob/master/RepoDb.Docs/RepoDb%20vs%20Dapper.md) page for further details.
 
-- **Will you support IQueryable?**
+#### Will you support IQueryable?
 
-	**Maybe!** *RepoDb* is implemented as an extended methods of *IDbConnection* object and has not considered the *IQueryable* at the beginning. Introducing the support to *IQueryable* would require a massive amount of *Architectural* revisits and more *Unit Tests* and *Integration Tests*. We found it not practical as of the moment to support this. But, probably we will support this in the years ahead.
+> **Maybe!** *RepoDb* is implemented as an extended methods of *IDbConnection* object and has not considered the *IQueryable* at the beginning. Introducing the support to *IQueryable* would require a massive amount of *Architectural* revisits and more *Unit Tests* and *Integration Tests*. We found it not practical as of the moment to support this. But, probably we will support this in the years ahead.
 
-- **Will you support Join Operations?**
+#### Will you support Join Operations?
 
-	**Yes!** We will support this. Currently *(as of December 2019)*, the author is now starting gathering some inputs from the direct users and opening a poll survey from the communities through [this](https://github.com/mikependon/RepoDb/issues/355). We ask you to provide yours until this survey ends (for the next few months).
+> **Yes!** We will support this. Currently *(as of December 2019)*, the author is now starting gathering some inputs from the direct users and opening a poll survey from the communities through [this](https://github.com/mikependon/RepoDb/issues/355). We ask you to provide yours until this survey ends (for the next few months).
 
-- **Which databases are you supporting?**
+#### Which databases are you supporting?
 
-	It is apparent to support the *SqlServer*, *SqLite*, *MySql* and *PostgreSql*. We are still in discussion whether to support the other RDBMS data providers.
+> It is apparent to support the *SqlServer*, *SqLite*, *MySql* and *PostgreSql*. We are still in discussion whether to support the other RDBMS data providers.
 
-- **How do we generate the models?**
+#### How do we generate the models?
 
-	*RepoDb* does not support models generation. You as a developer would create your own models. However, we are happy if anyone from the community could do this for us and make it as a *standard* tool models generator for *RepoDb*. Please contact [us](https://repodb.readthedocs.io/en/latest/pages/contact.html) if you are interested.
+> *RepoDb* does not support models generation. You as a developer would create your own models. However, we are happy if anyone from the community could do this for us and make it as a *standard* tool models generator for *RepoDb*.
+
+**Note**: Please contact [us](https://repodb.readthedocs.io/en/latest/pages/contact.html) if you are interested.
 
 ## Links and Resources
 
