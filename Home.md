@@ -81,7 +81,7 @@ Below are some of the high-level differences.
 
 #### Will you support IQueryable?
 
-> *Maybe!* All operations are implemented as an extended methods of *IDbConnection* object and has not considered the *IQueryable* at the beginning. Introducing the support to *IQueryable* would require a *massive* amount of *Architectural* revisits and more *Unit Tests* and *Integration Tests* to write. We find it not practical to support this as of the moment. But, probably we will support this in the years ahead.
+> *Maybe!* All operations are implemented as an extended methods of *IDbConnection* object and has not considered the *IQueryable* at the beginning. Introducing the support to *IQueryable* would require a *massive* amount of *Architectural* revisits and more *Unit Tests* and *Integration Tests* to write. We find it not practical to support this as of the moment. But, probably we will support this in the years ahead. The support to this could be a completely separate extension library. Stay tuned!
 
 #### Will you support Join Operations?
 
