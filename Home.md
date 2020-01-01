@@ -12,7 +12,16 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 
 Below are some of the high-level differences.
 
-### Features
+### Usability and Benefits
+
+- *Easy* installation, only takes few seconds.
+- No controlled layer like *DbContext*, those make the developers *speed-up the usage* right after the installation.
+- Calls to *Query* and *ExecuteQuery* method is just a *dot-notation* away. *This refers to how easy it is to switch from basic and advance operations.*
+- Repository implementation becomes more *simpler* by leveraging the built-in repositories.
+- Can work *without* the models; everything can be *dynamics*.
+- *Transmission* of the data between the different RDBMS DB Providers will only take few lines of codes.
+
+### Features and Capabilities
 
 - The *second-layer cache* has been introduced; can be customized.
 - The *tracing* has been introduced; can be customized.
@@ -25,15 +34,6 @@ Below are some of the high-level differences.
 - The *hints* were introduced for fetched-operations.
 - The *asynchronous* operations are present in all operations.
 - The equivalent *table-based* operations are present for most operations.
-
-### Usabilities
-
-- *Easy* installation, only takes few seconds.
-- No controlled layer like *DbContext*, those make the developers *speed-up the usage* right after the installation.
-- Calls to *Query* and *ExecuteQuery* method is just a *dot-notation* away. *This refers to how easy it is to switch from basic and advance operations.*
-- Repository implementation becomes more *simpler* by leveraging the built-in repositories.
-- Can work *without* the models; everything can be *dynamics*.
-- *Transmission* of the data between the different RDBMS DB Providers will only take few lines of codes.
 
 ## Learnings
 
