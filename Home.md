@@ -12,7 +12,7 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 
 Below are some of the high-level differences.
 
-### Usability and Benefits
+### Usabilities and Benefits
 
 - *Easy* installation, only takes few seconds.
 - No controlled layer like *DbContext*, those make the developers *speed-up the usage* right after the installation.
