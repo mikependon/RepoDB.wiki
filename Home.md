@@ -19,6 +19,7 @@ Below are some of the high-level differences.
 - Calls to *Query* and *ExecuteQuery* method is just a *dot-notation* away. *This refers to how easy it is to switch from basic and advance operations.*
 - Repository implementation becomes more *simpler* by leveraging the built-in repositories.
 - Can work *without* the models; everything can be *dynamics*.
+- Ease of pain when working with *large* data sets.
 - *Transmission* of the data between the different RDBMS DB Providers will only take few lines of codes.
 
 ### Features and Capabilities
@@ -56,7 +57,7 @@ Below are some of the high-level differences.
 
 ## Links and Resources
 
-- [GitHub Repository](https://github.com/mikependon/RepoDb)
+- [GitHub Repository](https://github.com/mikependon/RepoDb) - the links towards the GitHub pages.
 
 	- [RepoDb](https://github.com/mikependon/RepoDb/tree/master/RepoDb) - stopped!
 	- [RepoDb.Core](https://github.com/mikependon/RepoDb/tree/master/RepoDb.Core)
@@ -64,9 +65,9 @@ Below are some of the high-level differences.
 	- [RepoDb.MySql](https://github.com/mikependon/RepoDb/tree/master/RepoDb.MySql)
 	- [RepoDb.PostgreSql](https://github.com/mikependon/RepoDb/tree/master/RepoDb.PostgreSql)
 
-- [Documentation](https://repodb.readthedocs.io/en/latest/) - mostly API usage.
+- [Documentation](https://repodb.readthedocs.io/en/latest/) - mostly API usage from *ReadTheDocs*.
 
-- [Nuget Package](https://www.nuget.org/packages/RepoDb)
+- [Nuget Package](https://www.nuget.org/packages/RepoDb) - the links towards the packages.
 
 	- [RepoDb](https://www.nuget.org/packages/RepoDb)
 	- [RepoDb.SqLite](https://www.nuget.org/packages/RepoDb.SqLite)
