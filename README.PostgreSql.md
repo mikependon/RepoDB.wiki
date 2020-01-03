@@ -99,4 +99,4 @@ using (var connection = new NpgsqlConnection(ConnectionString))
 }
 ```
 
-Learn more from our [reference implementations](https://github.com/mikependon/RepoDb/blob/master/RepoDb.Docs/Reference%20Implementations.md) page.
+To learn more, please visit our [reference implementations](https://github.com/mikependon/RepoDb/blob/master/RepoDb.Docs/Reference%20Implementations.md) page.
