@@ -15,12 +15,13 @@ Below are some of the high-level differences.
 ### Usabilities and Benefits
 
 - *Easy* installation, only takes few seconds.
-- No controlled layer like *DbContext*, those make the developers *speed-up the usage* right after the installation.
-- Calls to *Query* and *ExecuteQuery* method is just a *dot-notation* away. *This refers to how easy it is to switch from basic and advance operations.*
-- Repository implementation becomes more *simpler* by leveraging the built-in repositories.
+- No controlled layer like *DbContext*, those make the developers *speed-up* the usability.
+- Calls to *Fluent* and *Raw-SQL* methods is just a *dot* away.
+- *Repository* implementation becomes more *simpler* by leveraging the built-in repositories.
 - Can work *without* the models; everything can be *dynamics*.
 - Ease of pain when working with *large* data sets.
-- *Transmission* of the data between the different RDBMS DB Providers will only take few lines of codes.
+- Minimizes the round trips with *2nd-Layer cache*.
+- *Transmission* of data from *different* RDBMS DB Providers only take few lines of codes.
 
 ### Features and Capabilities
 
