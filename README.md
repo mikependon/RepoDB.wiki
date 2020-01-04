@@ -55,7 +55,7 @@ We would like to build a healthy and active community that would help fellow .NE
 - [Twitter](https://twitter.com/search?q=%23repodb) - for the latest news.
 - [Gitter Chat](https://gitter.im/RepoDb/community) - for direct and live Q&A.
 
-Any help from the community will be highly appreciated as it really helps us eliminate our full-efforts. 
+> Any help from the community will be highly appreciated as it really helps us eliminate our full-efforts. 
 
 ## Contributions
 
@@ -73,7 +73,7 @@ Your biggest contribution is to be active in our collaborations and to share thi
 
 The pull-requests must be done on the following code-lines.
 
-- [RepoDb.Core](https://github.com/mikependon/RepoDb/tree/master/RepoDb.Core) - for SQL Server support and core implementations.
+- [RepoDb.Core](https://github.com/mikependon/RepoDb/tree/master/RepoDb.Core) - for the Core and SqlServer implementations.
 - [RepoDb.SqLite](https://github.com/mikependon/RepoDb/tree/master/RepoDb.SqLite) - for SqLite implementations.
 - [RepoDb.MySql](https://github.com/mikependon/RepoDb/tree/master/RepoDb.MySql) - for MySql implementations.
 - [RepoDb.PostgreSql](https://github.com/mikependon/RepoDb/tree/master/RepoDb.PostgreSql) - for PostgreSql implementations.
