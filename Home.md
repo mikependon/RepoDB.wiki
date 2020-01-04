@@ -1,8 +1,8 @@
 # RepoDb
 
-***RepoDb*** is a *hybrid-ORM* library for .NET. It provides certain features of both micro-ORMs and macro-ORMs. It helps the developer to simplify the “switchover” of when to use the “basic” and “advance” operations during the development.
+RepoDb is an ORM that bridge the gaps between micro-ORMs and macro-ORMs. It helps the developer to simplify the switch-over of when to use the “basic” and “advance” operations during the development.
 
-All [*operations*](https://github.com/mikependon/RepoDb#operations) were implemented as an extended methods of the *IDbConnection* object. Once you hold the opened-state of your database connection object, you can then do all the activities you would like to do with your database through those extended methods.
+Basically, all [operations](https://github.com/mikependon/RepoDb#operations) were implemented as an extended methods of the *IDbConnection* object. As long as the database connection is open, the developers can do all the activities towards the database.
 
 For full library documentation, please click [here](https://repodb.readthedocs.io/en/latest/).
 
@@ -14,9 +14,9 @@ Below are some of the high-level differences.
 
 ### Usabilities and Benefits
 
-- *Easy* installation, only takes few seconds.
+- *Easy* installation! It only takes few seconds and can then be used right-away.
 - No controlled layer like *DbContext*, those make the developers *speed-up* the usability.
-- Calls to *Fluent* and *Raw-SQL* methods is just a *dot* away.
+- Calls to *Fluent* and *Raw-SQL* method is just a *dot* away.
 - *Repository* implementation becomes more *simpler* by leveraging the built-in repositories.
 - Can work *without* the models; everything can be *dynamics*.
 - Ease of pain when working with *large* data sets.
@@ -77,22 +77,23 @@ Below are some of the high-level differences.
 
 ## Frequently Asked Questions
 
-#### How is it differed from Dapper?
+- How is it differed from Dapper?
 
-> Please visit our [RepoDb vs Dapper](https://github.com/mikependon/RepoDb/blob/master/RepoDb.Docs/RepoDb%20vs%20Dapper.md) page for further details.
+	Please visit our [RepoDb vs Dapper](https://github.com/mikependon/RepoDb/blob/master/RepoDb.Docs/RepoDb%20vs%20Dapper.md) page for further details.
 
-#### Will you support IQueryable?
+- Will you support IQueryable?
 
-> *Maybe!* All operations are implemented as an extended methods of *IDbConnection* object and has not considered the *IQueryable* at the beginning. Introducing the support to *IQueryable* would require a *massive* amount of *Architectural* revisits and more *Unit Tests* and *Integration Tests* to write. We find it not practical to support this as of the moment. But, probably we will support this in the years ahead. The support to this could be a completely separate extension library. Stay tuned!
+	*Maybe!* All operations are implemented as an extended methods of *IDbConnection* object and has not considered the *IQueryable* at the beginning. We find it not practical to support this as of the moment. But, probably we will support this in the years ahead.
 
-#### Will you support Join Operations?
+- Will you support Join Operations?
 
-> *Yes!* We will support this. Currently *(as of December 2019)*, the author is now starting gathering some inputs from the direct users and opening a poll survey from the communities through [this](https://github.com/mikependon/RepoDb/issues/355). We ask you to provide yours until this survey ends (for the next few months).
+	*Yes!* We will support this. This is coming soon. Stay tuned!
 
-#### Which databases are/will you fully-supporting?
+- Which databases are/will you fully-supporting?
 
-> We will be fully-supporting the *SqlServer*, *SqLite*, *MySql* and *PostgreSql* databases. We are still in a discussion whether to support the other RDBMS data providers.
+	We will be fully-supporting the *SqlServer*, *SqLite*, *MySql* and *PostgreSql* databases. We are still in a discussion whether to support the other RDBMS data providers.
 
-#### How do we generate the models?
+- How do we generate the models?
 
-> *RepoDb* does not support models generation. You as a developer would create your own models. However, we are happy if anyone from the community could do this for us and make it as a *standard* tool models generator for *RepoDb*. Please do not hesitate to contact [us](https://repodb.readthedocs.io/en/latest/pages/contact.html) if you are interested.
+	*RepoDb* does not support models generation. You as a developer would create your own models. However, we are happy if anyone from the community could do this for us and make it as a *standard* tool models generator for *RepoDb*. Please do not hesitate to contact [us](https://repodb.readthedocs.io/en/latest/pages/contact.html) if you are interested.
+
