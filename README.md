@@ -40,6 +40,27 @@ This refers to “how well-managed” RepoDb uses the computer memory when manip
 
 > RepoDb caches the “already-extracted” object properties, mappings and SQL statements and reusing them throughout the process of transformations and executions. It helps eliminate the creation of unnecessary objects that leads to a low memory consumption.
 
+## Scenarios and Use Cases
+
+Below are the important scenarios and use cases RepoDb is addressing.
+
+### We used a micro-ORM
+
+If the *performance* is a big factor. The drawback is that, we are always required to write raw-SQLs. RepoDb solves this drawback by having a *very-fast* and *efficient* fluent methods.
+
+> In addition, it can do all the things what a micro-ORM usually do.
+
+### We used macro-ORM
+
+If the *feature* is a big factor.
+
+**The drawbacks are:**
+- Slow in performance.
+- Inefficient memory management.
+- Difficult to setup.
+
+RepoDb has the necessary operations from the macro-ORMs, enough for the developers do do what they usually do with macro-ORMs (ie: *Fluent Calls*, *Batch Operations* and *Type-Field Mappings*). The operations' performance and efficiency is identical to micro-ORMs.
+
 ## Community
 
 RepoDb is rapidly expanding its capabilities and features to become the main-stream hybrid-ORM for .NET. Though it is *not* a macro-ORM, it really requires significant amount of time and effort to maintain.
