@@ -37,15 +37,6 @@ Below are some of the high-level differences.
 - The *asynchronous* operations are present in all operations.
 - The equivalent *table-based* operations are present for most operations.
 
-## Learnings
-
-- [Getting started](https://github.com/mikependon/RepoDb/wiki/Getting-Started)
-- [Implementing a Repository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository)
-- [Working with Transactions](https://github.com/mikependon/RepoDb/wiki/Working-with-Transactions)
-- [Expression Trees](https://github.com/mikependon/RepoDb/wiki/Expression-Trees)
-- [Customizing a Cache](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache)
-- [Implementing a Trace](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Trace)
-
 ## Scenarios and Use Cases
 
 Below are the important scenarios and use cases RepoDb is addressing.
@@ -68,6 +59,15 @@ If the *feature* is a big factor.
 RepoDb has the necessary operations from the macro-ORMs, enough for the developers do do what they usually do with macro-ORMs (ie: *Fluent Calls*, *Batch Operations* and *Type-Field Mappings*). The operations' performance and efficiency is identical to micro-ORMs.
 
 > In addition, some special features were introduced (ie: *Bulk Operations*, *Trace*, *2nd-Layer Cache*) which are very useful in micro-development.
+
+## Learnings
+
+- [Getting started](https://github.com/mikependon/RepoDb/wiki/Getting-Started)
+- [Implementing a Repository](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Repository)
+- [Working with Transactions](https://github.com/mikependon/RepoDb/wiki/Working-with-Transactions)
+- [Expression Trees](https://github.com/mikependon/RepoDb/wiki/Expression-Trees)
+- [Customizing a Cache](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache)
+- [Implementing a Trace](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Trace)
 
 ## Practical Topics
 
