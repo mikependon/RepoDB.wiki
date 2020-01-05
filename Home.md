@@ -61,9 +61,9 @@ RepoDb has the necessary operations from the macro-ORMs, enough for the develope
 
 ## Naming
 
-RepoDb stands as *Repository* + *Database*. The author has found this name as the initial intention of this library is to fix the common problem in the repository layer when using a micro-ORM.
+RepoDb stands as *Repository* + *Database*. The author has found this name as the *initial* intention of this library is to fix the common problem in the repository layer when using a micro-ORM.
 
-It was founded *March 2018*.
+It was founded March 2018.
 
 ## Learnings
 
