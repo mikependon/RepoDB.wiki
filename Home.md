@@ -59,6 +59,12 @@ RepoDb has the necessary operations from the macro-ORMs, enough for the develope
 
 > In addition, some special features were introduced (ie: *StatementBuilder*, *Bulk Operations*, *Trace*, *2nd-Layer Cache*) which are very useful in micro-development.
 
+## Naming
+
+RepoDb stands as *Repository* + *Database*. The author has found this name as the initial intention of this library is to fix the common problem in the repository layer when using a micro-ORM.
+
+It was founded *March 2018*.
+
 ## Learnings
 
 - [Getting started](https://github.com/mikependon/RepoDb/wiki/Getting-Started)
