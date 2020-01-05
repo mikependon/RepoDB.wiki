@@ -55,13 +55,14 @@ If the *performance* is a big factor. The drawback is that, we are always requir
 If the *feature* is a big factor.
 
 **The drawbacks are:**
+- Difficult to setup at the beginning.
 - Slow in performance.
 - Inefficient memory management.
-- Difficult to setup.
+- Uncontrollable SQL generations.
 
-RepoDb has the necessary operations from the macro-ORMs, enough for the developers do do what they usually do with macro-ORMs (ie: *Fluent Calls*, *Batch Operations* and *Type-Field Mappings*). The operations' performance and efficiency is identical to micro-ORMs.
+RepoDb has the necessary operations from the macro-ORMs, enough for the developers do do what they usually do with macro-ORMs (ie: *Fluent Calls*, *Batch Operations* and *Type-Field Mappings*). The operations' performance and efficiency is identical to micro-ORMs. It can be used right-away after the installation.
 
-> In addition, some special features were introduced (ie: *Bulk Operations*, *Trace*, *2nd-Layer Cache*) which are very useful in micro-development.
+> In addition, some special features were introduced (ie: *StatementBuilder*, *Bulk Operations*, *Trace*, *2nd-Layer Cache*) which are very useful in micro-development.
 
 ## Community
 
