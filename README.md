@@ -44,13 +44,13 @@ This refers to “how well-managed” RepoDb uses the computer memory when manip
 
 Below are the important scenarios and use cases RepoDb is addressing.
 
-### We used a micro-ORM
+### We usually used a micro-ORM
 
 If the *performance* is a big factor. The drawback is that, we are always required to write raw-SQLs. RepoDb solves this drawback by having a *very-fast* and *efficient* fluent methods.
 
 > In addition, it can do all the things what a micro-ORM usually do.
 
-### We used macro-ORM
+### We usually used a macro-ORM
 
 If the *feature* is a big factor.
 
@@ -60,6 +60,8 @@ If the *feature* is a big factor.
 - Difficult to setup.
 
 RepoDb has the necessary operations from the macro-ORMs, enough for the developers do do what they usually do with macro-ORMs (ie: *Fluent Calls*, *Batch Operations* and *Type-Field Mappings*). The operations' performance and efficiency is identical to micro-ORMs.
+
+> In addition, some special features were introduced (ie: *Bulk Operations*, *Trace*, *2nd-Layer Cache*) which are very useful in micro-development.
 
 ## Community
 
