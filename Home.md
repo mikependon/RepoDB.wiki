@@ -41,17 +41,15 @@ Below are some of the high-level differences.
 
 Below are the important scenarios and use cases RepoDb is addressing.
 
-### We usually used a micro-ORM
+#### We usually used a micro-ORM
 
 If the *performance* is a big factor. The drawback is that, we are always required to write raw-SQLs. RepoDb solves this drawback by having a *very-fast* and *efficient* fluent methods.
 
 > In addition, it can do all the things what a micro-ORM usually do.
 
-### We usually used a macro-ORM
+#### We usually used a macro-ORM
 
-If the *feature* is a big factor.
-
-**The drawbacks are:**
+If the *feature* is a big factor. The drawbacks are:
 - Difficult to setup at the beginning.
 - Slow in performance.
 - Inefficient memory management.
