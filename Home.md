@@ -61,9 +61,17 @@ RepoDb has the necessary operations from the macro-ORMs, enough for the develope
 
 ## Naming
 
-RepoDb stands as *Repository* + *Database*. The author has found this name as the *initial* intention of this library is to fix the common problem in the repository layer when using a micro-ORM.
+RepoDb stands as *Repository* + *Database*. The author has founded this name as the *initial* intention of the library is to address the common problems in the repository layer when using a micro-ORM.
 
-It was founded March 2018.
+**It was founded March 2018!**
+
+A close friend has challenged me about the naming as it seems to be on the layer of No-SQL databases like *MongoDB*, *RavenDB* and *MariaDB* (and so the community). But, for us (or me as an author), it is a cool name!
+
+I have choosen *RepoDb* over:
+- *Kwery* - an colloquial name of query.
+- *Xedni* - an opposite direction of index.
+- *GuavaORM* - just a cool name.
+- *Apollo* - my favorite GOD in Yu-gi-oh (Wing Dragon of Apollo).
 
 ## Learnings
 
