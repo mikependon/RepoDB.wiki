@@ -81,7 +81,7 @@ The namespaces of the classes must be the following.
 
 A *database setting* is an object that defines the specific setting we used for the target data provider. In this tutorial, all settings we need for *SqLite* must be set on this object.
 
-The naming must be *DbProvider* + *DbSetting* (ie: *SqLiteDbSetting*). In addition, the implementation must be *internal*.
+The naming must be *DbProvider* + *DbSetting* (ie: *SqLiteDbSetting*). In addition, the implementation must be *internal*.  The class must be residing inside the *DbSettings* folder.
 
 #### IDbSetting
 
@@ -188,6 +188,8 @@ Please visit this [link](https://github.com/mikependon/RepoDb/blob/master/RepoDb
 
 The resolvers are the classes that are being used to resolve certains conversion needed when composing a SQL statements.
 
+The naming to these objects must be *Action* + *Resolver*. Let us say, the purpose is to convert the type DB type name to .NET CLR type, then the candidate name would be *DbTypeNameToClientTypeResolver*. The classese must be residing inside the *Resolvers* folder.
+
 Let us say, we need to make a conversion on a column [Id] to become a type of [INT].
 - In *SqlServer*, we do it like this *COVERT(INT, [Id])*.
 - In *SqLite*, we should do it like this *CAST([Id] AS INT)*.
@@ -258,7 +260,7 @@ To be more practical, when you call the `QueryAll<Customer>()` operation, a SQL 
 SELECT [Id], [Name], [Address] FROM [Customer];
 ```
 
-The naming to this object must be *DbProvider* + *StatementBuiler* (ie: *SqLiteStatementBuiler*). In addition, the implementation must be internal.
+The naming to this object must be *DbProvider* + *StatementBuiler* (ie: *SqLiteStatementBuiler*). In addition, the implementation must be internal. The class must be residing inside the *StatementBuilders* folder.
 
 ### IStatementBuilder
 
@@ -268,7 +270,7 @@ After implementing this, various methods methods must be implemented.
 
 > We recommend that you inherit the *BaseStatementBuilder* class when you are implementing your own customized statement builder.
 
-## BaseStatementBuilder
+### BaseStatementBuilder
 
 This is the base class of all statement builder objects. We recommend that you inherit this class when implementing your own customizes statement builder
 
@@ -359,9 +361,58 @@ You can do the same overriding implementation on the other virtual methods.
 
 ## Creating a library bootstrapper
 
-- Why we need a bootstrapper?
-- Make a SqLiteStatementBuilder class.
-- Make a sample calls.
+A bootstrapper is static class object that is being used to initialize all the activities needed in order for the extended library to work.
+
+**Basically, it does the following.**
+- Registration of database setting.
+- Registration of database helper.
+- Registration of statement builder.
+
+The naming to these class must be *DbProvider* + *Bootstrap* (ie: *SqLiteBoostrap*). In addition, the class must be implemented with *public static* access modifiers. The class must be residing just under the *solution* level.
+
+> This class must be called only once by the library consumers.
+
+### Implementation of a boostrapper
+
+Below is the sample code that implements the bootstrapper class.
+
+```csharp
+public static class SqLiteBootstrap
+{
+	/// <summary>
+	/// Gets the value indicating whether the initialization is completed.
+	/// </summary>
+	public static bool Initialized { get; private set; }
+
+	/// <summary>
+	/// Initializes all necessary settings for SqLite.
+	/// </summary>
+	public static void Initialize()
+	{
+		// Skip if already initialized
+		if (Initialized == true)
+		{
+			return;
+		}
+
+		// Map the DbSetting
+		DbSettingMapper.Add(typeof(SQLiteConnection), new SqLiteDbSetting(), true);
+
+		// Map the DbHelper
+		DbHelperMapper.Add(typeof(SQLiteConnection), new SqLiteDbHelper(), true);
+
+		// Map the Statement Builder
+		StatementBuilderMapper.Add(typeof(SQLiteConnection), new SqLiteStatementBuilder(), true);
+
+		// Set the flag
+		Initialized = true;
+	}
+}
+```
+
+Basically, it is only registering necessary components in order for the library to work.
+
+Please visit this [page](https://github.com/mikependon/RepoDb/blob/master/RepoDb.SqLite/RepoDb.SqLite/SqLiteBootstrap.cs) for the actual implementation.
 
 --------
 
