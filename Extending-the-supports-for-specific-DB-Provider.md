@@ -68,10 +68,10 @@ The folder *RepoDb.SqLite.UnitTests* and *RepoDb.SqLite.IntegrationTests* must b
 
 The namespaces of the classes must be the following.
 
-- All classes that reside inside the *DbHelpers* folder must be *RepoDb.DbHelpers*.
-- All classes that reside inside the *DbSettings* folder must be *RepoDb.DbSettings*.
-- All classes that reside inside the *Resolvers* folder must be *RepoDb.Resolvers*.
-- All classes that reside inside the *StatementBuilders* folder must be *RepoDb.StatementBuilders*.
+- All classes that is residing inside the *DbHelpers* folder must have a namespace of *RepoDb.DbHelpers*.
+- All classes that is residing inside the *DbSettings* folder must have a namespace of *RepoDb.DbSettings*.
+- All classes that is residing inside the *Resolvers* folder must have a namespace of *RepoDb.Resolvers*.
+- All classes that is residing inside the *StatementBuilders* folder must have a namespace of *RepoDb.StatementBuilders*.
 
 > They should not be prefixed with *RepoDb.SqLite.FolderName*.
 
@@ -79,14 +79,17 @@ The namespaces of the classes must be the following.
 
 A *database setting* is an object that defines the specific setting we used for the target data provider. In this tutorial, all settings we need for *SqLite* must be set on this object.
 
-The naming must be *DbProvider* + *DbSetting* (ie: *SqLiteDbSetting*). In addition, the implementation must be *internal*.  The class must be residing inside the *DbSettings* folder.
+### Database setting pre-requisites
 
-#### IDbSetting
+- The naming must be *DbProvider* + *DbSetting* (ie: *SqLiteDbSetting*).
+- The implementation must be *internal*.
+- The class must be residing inside the *DbSettings* folder.
+
+## IDbSetting
 
 This is the interface that is being used to mark a class to become a database setting object.
 
 After implementing this interface, various properties values must be set.
-
 
 ```csharp
 /// <summary>
@@ -124,7 +127,11 @@ A *database helper* is a class that is used by the *core* library for the follow
 - Extracting the table definitions to cache locally via *DbFieldCache* object.
 - Retrieving the scoped identity during `Upsert()` operation.
 
-The naming must be *DbProvider* + *DbHelper* (ie: *SqLiteDbHelper*). In addition, the implementation must be *internal*. The class must be residing inside the *DbHelpers* folder.
+### Database helper pre-requisites
+
+- The naming must be *DbProvider* + *DbHelper* (ie: *SqLiteDbHelper*).
+- The implementation must be *internal*.
+- The class must be residing inside the *DbHelpers* folder.
 
 ### IDbHelper
 
@@ -186,9 +193,15 @@ Please visit this [link](https://github.com/mikependon/RepoDb/blob/master/RepoDb
 
 The resolvers are the classes that are being used to resolve certains conversion needed when composing a SQL statements.
 
-The naming to these objects must be *Action* + *Resolver*. Let us say, the purpose is to convert the type DB type name to .NET CLR type, then the candidate name would be *DbTypeNameToClientTypeResolver*. The classese must be residing inside the *Resolvers* folder.
+### Resolvers pre-requisites
+
+- The naming to these objects must be *Action* + *Resolver*.Let us say, the purpose is to convert the type DB type name to .NET CLR type, then the candidate name would be *DbTypeNameToClientTypeResolver*.
+- The classes must be residing inside the *Resolvers* folder.
+
+### Resolver implementation
 
 Let us say, we need to make a conversion on a column [Id] to become a type of [INT].
+
 - In *SqlServer*, we do it like this *COVERT(INT, [Id])*.
 - In *SqLite*, we should do it like this *CAST([Id] AS INT)*.
 
@@ -258,7 +271,11 @@ To be more practical, when you call the `QueryAll<Customer>()` operation, a SQL 
 SELECT [Id], [Name], [Address] FROM [Customer];
 ```
 
-The naming to this object must be *DbProvider* + *StatementBuiler* (ie: *SqLiteStatementBuiler*). In addition, the implementation must be internal. The class must be residing inside the *StatementBuilders* folder.
+### Statement builder pre-requisites
+
+- The naming to this object must be *DbProvider* + *StatementBuiler* (ie: *SqLiteStatementBuiler*).
+- The implementation must be internal.
+- The class must be residing inside the *StatementBuilders* folder.
 
 ### IStatementBuilder
 
@@ -361,14 +378,17 @@ You can do the same overriding implementation on the other virtual methods.
 
 A bootstrapper is static class object that is being used to initialize all the activities needed in order for the extended library to work.
 
-**Basically, it does the following.**
+### What bootstrapper is doing?
+
 - Registration of database setting.
 - Registration of database helper.
 - Registration of statement builder.
 
-The naming to these class must be *DbProvider* + *Bootstrap* (ie: *SqLiteBoostrap*). In addition, the class must be implemented with *public static* access modifiers. The class must be residing just under the *solution* level.
+### Bootstrapper =pre-requisites
 
-> This class must be called only once by the library consumers.
+- The naming to these class must be *DbProvider* + *Bootstrap* (ie: *SqLiteBoostrap*).
+- The class must be implemented with *public static* access modifiers.
+- The class must be residing just under the *solution* level.
 
 ### Implementation of a boostrapper
 
@@ -411,6 +431,8 @@ public static class SqLiteBootstrap
 Basically, it is only registering necessary components in order for the library to work.
 
 Please visit this [page](https://github.com/mikependon/RepoDb/blob/master/RepoDb.SqLite/RepoDb.SqLite/SqLiteBootstrap.cs) for the actual implementation.
+
+> This class must be called only once by the library consumers.
 
 --------
 
