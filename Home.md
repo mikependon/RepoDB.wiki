@@ -10,10 +10,10 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 
 *RepoDb* library is differed from the other *micro-ORMs* and *macro-ORMs* in many ways.
 
-Below are some of the high-level differences.
-
 <details>
-<summary><b>Usabilities and Benefits</b></summary>
+<summary><b>What makes it different?</b></summary>
+
+- **Usabilities and Benefits**
 
 	- Easy and fast installation! It can then be used right-away.
 	- No controlled layer like *DbContext*, those make the developers *speed-up* the usability.
@@ -24,10 +24,7 @@ Below are some of the high-level differences.
 	- Minimizes the round trips to the database with a *2nd-Layer cache*.
 	- *Transmission* of data from *different* RDBMS DB Providers only take few lines of codes.
 
-</details>
-
-<details>
-<summary><b>Features and Capabilities</b></summary>
+- **Features and Capabilities**
 
 	- The *2nd-layer cache* has been introduced; can be customized.
 	- The *tracing* has been introduced; can be customized.
