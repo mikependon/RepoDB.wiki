@@ -225,7 +225,6 @@ See sample code snippets below.
 
 ```csharp
 public string Resolve(Field field,
-public string Resolve(Field field,
 	IDbSetting dbSetting)
 {
 	if (field != null && field.Type != null)
