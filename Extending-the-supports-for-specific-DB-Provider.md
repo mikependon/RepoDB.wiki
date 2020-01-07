@@ -26,17 +26,17 @@ Within the solution, the structure of the folders must be organized based on the
 
 Please see below the list of the desired folders.
 
-- **RepoDb.SqLite**
+- RepoDb.SqLite
 
-This top level folder of the actual source codes. 
+	This is the top level folder of the actual source codes. 
 
-- **RepoDb.SqLite.UnitTests**
+- RepoDb.SqLite.UnitTests
 
-	This top level folder of the actual *UnitTests* source codes.
+	This is the top level folder of the actual *UnitTests* source codes.
 
-- **RepoDb.SqLite.IntegrationTests**
+- RepoDb.SqLite.IntegrationTests
 
-	This top level folder of the actual *UnitTests* source codes.
+	This is the top level folder of the actual *UnitTests* source codes.
 
 > The mentioned folders above must be at the level where the *README* and *SLN* file is residing.
 
@@ -44,19 +44,19 @@ This top level folder of the actual source codes.
 
 The folders must be targeted by class types.
 
-- **DbHelpers**
+- DbHelpers
 
 	This will contain all the *IDbHelper* derived classes.
 
-- **DbSettings**
+- DbSettings
 
 	This will contain all the *IDbSetting* derived classes.
 
-- **Resolvers**
+- Resolvers
 
 	This will contain all the *IResolve<T1, ..., T7>* derived classes.
 
-- **StatementBuilders**
+- StatementBuilders
 
 	This will contain all the *IStatementBuilder* derived classes.
 
@@ -79,7 +79,7 @@ The namespaces of the classes must be the following.
 
 ## Creating a database setting
 
-A *database settings* is an object that defines the specific setting we used for the target data provider. In this tutorial, all settings we need for *SqLite* must be set on this object.
+A *database setting* is an object that defines the specific setting we used for the target data provider. In this tutorial, all settings we need for *SqLite* must be set on this object.
 
 The naming must be *DbProvider* + *DbSetting* (ie: *SqLiteDbSetting*). In addition, the implementation must be *internal*.
 
@@ -124,7 +124,7 @@ You can see the actual settings implementation [here](https://github.com/mikepen
 A *database helper* is a class that is used by the *core* library for the following scenarios.
 
 - Extracting the table definitions to cache locally via *DbFieldCache* object.
-- Retrieving the latest scoped identity during `Upsert()` operation.
+- Retrieving the scoped identity during `Upsert()` operation.
 
 The naming must be *DbProvider* + *DbHelper* (ie: *SqLiteDbHelper*). In addition, the implementation must be *internal*.
 
@@ -186,7 +186,7 @@ Please visit this [link](https://github.com/mikependon/RepoDb/blob/master/RepoDb
 
 ## Creating the needed resolvers
 
-The resolvers are the classes that is being used to resolve certains conversion needed when composing a SQL statements.
+The resolvers are the classes that are being used to resolve certains conversion needed when composing a SQL statements.
 
 Let us say, we need to make a conversion on a column [Id] to become a type of [INT].
 - In *SqlServer*, we do it like this *COVERT(INT, [Id])*.
