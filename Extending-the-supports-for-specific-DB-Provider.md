@@ -89,48 +89,17 @@ This is the interface that is being used to mark a class to become a database se
 
 After implementing this interface, various properties values must be set.
 
-Below is the actual settings implementation for the [*SqLite*](https://github.com/mikependon/RepoDb/blob/master/RepoDb.SqLite/RepoDb.SqLite/DbSettings/SqLiteDbSetting.cs).
 
 ```csharp
-/// <summary>
-/// Gets the value that indicates whether the table hints are supported.
-/// </summary>
-public bool AreTableHintsSupported { get; } = false;
-
 /// <summary>
 /// Gets the character (or string) used for closing quote.
 /// </summary>
 public string ClosingQuote { get; } = "]";
 
 /// <summary>
-/// Gets the default averageable .NET CLR types for the database.
-/// </summary>
-public Type DefaultAverageableType { get; } = typeof(double);
-
-/// <summary>
 /// Gets the default schema of the database.
 /// </summary>
 public string DefaultSchema { get; } = null;
-
-/// <summary>
-/// Gets a value that indicates whether setting the value of <see cref="DbParameter.Direction"/> object is supported.
-/// </summary>
-public bool IsDbParameterDirectionSettingSupported { get; } = false;
-
-/// <summary>
-/// Gets a value that indicates whether the <see cref="DbCommand"/> object must be disposed after calling the <see cref="DbCommand.ExecuteReader()"/> method.
-/// </summary>
-public bool IsDisposeDbCommandAfterExecuteReader { get; } = true;
-
-/// <summary>
-/// Gets a value whether the multiple statement execution is supported.
-/// </summary>
-public bool IsMultipleStatementExecutionSupported { get; } = true;
-
-/// <summary>
-/// Gets a value that indicates whether the Insert/Update operation will be used for Merge operation.
-/// </summary>
-public bool IsUseUpsertForMergeOperation { get; } = false;
 
 /// <summary>
 /// Gets the character (or string) used for opening quote.
@@ -147,6 +116,8 @@ public string ParameterPrefix { get; } = "@";
 /// </summary>
 public string SchemaSeparator { get; } = ".";
 ```
+
+You can see the actual settings implementation [here](https://github.com/mikependon/RepoDb/blob/master/RepoDb.SqLite/RepoDb.SqLite/DbSettings/SqLiteDbSetting.cs).
 
 ## Creating a database helper
 
