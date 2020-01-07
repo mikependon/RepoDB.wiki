@@ -165,7 +165,7 @@ After implementing this interface, the following methods must be implemented.
 
 #### GetFields
 
-```chsarp
+```csharp
 /// <summary>
 /// Gets the list of <see cref="DbField"/> of the table.
 /// </summary>
@@ -191,7 +191,7 @@ Task<IEnumerable<DbField>> GetFieldsAsync(IDbConnection connection,
 
 #### GetScopedIdentity
 
-```
+```csharp
 /// <summary>
 /// Gets the newly generated identity from the database.
 /// </summary>
@@ -215,10 +215,62 @@ Please visit this [link](https://github.com/mikependon/RepoDb/blob/master/RepoDb
 
 ## Creating the needed resolvers
 
-- Where are we using the resolvers in the core implementation?
-- Explain atleast one converter.
-- Make a SqLiteTypeConverter class.
-- Make a sample injection code.
+The resolvers are the classes that is being used to resolve certains conversion needed when composing a SQL statements.
+
+Let us say, we need to make a conversion on a column [Id] to become a type of [INT].
+- In *SqlServer*, we do it like this *COVERT(INT, [Id])*.
+- In *SqLite*, we should do it like this *CAST([Id] AS INT)*.
+
+See sample code snippets below.
+
+```csharp
+public string Resolve(Field field,
+public string Resolve(Field field,
+	IDbSetting dbSetting)
+{
+	if (field != null && field.Type != null)
+	{
+		var dbType = DbTypeResolver.Resolve(field.Type);
+		if (dbType != null)
+		{
+			var dbTypeName = StringNameResolver.Resolve(dbType.Value).ToUpper().AsQuoted(dbSetting);
+			return string.Concat("CAST(", field.Name.AsQuoted(true, true, dbSetting), " AS ", dbTypeName, ")");
+		}
+	}
+	return field?.Name?.AsQuoted(true, true, dbSetting);
+}
+```
+
+The code snippets can be found [here](https://github.com/mikependon/RepoDb/blob/master/RepoDb.SqLite/RepoDb.SqLite/DbHelpers/SqLiteDbHelper.cs).
+
+In some cases, we also use this resolver to resolve certain *.NET CLR Types* into its equivalent *Database Type Name*.
+- C# Type (*System.Int32*) = Database Type (*INT*)
+- C# Type (*System.DateTime*) = Database Type (*DATETIME2(7)*)
+
+It is usually used to inject in the *StatementBuilders*. See sample code below.
+
+Let us say you have this constructor of the *StatementBuilder*.
+
+```csharp
+public BaseStatementBuilder(IDbSetting dbSetting,
+	IResolver<Field, IDbSetting, string> convertFieldResolver = null,
+	IResolver<Type, Type> averageableClientTypeResolver = null)
+{
+	ConvertFieldResolver = convertFieldResolver;
+	AverageableClientTypeResolver = averageableClientTypeResolver;
+	DbSetting = dbSetting;
+}
+```
+
+And the way we pass our own customized *IResolver<T1, ..., T7>* must be like below.
+
+```csharp
+public SqLiteStatementBuilder()
+	: base(DbSettingMapper.Get(typeof(SQLiteConnection)),
+		  new SqLiteConvertFieldResolver(),
+		  new ClientTypeToAverageableClientTypeResolver())
+{ }
+```
 
 ## Creating a statement builder
 
