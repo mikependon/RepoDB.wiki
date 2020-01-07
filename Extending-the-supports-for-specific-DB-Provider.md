@@ -6,6 +6,8 @@ In this page, we will show you on how to extend *RepoDb* to support specific RDB
 
 We will cover the following activities.
 
+- [Creating a folder structures](https://github.com/mikependon/RepoDb/wiki/Extending-the-supports-for-specific-DB-Provider#creating-a-folder-structures)
+- [Namespaces](https://github.com/mikependon/RepoDb/wiki/Extending-the-supports-for-specific-DB-Provider#namespaces)
 - [Creating a database setting](https://github.com/mikependon/RepoDb/wiki/Extending-the-supports-for-specific-DB-Provider#creating-a-database-setting)
 - [Creating a database helper](https://github.com/mikependon/RepoDb/wiki/Extending-the-supports-for-specific-DB-Provider#creating-a-database-helper)
 - [Creating the needed resolvers](https://github.com/mikependon/RepoDb/wiki/Extending-the-supports-for-specific-DB-Provider#creating-the-needed-resolvers)
@@ -17,6 +19,54 @@ We will cover the following activities.
 The programming language we will be using is *C#* and the database would be *SqLite*.
 
 > We will aim to create a *SqLite* extended library. As of writing this, the official *SqLite* library is now available for [download](https://www.nuget.org/packages/RepoDb.SqLite/).
+
+## Creating a folder structure
+
+Within the solution, the structure of the folders must be organized based on the number of separable classes (class type based).
+
+Please see below the list of the desired folders.
+
+- **RepoDb.SqLite**
+
+This top level folder of the actual source codes. 
+
+- **RepoDb.SqLite.UnitTests**
+
+	This top level folder of the actual *UnitTests* source codes.
+
+- **RepoDb.SqLite.IntegrationTests**
+
+	This top level folder of the actual *UnitTests* source codes.
+
+> The mentioned folders above must be at the level where the *README* and *SLN* file is residing.
+
+### Inside RepoDb.SqLite Folder
+
+The folders must be targeted by class types.
+
+- **DbHelpers**
+
+	This will contain all the *IDbHelper* derived classes.
+
+- **DbSettings**
+
+	This will contain all the *IDbSetting* derived classes.
+
+- **Resolvers**
+
+	This will contain all the *IResolve<T1, ..., T7>* derived classes.
+
+- **StatementBuilders**
+
+	This will contain all the *IStatementBuilder* derived classes.
+
+### Inside the RepoDb.SqLite.sln
+
+The folder *RepoDb.SqLite.UnitTests* and *RepoDb.SqLite.IntegrationTests* must be manually created. All the *SLN* files and the contents related to the target tests must be placed into these folders.
+
+> Please see the actual implementation of the [*SqLite*](https://github.com/mikependon/RepoDb/tree/master/RepoDb.SqLite) extension as reference implementation.
+
+## Namespaces
 
 ## Creating a database setting
 
