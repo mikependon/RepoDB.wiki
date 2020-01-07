@@ -85,7 +85,7 @@ The naming must be *DbProvider* + *DbSetting* (ie: *SqLiteDbSetting*).
 
 #### IDbSetting
 
-This is an interface that is being used to mark a class to become a database setting object.
+This is the interface that is being used to mark a class to become a database setting object.
 
 After implementing this interface, various properties values must be set.
 
@@ -148,18 +148,70 @@ public string ParameterPrefix { get; } = "@";
 public string SchemaSeparator { get; } = ".";
 ```
 
-- Explain the IDbSetting.
-- Explain atleast one property.
-- Make a SqLiteDbSetting class.
-- Make a mapping.
-
 ## Creating a database helper
 
-- Why we need a database helper?
-- Explain the IDbHelper.
-- Explain atleast one method.
-- Make a SqLiteDbHelper class.
-- Make a mapping.
+A *database helper* is a class that is used by the *core* library for the following scenarios.
+
+- Extracting the table definitions to cache locally via *DbFieldCache* object.
+- Retrieving the latest scoped identity during `Upsert()` operation.
+
+The naming must be *DbProvider* + *DbHelper* (ie: *SqLiteDbHelper*).
+
+### IDbHelper
+
+This is the interface that is used to mark a class to become a database helper object.
+
+After implementing this interface, the following methods must be implemented.
+
+#### GetFields
+
+```chsarp
+/// <summary>
+/// Gets the list of <see cref="DbField"/> of the table.
+/// </summary>
+/// <param name="connection">The instance of the connection object.</param>
+/// <param name="tableName">The name of the target table.</param>
+/// <param name="transaction">The transaction object that is currently in used.</param>
+/// <returns>A list of <see cref="DbField"/> of the target table.</returns>
+IEnumerable<DbField> GetFields(IDbConnection connection,
+	string tableName,
+	IDbTransaction transaction = null);
+
+/// <summary>
+/// Gets the list of <see cref="DbField"/> of the table in an asychronous way.
+/// </summary>
+/// <param name="connection">The instance of the connection object.</param>
+/// <param name="tableName">The name of the target table.</param>
+/// <param name="transaction">The transaction object that is currently in used.</param>
+/// <returns>A list of <see cref="DbField"/> of the target table.</returns>
+Task<IEnumerable<DbField>> GetFieldsAsync(IDbConnection connection,
+	string tableName,
+	IDbTransaction transaction = null);
+```
+
+#### GetScopedIdentity
+
+```
+/// <summary>
+/// Gets the newly generated identity from the database.
+/// </summary>
+/// <param name="connection">The instance of the connection object.</param>
+/// <param name="transaction">The transaction object that is currently in used.</param>
+/// <returns>The newly generated identity from the database.</returns>
+object GetScopeIdentity(IDbConnection connection,
+	IDbTransaction transaction = null);
+
+/// <summary>
+/// Gets the newly generated identity from the database in an asychronous way.
+/// </summary>
+/// <param name="connection">The instance of the connection object.</param>
+/// <param name="transaction">The transaction object that is currently in used.</param>
+/// <returns>The newly generated identity from the database.</returns>
+Task<object> GetScopeIdentityAsync(IDbConnection connection,
+	IDbTransaction transaction = null);
+```
+
+Please visit this [link](https://github.com/mikependon/RepoDb/blob/master/RepoDb.SqLite/RepoDb.SqLite/DbHelpers/SqLiteDbHelper.cs) to see the actual implementation.
 
 ## Creating the needed resolvers
 
