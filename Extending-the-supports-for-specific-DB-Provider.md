@@ -195,7 +195,7 @@ The resolvers are the classes that are being used to resolve certains conversion
 
 ### Resolvers pre-requisites
 
-- The naming to these objects must be *Action* + *Resolver*.Let us say, the purpose is to convert the type DB type name to .NET CLR type, then the candidate name would be *DbTypeNameToClientTypeResolver*.
+- The naming to these objects must be *Action* + *Resolver*. Let us say, the purpose is to convert the type DB type name to .NET CLR type, then the candidate name would be *DbTypeNameToClientTypeResolver*.
 - The classes must be residing inside the *Resolvers* folder.
 
 ### Resolver implementation
@@ -287,7 +287,7 @@ After implementing this, various methods methods must be implemented.
 
 ### BaseStatementBuilder
 
-This is the base class of all statement builder objects. We recommend that you inherit this class when implementing your own customizes statement builder
+This is the base class of all statement builder objects. We recommend that you inherit this class when implementing your own customized statement builder
 
 With this class, some methods of the *IStatementBuilder* interface has already been implemented. Once you have inherited this class, you also inherit such implementations.
 
@@ -324,10 +324,10 @@ internal sealed class SqLiteStatementBuilder : BaseStatementBuilder
 }
 ```
 
-For every inheritance, you have call the *base()* method on the constructor by passing the following arguments.
+You have to call the *base()* method on the constructor by passing the following arguments.
 - *Database Setting* - the actual database settings to be used.
-- *Field Convert Resolver* - a resolver that is being used by the engine as an equivalent to calls to *CONVERT* keyword. Please see =the actual implementation [here](https://github.com/mikependon/RepoDb/blob/master/RepoDb.SqLite/RepoDb.SqLite/Resolvers/SqLiteConvertFieldResolver.cs).
-- *Average Type Resolver* - a resolver that is being used to define which type of .NET CLR type the engine is going to used when calling the *Average* operation. Please see the actual implementation [here](https://github.com/mikependon/RepoDb/blob/master/RepoDb.Core/RepoDb/Resolvers/ClientTypeToAverageableClientTypeResolver.cs).
+- *Field Convert Resolver* - a resolver that is being used by the library as an equivalent calls to *CONVERT* keyword. Please see =the actual implementation [here](https://github.com/mikependon/RepoDb/blob/master/RepoDb.SqLite/RepoDb.SqLite/Resolvers/SqLiteConvertFieldResolver.cs).
+- *Average Type Resolver* - a resolver that is being used to define which type of .NET CLR type the library is going to used when calling the *Average* operation. Please see the actual implementation [here](https://github.com/mikependon/RepoDb/blob/master/RepoDb.Core/RepoDb/Resolvers/ClientTypeToAverageableClientTypeResolver.cs).
 
 ### Overriding a virtual method
 
@@ -370,7 +370,7 @@ Please notice on the above code snippets, a method *GuardTableName()* has been i
 
 In addition, we have added a *WriteText("VACUUM")* at the end of the SQL statement composition to command to the *SQLite* DB engine to clean all the deleted records.
 
-> The way we do truncate in *SQLite* is to always call the *VACUUM* keyword just right after the *DELETE*. Please refer to this [article](https://www.tutorialspoint.com/sqlite/sqlite_truncate_table.htm) for more information.
+> The way we do truncate in *SQLite* is to always call the *VACUUM* keyword just right after the *DELETE* keyword. Please refer to this [article](https://www.tutorialspoint.com/sqlite/sqlite_truncate_table.htm) for more information.
 
 You can do the same overriding implementation on the other virtual methods.
 
@@ -380,13 +380,13 @@ A bootstrapper is static class object that is being used to initialize all the a
 
 ### What bootstrapper is doing?
 
-- Registration of database setting.
-- Registration of database helper.
-- Registration of statement builder.
+- Registration of the database setting.
+- Registration of the database helper.
+- Registration of the statement builder.
 
-### Bootstrapper =pre-requisites
+### Bootstrapper pre-requisites
 
-- The naming to these class must be *DbProvider* + *Bootstrap* (ie: *SqLiteBoostrap*).
+- The naming must be *DbProvider* + *Bootstrap* (ie: *SqLiteBoostrap*).
 - The class must be implemented with *public static* access modifiers.
 - The class must be residing just under the *solution* level.
 
