@@ -18,6 +18,10 @@ The programming language we will be using is *C#* and the database would be *SqL
 
 > We will aim to create a *SqLite* extended library. As of writing this, the official *SqLite* library is now available for [download](https://www.nuget.org/packages/RepoDb.SqLite/).
 
+**This is the most advance and complex topic in RepoDb.**
+
+We suggest that you call the author for any help when you have difficulties implementing your own support to a specific DB provider.
+
 ## Creating a folder structure
 
 Within the solution, the structure of the folders must be organized based on the number of separable classes (class type based).
