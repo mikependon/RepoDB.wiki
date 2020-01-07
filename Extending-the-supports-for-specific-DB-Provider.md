@@ -1,5 +1,3 @@
-This page is still in-progress.
-
 ## Introduction
 
 In this page, we will show you on how to extend *RepoDb* to support specific RDBMS DB Provider.
@@ -70,10 +68,10 @@ The folder *RepoDb.SqLite.UnitTests* and *RepoDb.SqLite.IntegrationTests* must b
 
 The namespaces of the classes must be the following.
 
-- All class that resides inside *DbHelpers* must be *RepoDb.DbHelpers*.
-- All class that resides inside *DbSettings* must be *RepoDb.DbSettings*.
-- All class that resides inside *Resolvers* must be *RepoDb.Resolvers*.
-- All class that resides inside *StatementBuilders* must be *RepoDb.StatementBuilders*.
+- All classes that reside inside the *DbHelpers* folder must be *RepoDb.DbHelpers*.
+- All classes that reside inside the *DbSettings* folder must be *RepoDb.DbSettings*.
+- All classes that reside inside the *Resolvers* folder must be *RepoDb.Resolvers*.
+- All classes that reside inside the *StatementBuilders* folder must be *RepoDb.StatementBuilders*.
 
 > They should not be prefixed with *RepoDb.SqLite.FolderName*.
 
@@ -126,7 +124,7 @@ A *database helper* is a class that is used by the *core* library for the follow
 - Extracting the table definitions to cache locally via *DbFieldCache* object.
 - Retrieving the scoped identity during `Upsert()` operation.
 
-The naming must be *DbProvider* + *DbHelper* (ie: *SqLiteDbHelper*). In addition, the implementation must be *internal*.
+The naming must be *DbProvider* + *DbHelper* (ie: *SqLiteDbHelper*). In addition, the implementation must be *internal*. The class must be residing inside the *DbHelpers* folder.
 
 ### IDbHelper
 
@@ -134,7 +132,7 @@ This is the interface that is used to mark a class to become a database helper o
 
 After implementing this interface, the following methods must be implemented.
 
-#### GetFields
+### GetFields
 
 ```csharp
 /// <summary>
@@ -160,7 +158,7 @@ Task<IEnumerable<DbField>> GetFieldsAsync(IDbConnection connection,
 	IDbTransaction transaction = null);
 ```
 
-#### GetScopedIdentity
+### GetScopedIdentity
 
 ```csharp
 /// <summary>
