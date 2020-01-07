@@ -81,7 +81,7 @@ The namespaces of the classes must be the following.
 
 A *database settings* is an object that defines the specific setting we used for the target data provider. In this tutorial, all settings we need for *SqLite* must be set on this object.
 
-The naming must be *DbProvider* + *DbSetting* (ie: *SqLiteDbSetting*).
+The naming must be *DbProvider* + *DbSetting* (ie: *SqLiteDbSetting*). In addition, the implementation must be *internal*.
 
 #### IDbSetting
 
@@ -126,7 +126,7 @@ A *database helper* is a class that is used by the *core* library for the follow
 - Extracting the table definitions to cache locally via *DbFieldCache* object.
 - Retrieving the latest scoped identity during `Upsert()` operation.
 
-The naming must be *DbProvider* + *DbHelper* (ie: *SqLiteDbHelper*).
+The naming must be *DbProvider* + *DbHelper* (ie: *SqLiteDbHelper*). In addition, the implementation must be *internal*.
 
 ### IDbHelper
 
@@ -235,11 +235,17 @@ public BaseStatementBuilder(IDbSetting dbSetting,
 And the way we pass our own customized *IResolver<T1, ..., T7>* must be like below.
 
 ```csharp
-public SqLiteStatementBuilder()
-	: base(DbSettingMapper.Get(typeof(SQLiteConnection)),
-		  new SqLiteConvertFieldResolver(),
-		  new ClientTypeToAverageableClientTypeResolver())
-{ }
+internal sealed class SqLiteStatementBuilder : BaseStatementBuilder
+{
+	/// <summary>
+	/// Creates a new instance of <see cref="SqLiteStatementBuilder"/> object.
+	/// </summary>
+	public SqLiteStatementBuilder()
+		: base(DbSettingMapper.Get(typeof(SQLiteConnection)),
+			  new SqLiteConvertFieldResolver(),
+			  new ClientTypeToAverageableClientTypeResolver())
+	{ }
+}
 ```
 
 ## Creating a statement builder
