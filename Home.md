@@ -90,7 +90,7 @@ RepoDb stands as *Repository* + *Database*. The author has founded this name as 
 
 **It was founded March 2018!**
 
-The naming was challenged, it seems to be on the layer of No-SQL databases like *MongoDB*, *RavenDB* and *MariaDB*. But, for us (or me as an author), it is really a cool name!
+The naming was challenged, it seems to be on the layer of No-SQL databases (ie: *MongoDB*, *RavenDB*, *LiteDB*, *CosmosDB*, *InfluxDB* and *MariaDB*), but, for us (or me as an author), it is really a cool name!
 
 We have choosen *RepoDb* over:
 - *Kwery* - a colloquial name of query.
