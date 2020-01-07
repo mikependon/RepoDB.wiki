@@ -68,6 +68,15 @@ The folder *RepoDb.SqLite.UnitTests* and *RepoDb.SqLite.IntegrationTests* must b
 
 ## Namespaces
 
+The namespaces of the classes must be the following.
+
+- All class that resides inside *DbHelpers* must be *RepoDb.DbHelpers*.
+- All class that resides inside *DbSettings* must be *RepoDb.DbSettings*.
+- All class that resides inside *Resolvers* must be *RepoDb.Resolvers*.
+- All class that resides inside *StatementBuilders* must be *RepoDb.StatementBuilders*.
+
+> They should not be prefixed with *RepoDb.SqLite.FolderName*.
+
 ## Creating a database setting
 
 - Why we need a database setting?
