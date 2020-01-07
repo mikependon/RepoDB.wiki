@@ -250,10 +250,112 @@ internal sealed class SqLiteStatementBuilder : BaseStatementBuilder
 
 ## Creating a statement builder
 
-- Why we need a statement builder?
-- Explain the IStatementBuilder.
-- Make a SqLiteStatementBuilder class.
-- Make a mapping.
+A *statement builder* is the object that is being used by the core library to generate the SQL statements for all operations.
+
+To be more practical, when you call the `QueryAll<Customer>()` operation, a SQL statement below is being constructed via statement builder and is being executed by the engine against the database.
+
+```
+SELECT [Id], [Name], [Address] FROM [Customer];
+```
+
+The naming to this object must be *DbProvider* + *StatementBuiler* (ie: *SqLiteStatementBuiler*). In addition, the implementation must be internal.
+
+### IStatementBuilder
+
+This is the interface that is used to implement to mark the class to become a statement builder.
+
+After implementing this, various methods methods must be implemented.
+
+> We recommend that you inherit the *BaseStatementBuilder* class when you are implementing your own customized statement builder.
+
+## BaseStatementBuilder
+
+This is the base class of all statement builder objects. We recommend that you inherit this class when implementing your own customizes statement builder
+
+With this class, some methods of the *IStatementBuilder* interface has already been implemented. Once you have inherited this class, you also inherit such implementations.
+
+### Abstract Methods
+
+All methods of the *BaseStatementBuider* class were implemented as *virtuals*, except for the following.
+
+- *CreateBatchQuery* - a method that generates a SQL statement for *BatchQuery* operation.
+- *CreateMerge* - a method that generates a SQL statement for *Merge* operation.
+- *CreateMergeAll* - a method that generates a SQL statement for *MergeAll* operation.
+
+**Why?**
+
+- *BatchQuery* - each RDBMS data provider has a different syntax for *paging/batching*.
+- *Merging* - not all RDBMS data providers are supporting the *MERGE* statement in the database.
+
+### Creating a statement builder class
+
+To create a statement builder class, simply inherits the *BaseStatementBuilder* class.
+
+See sample code snippets below.
+
+```csharp
+internal sealed class SqLiteStatementBuilder : BaseStatementBuilder
+{
+	/// <summary>
+	/// Creates a new instance of <see cref="SqLiteStatementBuilder"/> object.
+	/// </summary>
+	public SqLiteStatementBuilder()
+		: base(DbSettingMapper.Get(typeof(SQLiteConnection)),
+			  new SqLiteConvertFieldResolver(),
+			  new ClientTypeToAverageableClientTypeResolver())
+	{ }
+}
+```
+
+For every inheritance, you have call the *base()* method on the constructor by passing the following arguments.
+- *Database Setting* - the actual database settings to be used.
+- *Field Convert Resolver* - a resolver that is being used by the engine as an equivalent to calls to *CONVERT* keyword. Please see =the actual implementation [here](https://github.com/mikependon/RepoDb/blob/master/RepoDb.SqLite/RepoDb.SqLite/Resolvers/SqLiteConvertFieldResolver.cs).
+- *Average Type Resolver* - a resolver that is being used to define which type of .NET CLR type the engine is going to used when calling the *Average* operation. Please see the actual implementation [here](https://github.com/mikependon/RepoDb/blob/master/RepoDb.Core/RepoDb/Resolvers/ClientTypeToAverageableClientTypeResolver.cs).
+
+### Overriding a virtual method
+
+If you wish to override the virtual methods provided by the *BaseStatementBuilder*, you have to implement it on your customized statement builder object.
+
+Below is a code that overrides the default implementation of *CreateTruncate()* operation.
+
+```csharp
+/// <summary>
+/// Creates a SQL Statement for truncate operation.
+/// </summary>
+/// <param name="queryBuilder">The query builder to be used.</param>
+/// <param name="tableName">The name of the target table.</param>
+/// <returns>A sql statement for truncate operation.</returns>
+public override string CreateTruncate(QueryBuilder queryBuilder,
+	string tableName)
+{
+	// Ensure with guards
+	GuardTableName(tableName);
+
+	// Initialize the builder
+	var builder = queryBuilder ?? new QueryBuilder();
+
+	// Build the query
+	builder.Clear()
+		.Clear()
+		.Delete()
+		.From()
+		.TableNameFrom(tableName, DbSetting)
+		.End()
+		.WriteText("VACUUM")
+		.End();
+
+	// Return the query
+	return builder.GetString();
+}
+```
+
+Please notice on the above code snippets, a method *GuardTableName()* has been introduced to guard the argument *tableName* first. It throws an exception if the value of the *tableName* argument is empty or null.
+
+In addition, we have added a *WriteText("VACUUM")* at the end of the SQL statement composition to command to the *SQLite* DB engine to clean all the deleted records.
+
+> The way we do truncate in *SQLite* is to always call the *VACUUM* keyword just right after the *DELETE*. Please refer to this [article](https://www.tutorialspoint.com/sqlite/sqlite_truncate_table.htm) for more information.
+
+You can do the same overriding implementation on the other virtual methods.
 
 ## Creating a library bootstrapper
 
