@@ -65,13 +65,13 @@ RepoDb stands as *Repository* + *Database*. The author has founded this name as 
 
 **It was founded March 2018!**
 
-A close friend has challenged me about the naming as it seems to be on the layer of No-SQL databases like *MongoDB*, *RavenDB* and *MariaDB* (and so the community). But, for us (or me as an author), it is a cool name!
+The naming was challenged, it seems to be on the layer of No-SQL databases like *MongoDB*, *RavenDB* and *MariaDB*. But, for us (or me as an author), it is really a cool name!
 
-I have choosen *RepoDb* over:
-- *Kwery* - an colloquial name of query.
+We have choosen *RepoDb* over:
+- *Kwery* - a colloquial name of query.
 - *Xedni* - an opposite direction of index.
-- *GuavaORM* - just a cool name.
-- *Apollo* - my favorite GOD in Yu-gi-oh (Wing Dragon of Apollo).
+- *GuavaORM* - it is just a cool name.
+- *Apollo* - my favorite mythical GOD in Yu-gi-oh (Wing Dragon of Apollo).
 
 ## Learnings
 
