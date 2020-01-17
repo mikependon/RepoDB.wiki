@@ -90,7 +90,7 @@ public static void DoTransaction()
 				DateModifiedUtc = DateTime.UtcNow,
 				ModifiedBy = "ClientApplication"
 			};
-			connection.Insert<Customer>(customer);
+			connection.Insert<Customer>(customer, transaction: transaction);
 			Console.WriteLine("A record has been inserted via Transaction.");
 		}
 	}
@@ -138,7 +138,7 @@ using (var transaction = connection.BeginTransaction())
 		DateModifiedUtc = DateTime.UtcNow,
 		ModifiedBy = "ClientApplication"
 	};
-	connection.Insert<Customer>(customer);
+	connection.Insert<Customer>(customer , transaction: transaction);
 	transaction.Commit();
 	Console.WriteLine("A record has been inserted via Transaction.");
 }
