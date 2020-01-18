@@ -89,7 +89,7 @@ A *database setting* is an object that defines the specific setting we used for 
 - The implementation must be *internal*.
 - The class must be residing inside the *DbSettings* folder.
 
-## IDbSetting
+### IDbSetting
 
 This is the interface that is being used to mark a class to become a database setting object.
 
@@ -120,6 +120,36 @@ public string ParameterPrefix { get; } = "@";
 /// Gets the character (or string) used for separating the schema.
 /// </summary>
 public string SchemaSeparator { get; } = ".";
+```
+
+### BaseDbSetting
+
+This is the base class that is being used to inherit in order to create a customized database setting object.
+
+> It is highly recommended to inherit this class over implementing the *IDbSetting* interface.
+
+Below is the sample code snippets for implementing a customized database setting object.
+
+```csharp
+public sealed class SqLiteDbSetting : BaseDbSetting
+{
+	public SqLiteDbSetting()
+		: base()
+	{
+		AreTableHintsSupported = false;
+		AverageableType = typeof(double);
+		ClosingQuote = "]";
+		DefaultSchema = null;
+		IsDirectionSupported = false;
+		IsExecuteReaderDisposable = true;
+		IsMultiStatementExecutable = true;
+		IsPreparable = true;
+		IsUseUpsert = false;
+		OpeningQuote = "[";
+		ParameterPrefix = "@";
+		SchemaSeparator = ".";
+	}
+}
 ```
 
 You can see the actual settings implementation [here](https://github.com/mikependon/RepoDb/blob/master/RepoDb.SqLite/RepoDb.SqLite/DbSettings/SqLiteDbSetting.cs).
