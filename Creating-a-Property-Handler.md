@@ -144,14 +144,14 @@ By this time, any calls to the *Query*, *Insert*, *Update* and *Merge* operation
 
 The type-level property handler is a feature that allows you to handle all the transformation of the specific type into something.
 
-Let us say, you would like to always convert the retrieved *DateTime* object *Kind* property into *Utc*. Or, you would like to append a literal string *years old* in the *Age* column.
+Let us say, you would like to always convert the retrieved *DateTime* object *Kind* property into *Utc*.
 
 A class named *PropertyTypeHandlerMapper* is used to map a specific handler for any .NET CLR Type.
 
 See sample codes below on how to map a property handler into a specific type.
 
 ```csharp
-PropertyTypeHandlerMapper.Add(typeof(DateTime), new DateTimeKindToUtcPropertyHandler());
+PropertyTypeHandlerMapper.Add(typeof(float), new FloatToDoubleHandler());
 ```
 
 ## Handling all DateTime properties Kind transformation
