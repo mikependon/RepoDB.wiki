@@ -2,10 +2,10 @@
 
 In this page, you will learn the following.
 
-- [Implementing a customized PropertyHandler]()
-- [Handling a JSON to Class transformation]()
-- [Handling all DateTime properties Kind]()
-- [Type-Level Property Handler]()
+- [Implementing a customized PropertyHandler](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#implementing-a-customized-propertyhandler)
+- [Handling a JSON to Class transformation](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#handling-a-json-to-class-transformation)
+- [Handling all DateTime properties Kind](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#handling-all-datetime-properties-kind)
+- [Type-Level Property Handler](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#type-level-property-handler)
 
 ## Before we begin
 
