@@ -18,7 +18,7 @@ Otherwise, please ignore this step if you already have done it through [Getting 
 
 ## What is PropertyHandler?
 
-A property handler is an object that resides in between the layer of your class model property and data-access objects (ie: *DbDataReader*). It enables the developers to customized the transformation of the property values or/and the values being inserted back to the database.
+A property handler is an object that resides in between the layer of your class model property and data-access objects (ie: *DbDataReader*, *DbCommand* and *DbParameter*). It enables the developers to customized the transformation of the property values or/and the values being inserted back to the database.
 
 In this class, the method of the property *Getter* and *Setter* is provided so the developers can customized the transformation on their own way. The library will then used the returned value to set the actual property value or the database column value.
 
@@ -83,6 +83,8 @@ Let us say, everytime we *Insert*, *Update* or *Merge* a *Customer* data into th
 
 ### Create an Address class
 
+See the codes below for the *Address* class.
+
 ```csharp
 public class Address
 {
@@ -97,7 +99,48 @@ public class Address
 
 ### Implement a custom CustomerAddressHandler
 
-```csharp
+See the codes below as a handler for the *Customer* entity *Address* column transformation. The interface named *IPropertyHandler* is implemented with generic types of *String* and *Address*.
 
+- *String* - this is the type of the database column (refers to source type).
+- *Address* - this is the type of the class property (refers to target type).
+
+```csharp
+private class CustomerAddressHandler : IPropertyHandler<string, Address>
+{
+	public Address Get(string input)
+	{
+		return JsonConvert.Deserialize<Address>(input);
+	}
+
+	public string Set(Address input)
+	{
+		return JsonConvert.Serialize(input);
+	}
+}
 ```
 
+**Scenarios Covered**
+
+- When reading a data from the database, it converts the *JSON* string into an *Address* class.
+- When saving a data into the database, it converts the *Address* class into a *JSON* string.
+
+**Note**: The *JsonConvert* class can be found at [*Newtonsoft.Json*](https://www.nuget.org/packages/Newtonsoft.Json/) library.
+
+### Decorate the PropertyHandler Attribute
+
+In the *Customer* class, add the *PropertyHandler* attribute by passing the type of the *CustomerAddressHandler* class into the *Address* property.
+
+```csharp
+public class Customer
+{
+	public long Id { get; set; }
+	public string Name { get; set; }
+	[PropertyHandler(typeof(CustomerAddressHandler))]
+	public string Address { get; set; }
+	public DateTime DateInsertedUtc { get; set; }
+	public DateTime DateModifiedUtc { get; set; }
+	public string ModifiedBy { get; set; }
+}
+```
+
+By this time, any calls to the *Query*, *Insert*, *Update* and *Merge* operations for *Customer* entity will execute the *Get* and *Set* methods of the *CustomerAddressHandler* class.
