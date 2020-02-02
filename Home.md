@@ -106,6 +106,7 @@ We have choosen *RepoDb* over:
 - [Expression Trees](https://github.com/mikependon/RepoDb/wiki/Expression-Trees)
 - [Customizing a Cache](https://github.com/mikependon/RepoDb/wiki/Customizing-a-Cache)
 - [Implementing a Trace](https://github.com/mikependon/RepoDb/wiki/Implementing-a-Trace)
+- [Creating a Property Handler](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler)
 
 ## Practical Topics
 
