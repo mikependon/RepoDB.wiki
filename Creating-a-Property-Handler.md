@@ -61,3 +61,43 @@ public class IntToStringTypeHandler : IPropertyHandler<int?, string>
 	}
 }
 ```
+
+## Handling a JSON to Class transformation
+
+In this section, we will guide you on how to implement a property handler that handles the transformation of *JSON* string into an actual *.NET CLR Type*.
+
+Let us target the column *Address* of the *Customer* entity.
+
+Let us say, everytime we *Insert*, *Update* or *Merge* a *Customer* data into the database, we will save the following format in the *Address* column.
+
+```csharp
+{
+	HouseNo: "HouseNo",
+	Street: "Street",
+	ZipCode: "ZipCode",
+	County: "County",
+	State: "State",
+	Country: "Country"
+}
+```
+
+### Create an Address class
+
+```csharp
+public class Address
+{
+	public int HouseNo { get; set; }
+	public string Street { get; set; }
+	public int ZipCode { get; set; }
+	public string County { get; set; }
+	public string State { get; set; }
+	public string Country { get; set; }
+}
+```
+
+### Implement a custom CustomerAddressHandler
+
+```csharp
+
+```
+
