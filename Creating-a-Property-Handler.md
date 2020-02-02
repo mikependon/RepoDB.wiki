@@ -179,6 +179,16 @@ public class DateTimeToUtcKindHandler : IPropertyHandler<DateTime, DateTime>
 
 The codes above will convert the *DateTime* object *Kind* property value to *Unspecified* when saving the data into the database. On the other hand, it converts *Kind* property value to *Utc* when reading the data from the database.
 
+A class named *PropertyTypeHandlerMapper* is used to map a specific handler for any .NET CLR Type.
+
+### Register the mapping for DateTime Type and DateTimeKindToUtcPropertyHandler
+
+See sample codes below on how to map the *DateTime* property into *DateTimeKindToUtcPropertyHandler* class property handler.
+
+```csharp
+PropertyTypeHandlerMapper.Add(typeof(DateTime), new DateTimeKindToUtcPropertyHandler());
+```
+
 Once everything is implemented, any calls to the *Query*, *Insert*, *Update* and *Merge* operations for *any* entity that has an equivalent *.NET CLR DateTime Type* convertible column from the database will execute the *Get* and *Set* methods of the *DateTimeToUtcKindHandler* class.
 
 > The type that is defined in the mapper is equivalent to the column in the database that is convertible to that .NET CLR Type.
