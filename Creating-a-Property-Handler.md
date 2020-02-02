@@ -26,36 +26,19 @@ In this class, the method of the property *Getter* and *Setter* is provided so t
 
 To implement a property handler, an interface *IPropertyHandler* must be implemented.
 
-See the sample code snippets below that handles the transformation of type *string* and a *Class* object.
+See the sample code snippets below.
 
 ```csharp
 private class PropertyToClassHandler : IPropertyHandler<string, TargetModel>
 {
 	public TargetModel Get(string input)
 	{
-		return JsonConvert.Deserialize<TargetModel>(input);
+		// Transformation back to class
 	}
 
 	public string Set(TargetModel input)
 	{
-		return JsonConvert.Serialize(input);
-	}
-}
-```
-
-Another example is to handle the transformation of type *int* and *string*. See the sample codes below.
-
-```csharp
-public class IntToStringTypeHandler : IPropertyHandler<int?, string>
-{
-	public string Get(int? input)
-	{
-		return Convert.ToString(input);
-	}
-
-	public int? Set(string input)
-	{
-		return Convert.ToInt32(input);
+		// Transformation towards the database
 	}
 }
 ```
