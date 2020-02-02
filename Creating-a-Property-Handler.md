@@ -142,7 +142,7 @@ By this time, any calls to the *Query*, *Insert*, *Update* and *Merge* operation
 
 ## Type-Level Property Handler
 
-The type-level property handler is feature that allows you to handle all the transformation of the specific type into something.
+The type-level property handler is a feature that allows you to handle all the transformation of the specific type into something.
 
 Let us say, you would like to always convert the retrieved *DateTime* object *Kind* property into *Utc*. Or, you would like to append a literal string *years old* in the *Age* column.
 
