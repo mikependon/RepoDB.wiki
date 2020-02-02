@@ -6,6 +6,7 @@ In this page, you will learn the following.
 - [Handling a JSON to Class transformation](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#handling-a-json-to-class-transformation)
 - [Handling all DateTime properties Kind](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#handling-all-datetime-properties-kind)
 - [Type-Level Property Handler](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#type-level-property-handler)
+- [Target Use-Cases and Scenarios](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#target-use-cases-and-scenarios)
 
 ## Before we begin
 
