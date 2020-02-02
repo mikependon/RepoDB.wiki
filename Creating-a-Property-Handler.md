@@ -4,8 +4,8 @@ In this page, you will learn the following.
 
 - [Implementing a customized PropertyHandler](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#implementing-a-customized-propertyhandler)
 - [Handling a JSON to Class transformation](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#handling-a-json-to-class-transformation)
-- [Handling all DateTime properties Kind](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#handling-all-datetime-properties-kind)
 - [Type-Level Property Handler](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#type-level-property-handler)
+- [Handling all DateTime properties Kind transformation](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#handling-all-datetime-properties-kind-transformation)
 - [Target Use-Cases and Scenarios](https://github.com/mikependon/RepoDb/wiki/Creating-a-Property-Handler#target-use-cases-and-scenarios)
 
 ## Before we begin
@@ -119,12 +119,9 @@ private class CustomerAddressHandler : IPropertyHandler<string, Address>
 }
 ```
 
-**Scenarios Covered**
+The codes above convert the *JSON* string into an *Address* class when reading a data from the database. On the other hand, it converts the *Address* class into a *JSON* string when saving a data into the database.
 
-- When reading a data from the database, it converts the *JSON* string into an *Address* class.
-- When saving a data into the database, it converts the *Address* class into a *JSON* string.
-
-**Note**: The *JsonConvert* class can be found at [*Newtonsoft.Json*](https://www.nuget.org/packages/Newtonsoft.Json/) library.
+> The *JsonConvert* class can be found at [*Newtonsoft.Json*](https://www.nuget.org/packages/Newtonsoft.Json/) library.
 
 ### Decorate the PropertyHandler Attribute
 
@@ -144,3 +141,48 @@ public class Customer
 ```
 
 By this time, any calls to the *Query*, *Insert*, *Update* and *Merge* operations for *Customer* entity will execute the *Get* and *Set* methods of the *CustomerAddressHandler* class.
+
+## Type-Level Property Handler
+
+The type-level property handler is feature that allows you to handle all the transformation of the specific type into something.
+
+Let us say, you would like to always convert the retrieved *DateTime* object *Kind* property into *Utc*. Or, you would like to append a literal string *years old* in the *Age* column.
+
+A class named *PropertyTypeHandlerMapper* is used to map a specific handler for any .NET CLR Type.
+
+See sample codes below on how to map a property handler into a specific type.
+
+```csharp
+PropertyTypeHandlerMapper.Add(typeof(DateTime), new DateTimeKindToUtcPropertyHandler());
+```
+
+## Handling all DateTime properties Kind transformation
+
+In this section, we will guide you on how to implement a property handler that handles the transformation of *DateTime* object *Kind* property into *Utc*.
+
+### Implement a custom DateTimeToUtcKindHandler
+
+See the codes below for the reference implementation.
+
+```csharp
+public class DateTimeToUtcKindHandler : IPropertyHandler<DateTime, DateTime>
+{
+	public DateTime Get(DateTime input)
+	{
+		return DateTime.SpecifyKind(input, DateTimeKind.Utc);
+	}
+
+	public DateTime Set(DateTime input)
+	{
+		return DateTime.SpecifyKind(input, DateTimeKind.Unspecified);
+	}
+}
+```
+
+The codes above will convert the *DateTime* object *Kind* property value to *Unspecified* when saving the data into the database. On the other hand, it converts *Kind* property value to *Utc* when reading the data from the database.
+
+Once everything is implemented, any calls to the *Query*, *Insert*, *Update* and *Merge* operations for *any* entity that has an equivalent *.NET CLR DateTime Type* convertible column from the database will execute the *Get* and *Set* methods of the *DateTimeToUtcKindHandler* class.
+
+> The type that is defined in the mapper is equivalent to the column in the database that is convertible to that .NET CLR Type.
+
+## Target Use-Cases and Scenarios
