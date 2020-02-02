@@ -186,3 +186,18 @@ Once everything is implemented, any calls to the *Query*, *Insert*, *Update* and
 > The type that is defined in the mapper is equivalent to the column in the database that is convertible to that .NET CLR Type.
 
 ## Target Use-Cases and Scenarios
+
+Here some of the actual use-cases and scenarios that you can implement on-top of the mentioned 2 use-cases above.
+
+- Overriding the monetary columns conversion into a specific .NET type.
+- Querying a child records of the parent rows.
+- Updating a record as a reaction to the transformation.
+- Can be used as trigger.
+- Manually override the default handler for the `Enumerations`.
+- and many more...
+
+> In reality, the scenario that this feature can covered is unlimited when it comes to any property transformation.
+
+--------
+
+**Voila! You have completed this tutorial.**
