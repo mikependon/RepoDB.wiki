@@ -26,7 +26,7 @@ In this class, the method of the property *Getter* and *Setter* is provided so t
 
 To implement a property handler, an interface *IPropertyHandler* must be implemented.
 
-See the sample code snippets below.
+See the sample code snippets below that handles the transformation of *string* and *Class*.
 
 ```csharp
 private class PropertyToClassHandler : IPropertyHandler<string, TargetModel>
