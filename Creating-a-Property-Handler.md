@@ -184,7 +184,7 @@ Here some of the actual use-cases and scenarios that you can implement on-top of
 - Querying a child records of the parent rows.
 - Updating a record as a reaction to the transformation.
 - Can be used as trigger.
-- Manually override the default handler for the `Enumerations`.
+- Manually override the default handler for the *Enumerations*.
 - and many more...
 
 > In reality, the scenario that this feature can covered is unlimited when it comes to any property transformation.
