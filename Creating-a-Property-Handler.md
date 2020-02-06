@@ -31,12 +31,14 @@ See the sample code snippets below.
 ```csharp
 private class PropertyToClassHandler : IPropertyHandler<string, TargetModel>
 {
-	public TargetModel Get(string input)
+	public TargetModel Get(string input,
+		ClassProperty property)
 	{
 		// Transformation back to class
 	}
 
-	public string Set(TargetModel input)
+	public string Set(TargetModel input,
+		ClassProperty property)
 	{
 		// Transformation towards the database
 	}
@@ -88,12 +90,14 @@ See the codes below as a handler for the *Customer* entity *Address* column tran
 ```csharp
 private class CustomerAddressHandler : IPropertyHandler<string, Address>
 {
-	public Address Get(string input)
+	public Address Get(string input,
+		ClassProperty property)
 	{
 		return JsonConvert.Deserialize<Address>(input);
 	}
 
-	public string Set(Address input)
+	public string Set(Address input,
+		ClassProperty property)
 	{
 		return JsonConvert.Serialize(input);
 	}
@@ -114,7 +118,7 @@ public class Customer
 	public long Id { get; set; }
 	public string Name { get; set; }
 	[PropertyHandler(typeof(CustomerAddressHandler))]
-	public string Address { get; set; }
+	public Address Address { get; set; }
 	public DateTime DateInsertedUtc { get; set; }
 	public DateTime DateModifiedUtc { get; set; }
 	public string ModifiedBy { get; set; }
@@ -148,12 +152,14 @@ See the codes below for the reference implementation.
 ```csharp
 public class DateTimeToUtcKindHandler : IPropertyHandler<DateTime, DateTime>
 {
-	public DateTime Get(DateTime input)
+	public DateTime Get(DateTime input,
+		ClassProperty property)
 	{
 		return DateTime.SpecifyKind(input, DateTimeKind.Utc);
 	}
 
-	public DateTime Set(DateTime input)
+	public DateTime Set(DateTime input,
+		ClassProperty property)
 	{
 		return DateTime.SpecifyKind(input, DateTimeKind.Unspecified);
 	}
