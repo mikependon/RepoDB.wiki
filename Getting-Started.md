@@ -19,10 +19,18 @@ Please follow the steps at [Creating an Inventory Database and Project](https://
 To install *RepoDb*, write the script below in the *Package Manager Console* and press the *Enter* key.
 
 ```
-Install-Package RepoDb
+Install-Package RepoDb.SqlServer
 ```
 
 The installation will only take few seconds to complete.
+
+Then call the bootstrapper as below.
+
+```csharp
+SqlServerBoostrap.Initialize();
+```
+
+> The boostrapper initialization must be called once.
 
 ## Making a CRUD Calls
 
