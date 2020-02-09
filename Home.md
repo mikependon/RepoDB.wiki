@@ -124,6 +124,7 @@ We have choosen *RepoDb* over:
 
 	- [RepoDb](https://github.com/mikependon/RepoDb/tree/master/RepoDb) - stopped!
 	- [RepoDb.Core](https://github.com/mikependon/RepoDb/tree/master/RepoDb.Core)
+	- [RepoDb.SqlServer](https://github.com/mikependon/RepoDb/tree/master/RepoDb.SqlServer)
 	- [RepoDb.SqLite](https://github.com/mikependon/RepoDb/tree/master/RepoDb.SqLite)
 	- [RepoDb.MySql](https://github.com/mikependon/RepoDb/tree/master/RepoDb.MySql)
 	- [RepoDb.PostgreSql](https://github.com/mikependon/RepoDb/tree/master/RepoDb.PostgreSql)
