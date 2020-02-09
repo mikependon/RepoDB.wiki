@@ -133,6 +133,7 @@ We have choosen *RepoDb* over:
 - [Nuget Package](https://www.nuget.org/packages/RepoDb) - the links towards the packages.
 
 	- [RepoDb](https://www.nuget.org/packages/RepoDb)
+	- [RepoDb.SqlServer](https://www.nuget.org/packages/RepoDb.SqlServer)
 	- [RepoDb.SqLite](https://www.nuget.org/packages/RepoDb.SqLite)
 	- [RepoDb.MySql](https://www.nuget.org/packages/RepoDb.MySql)
 	- [RepoDb.PostgreSql](https://www.nuget.org/packages/RepoDb.PostgreSql)
