@@ -15,14 +15,14 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 
 - **Usabilities and Benefits**
 
-	- Easy and fast installation! It can then be used right-away.
-	- No controlled layer like *DbContext*, those make the developers *speed-up* the usability.
-	- Calls to *Fluent* and *Raw-SQL* method is just a *dot* away.
-	- *Repository* implementation becomes more *simpler* by leveraging the built-in repositories.
-	- Can work *without* the models; everything can be *dynamics*.
-	- Ease of pain when working with *large* data sets.
-	- Minimizes the round trips to the database with a *2nd-Layer cache*.
-	- *Transmission* of data from *different* RDBMS DB Providers only take few lines of codes.
+	- The installation is easy and fast! It can then be used right-away.
+	- The layer like *DbContext* is eliminated, those make the developers *speed-up* the usability.
+	- The calls to *Fluent* and *Raw-SQL* method is just a *dot* away.
+	- The implementation of *Repository* becoming more *simpler* by leveraging the built-in repositories.
+	- The support to dynamics is rich; can work *without* the models.
+	- The processes to handle the *large datasets* is very-simple with *Batch* and *Bulk* operations.
+	- The *round-trips* to the database is being minimized with *2nd-Layer cache*.
+	- The *transmission* of the data from *different* RDBMS DB Providers only take few lines of codes.
 
 - **Features and Capabilities**
 
