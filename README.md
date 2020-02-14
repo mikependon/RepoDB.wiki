@@ -68,7 +68,7 @@ RepoDb is a .NET ORM that bridge the gaps between micro-ORMs and macro-ORMs. It 
 
 ### It is easy-to-use
 
-RepoDb [operations](https://github.com/mikependon/RepoDb#operations) were implemented as an extended methods of the *IDbConnection* object. As long as the database connection is open, the developers can do all the activities towards the database.
+RepoDb [operations](https://github.com/mikependon/RepoDb#operations) were implemented as extended methods of the *IDbConnection* object. As long as the database connection is open, the developers can do all the activities towards the database.
 
 ### It is high-performant
 
