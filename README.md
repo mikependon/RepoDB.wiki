@@ -13,7 +13,7 @@
 
 ## Important Notice!!!
 
-Starting v1.10.7, the supports to [SQL Server](https://github.com/mikependon/RepoDb/tree/master/RepoDb.SqlServer) has been moved from *RepoDb.Core* into its own dedicated package named *RepoDb.SqlServer*.
+Starting v1.10.7, the supports to [*SQL Server*](https://github.com/mikependon/RepoDb/tree/master/RepoDb.SqlServer) has been moved from [*RepoDb.Core*](https://github.com/mikependon/RepoDb/tree/master/RepoDb.Core) into its own dedicated package named [*RepoDb.SqlServer*](https://www.nuget.org/packages/RepoDb.SqlServer).
 
 To work with *SQL Server*, install the following packages.
 
