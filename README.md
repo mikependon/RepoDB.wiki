@@ -13,9 +13,9 @@
 
 ## Important Notice!!!
 
-Starting v1.10.7, the supports to [SQL Server](https://github.com/mikependon/RepoDb/tree/master/RepoDb.SqlServer) has been moved from RepoDb.Core into its own dedicated package named RepoDb.SqlServer.
+Starting v1.10.7, the supports to [SQL Server](https://github.com/mikependon/RepoDb/tree/master/RepoDb.SqlServer) has been moved from *RepoDb.Core* into its own dedicated package named *RepoDb.SqlServer*.
 
-To work with SQL Server, install the following packages.
+To work with *SQL Server*, install the following packages.
 
 ```csharp
 > Install-Package RepoDb.SqlServer
@@ -29,6 +29,8 @@ RepoDb.SqlServerBootstrap.Initialize();
 ```
 
 The rest is the same as before.
+
+----------
 
 ## RepoDb - a hybrid ORM Library for .NET.
 
