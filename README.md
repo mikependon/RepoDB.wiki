@@ -11,30 +11,11 @@
 [![Documentation](https://img.shields.io/badge/docs-library-yellowgreen)](https://repodb.readthedocs.io/en/latest/?badge=latest)
 [![License](https://img.shields.io/badge/license-apache-important)](http://apache.org/licenses/LICENSE-2.0.html)
 
-## Important Notice!!!
-
-Starting v1.10.7, the supports to [*SQL Server*](https://github.com/mikependon/RepoDb/tree/master/RepoDb.SqlServer) has been moved from [*RepoDb.Core*](https://github.com/mikependon/RepoDb/tree/master/RepoDb.Core) into its own dedicated package named [*RepoDb.SqlServer*](https://www.nuget.org/packages/RepoDb.SqlServer).
-
-To work with *SQL Server*, install the following packages.
-
-```csharp
-> Install-Package RepoDb.SqlServer
-> Install-Package RepoDb.SqlServer.BulkOperations
-```
-
-And call the bootstrapper once.
-
-```csharp
-RepoDb.SqlServerBootstrap.Initialize();
-```
-
-The rest is the same as before.
-
-----------
-
 ## RepoDb - a hybrid ORM Library for .NET.
 
-RepoDb is a .NET ORM that bridge the gaps between micro-ORMs and macro-ORMs. It helps the developer to simplify the switch-over of when to use the “basic” and “advance” operations during the development.
+RepoDb is an open-source .NET ORM that bridge the gaps between micro-ORMs and macro-ORMs. It helps the developer to simplify the switch-over of when to use the “BASIC” and “ADVANCE” operations during the development.
+
+It is the best alternative ORM to both Dapper and EntityFramework.
 
 <details>
 <summary><b>Why use RepoDb as your ORM?</b></summary>
@@ -63,6 +44,10 @@ RepoDb is a .NET ORM that bridge the gaps between micro-ORMs and macro-ORMs. It 
 	- The *hints* were introduced to optimize the help query analyzers.
 	- The *asynchronous* operations are present in all operations.
 	- The equivalent *table-based* operations are present for most operations.
+
+- **Important Stories to Read**
+
+	- Please visit the official [RepoDb vs Dapper](https://dev.to/mikependon/c-what-will-make-you-choose-repodb-over-dapper-orm-3eb8) blog at [DEV.to](https://dev.to/mikependon).
 
 </details>
 
@@ -161,7 +146,10 @@ Operation                                                                       
 [Average](https://repodb.readthedocs.io/en/latest/pages/connection.html#average)                          | YES             | YES                     | YES       | YES               | NO               | SUPPORTED              |
 [AverageAll](https://repodb.readthedocs.io/en/latest/pages/connection.html#averageall)                    | YES             | YES                     | YES       | YES               | NO               | SUPPORTED              |
 [BatchQuery](https://repodb.readthedocs.io/en/latest/pages/connection.html#batchquery)                    | YES             | YES                     | YES       | YES               | NO               | SUPPORTED              |
-[BulkInsert](https://repodb.readthedocs.io/en/latest/pages/connection.html#bulkinsert)                    | YES             | YES                     | YES       | YES               | NO               | SQLSVR, POSTGRESQL     |
+[BulkDelete](https://repodb.readthedocs.io/en/latest/pages/connection.html#bulkdelete)                    | YES             | YES                     | YES       | YES               | NO               | SQLSVR                 |
+[BulkInsert](https://repodb.readthedocs.io/en/latest/pages/connection.html#bulkinsert)                    | YES             | YES                     | YES       | YES               | NO               | SQLSVR                 |
+[BulkMerge](https://repodb.readthedocs.io/en/latest/pages/connection.html#bulkmerge)                      | YES             | YES                     | YES       | YES               | NO               | SQLSVR                 |
+[BulkUpdate](https://repodb.readthedocs.io/en/latest/pages/connection.html#bulkupdate)                    | YES             | YES                     | YES       | YES               | NO               | SQLSVR                 |
 [Count](https://repodb.readthedocs.io/en/latest/pages/connection.html#count)                              | YES             | YES                     | YES       | YES               | NO               | SUPPORTED              |
 [CountAll](https://repodb.readthedocs.io/en/latest/pages/connection.html#countall)                        | YES             | YES                     | YES       | YES               | NO               | SUPPORTED              |
 [Delete](https://repodb.readthedocs.io/en/latest/pages/connection.html#delete)                            | YES             | YES                     | YES       | YES               | NO               | SUPPORTED              |
