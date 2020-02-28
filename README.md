@@ -11,9 +11,9 @@
 [![Documentation](https://img.shields.io/badge/docs-library-yellowgreen)](https://repodb.readthedocs.io/en/latest/?badge=latest)
 [![License](https://img.shields.io/badge/license-apache-important)](http://apache.org/licenses/LICENSE-2.0.html)
 
-## Notice of the day!
+## Notice of the day
 
-The out-of-the-box [Bulk Operations](https://github.com/mikependon/RepoDb/tree/master/RepoDb.Extensions/RepoDb.SqlServer.BulkOperations) for SQL Server (ie: BulkDelete, BulkInsert, BulkMerge and BulkUpdate) will soon to be available via RepoDb.
+The out-of-the-box [Bulk Operations](https://github.com/mikependon/RepoDb/tree/master/RepoDb.Extensions/RepoDb.SqlServer.BulkOperations) for SQL Server (ie: *BulkDelete*, *BulkInsert*, *BulkMerge* and *BulkUpdate*) will soon to be available via RepoDb.
 
 ## RepoDb - a hybrid ORM Library for .NET.
 
