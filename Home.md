@@ -23,7 +23,7 @@ For full library documentation, please click [here](https://repodb.readthedocs.i
 	- The processes to handle the *large datasets* is very-simple with *Batch* and *Bulk* operations.
 	- The *round-trips* to the database is being minimized with *2nd-Layer cache*.
 	- The *transmission* of the data from *different* RDBMS DB Providers only take few lines of codes.
-	- The column *transformation* control can be customized with *Property Handlers*.
+	- The column *transformation* can be customized with *Property Handlers*.
 
 - **Features and Capabilities**
 
